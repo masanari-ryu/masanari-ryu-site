@@ -74,3 +74,4 @@
   }
 }
 html[lang=ja] .result-card .project-type{color:#176674}
+.field-mark{display:inline-block;margin-left:8px;padding:1px 7px;border:1px solid #b7c5d3;color:#5f6f82;font-size:11px;font-weight:600;line-height:1.6}.field-mark.is-required{border-color:#176674;background:#176674;color:#fff}.form-note{margin:14px 0 0;color:#5f6f82;font-size:13px}

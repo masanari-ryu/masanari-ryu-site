@@ -6,6 +6,11 @@ const JSON_HEADERS={
 
 const CANONICAL_ORIGIN='https://masanari-ryu.com';
 const CONCIERGE_DAILY_LIMIT=200;
+// ログインがないため、AIの利用は1日有効の匿名Cookieで数える。Cookieを消した利用も止まるよう、IP単位の上限を重ねる。
+// 会社などでIPを共有する利用者を巻き込まないように、IPの上限は広めにする。
+const CONCIERGE_VISITOR_LIMIT=30;
+const CONCIERGE_IP_LIMIT=100;
+const CONTACT_IP_DAILY_LIMIT=10;
 const REDIRECT_HOSTS=new Set([
   'ryu.masanari75.workers.dev',
   'masanari-ryu-ai-dx.ryujhon.chatgpt.site'
@@ -66,6 +71,35 @@ async function fingerprint(request){
   return Array.from(new Uint8Array(digest)).map(byte=>byte.toString(16).padStart(2,'0')).join('');
 }
 
+// IPアドレスやCookieの値は、復元できないように秘密鍵付きのハッシュにしてから保存する。
+async function keyedHash(secret,value){
+  const encoder=new TextEncoder();
+  const key=await crypto.subtle.importKey('raw',encoder.encode(secret),{name:'HMAC',hash:'SHA-256'},false,['sign']);
+  const digest=await crypto.subtle.sign('HMAC',key,encoder.encode(value));
+  return Array.from(new Uint8Array(digest),byte=>byte.toString(16).padStart(2,'0')).join('');
+}
+
+const clientIp=request=>request.headers.get('cf-connecting-ip')||'unknown';
+const japanDay=epochSeconds=>new Date((epochSeconds+32400)*1000).toISOString().slice(0,10);
+
+// 1日の回数を1つ増やす。上限に達していれば null を返す。
+function countDaily(db,key,limit){
+  return db.prepare('INSERT INTO concierge_daily_usage (day, requests) VALUES (?, 1) ON CONFLICT(day) DO UPDATE SET requests=concierge_daily_usage.requests+1 WHERE concierge_daily_usage.requests<? RETURNING requests').bind(key,limit).first();
+}
+
+// 前日までの利用者別の回数と、1日以上前の送信間隔の記録を消す。
+async function clearOldUsage(db,epochSeconds){
+  const day=japanDay(epochSeconds);
+  try{
+    await db.batch([
+      ...['visitor:','ip:','contact:'].map(prefix=>db.prepare('DELETE FROM concierge_daily_usage WHERE day>=? AND day<?').bind(prefix,prefix+day)),
+      db.prepare('DELETE FROM bbs_rate_limits WHERE last_post_at<?').bind(epochSeconds-86400)
+    ]);
+  }catch{
+    console.warn('usage_cleanup_failed');
+  }
+}
+
 const CONCIERGE_MODEL='gpt-6.2-sol';
 const MAX_CONVERSATION_MESSAGES=25;
 const MAX_USER_MESSAGE=1200;
@@ -120,6 +154,7 @@ const SITE_FACTS=`【サイト掲載情報】
 スキル: ChatGPT、Claude、Gemini、Microsoft 365 Copilot、LLM API、RAG、AIエージェント、Dify、n8n、Google Apps Script、Python、JavaScript、Java、FastAPI、WebSocket、AWS、Google Cloud、Vercel、Claude Code、GitHub Copilot、Cursor、研修設計、教材作成。
 研修実績: 約250名規模の大手企業向けITインフラ研修で6グループ約30名を担当し、担当グループの満足度90〜98%。大手シンクタンクのエンジニア約80名を対象とした3日間のClaude Code研修に講師として参画し、基本操作、実装・テスト演習、技術的な質問対応を担当。Difyハンズオン満足度96%。本部運営社員向けAI活用研修。製造業・訪問看護事業者など中小企業向けAI研修。
 支援実績: 資本金5億円規模の企業の全社業務マニュアル再設計。ハイブリッド型AIチャットボット構築（1日30件超の問い合わせに対応、成約率約4割）。GASとAI原稿制作フローの内製化支援（外注費年間約60万円削減）。スーパー、人材派遣会社などの業務効率化。AI会話アプリの本番公開と機能拡張。
+お問い合わせへの返信: 通常、数営業日以内が目安。
 個人開発: 音声文字起こしWebアプリ、ちょこっとチャット、トイボックスアドベンチャー（Web 3D FPS）。`;
 const DECLINE_MESSAGES={
   off_topic:'この窓口では、業務改善・AI活用・研修などのご相談を受け付けています。',
@@ -212,21 +247,33 @@ async function consult(request,env){
   try{payload=JSON.parse(body+decoder.decode())}catch{return responseJson({},400)}
   const conversation=readConversation(payload);
   if(!conversation)return responseJson({reason:'input'},400);
-  const {messages,legacy,finish,asking}=conversation;
   const now=new Date();
   const epochSeconds=Math.floor(now.getTime()/1000);
   const db=getDb(env);
-  const ip=request.headers.get('cf-connecting-ip')||'unknown';
+  const ip=clientIp(request);
   const hourlyBucket=Math.floor(epochSeconds/3600);
-  const ipHash=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(hourlyBucket+'|'+ip));
-  const ipKey='ai:'+Array.from(new Uint8Array(ipHash),byte=>byte.toString(16).padStart(2,'0')).join('');
+  const ipKey='ai:'+await keyedHash(apiKey,hourlyBucket+'|'+ip);
   const allowed=await db.prepare('INSERT INTO bbs_rate_limits (fingerprint,last_post_at) VALUES (?,?) ON CONFLICT(fingerprint) DO UPDATE SET last_post_at=excluded.last_post_at WHERE last_post_at<=? RETURNING last_post_at')
     .bind(ipKey,epochSeconds,epochSeconds-2).first();
   if(!allowed)return responseJson({},429,{'retry-after':'2'});
+  const today=japanDay(epochSeconds);
+  const cookie=/(?:^|;\s*)ai_visitor=([0-9a-f-]{36})(?:;|$)/.exec(request.headers.get('cookie')||'')?.[1];
+  const visitor=cookie||crypto.randomUUID();
+  const setCookie=cookie?{}:{'set-cookie':`ai_visitor=${visitor}; Max-Age=86400; Path=/api/concierge; Secure; HttpOnly; SameSite=Lax`};
+  const used=await countDaily(db,`visitor:${today}:`+await keyedHash(apiKey,visitor),CONCIERGE_VISITOR_LIMIT);
+  if(!used)return responseJson({reason:'daily'},429);
+  if(used.requests===1)await clearOldUsage(db,epochSeconds);
+  if(!await countDaily(db,`ip:${today}:`+await keyedHash(apiKey,ip),CONCIERGE_IP_LIMIT))return responseJson({reason:'daily'},429,setCookie);
   const day=now.toISOString().slice(0,10);
   const quota=await db.prepare('INSERT INTO concierge_daily_usage (day, requests) VALUES (?, 1) ON CONFLICT(day) DO UPDATE SET requests=concierge_daily_usage.requests+1 WHERE concierge_daily_usage.requests<? RETURNING requests')
     .bind(day,CONCIERGE_DAILY_LIMIT).first();
-  if(!quota)return responseJson({},429);
+  if(!quota)return responseJson({reason:'daily'},429,setCookie);
+  const response=await answerConversation(request,env,apiKey,conversation);
+  if(setCookie['set-cookie'])response.headers.append('set-cookie',setCookie['set-cookie']);
+  return response;
+}
+
+async function answerConversation(request,env,apiKey,{messages,legacy,finish,asking}){
   const previousProposal=messages.findLastIndex(message=>message.type==='proposal');
   const askedQuestions=messages.slice(previousProposal+1).filter(message=>message.type==='question');
   const asks=askedQuestions.length;
@@ -350,6 +397,8 @@ function contactProviderFailure(status,data){
 const CONTACT_COPY_DAILY_LIMIT=50;
 async function sendContactCopy(db,apiKey,now,{name,company,email,message},en){
   const fail=reason=>{console.warn('contact_copy_skipped',{reason});return false};
+  // 宣伝文を第三者へ送る踏み台にされないよう、リンクの多い内容は控えを送らない（受付はする）。
+  if((message.match(/https?:\/\//gi)||[]).length>2)return fail('links');
   try{
     const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(email.toLowerCase()));
     const key='copy:'+Array.from(new Uint8Array(digest),byte=>byte.toString(16).padStart(2,'0')).join('');
@@ -385,11 +434,16 @@ async function sendContact(request,env){
   try{body=await request.json()}catch{return contactFailure('format',400)}
   const name=cleanText(body?.name,150),company=cleanText(body?.company,200),email=cleanText(body?.email,254),message=cleanText(body?.message,8000);
   if(!name||!message||!email||/[\r\n]/.test(email)||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return contactFailure('input',400);
+  // 画面に見えない欄への入力と、ページを開いた直後の送信は自動送信とみなす。
+  if(cleanText(body?.confirm_note,50)||(typeof body?.elapsed==='number'&&body.elapsed<2500))return contactFailure('spam',400);
   const apiKey=env.RESEND_API_KEY?.trim();
   if(!apiKey)return contactFailure('provider_key_missing',503,'unavailable');
-  const db=getDb(env),now=Math.floor(Date.now()/1000),key='contact:'+await fingerprint(request);
+  const db=getDb(env),now=Math.floor(Date.now()/1000),sender=await keyedHash(apiKey,clientIp(request)),key='contact:'+sender;
   const allowed=await db.prepare('INSERT INTO bbs_rate_limits (fingerprint, last_post_at) VALUES (?, ?) ON CONFLICT(fingerprint) DO UPDATE SET last_post_at = excluded.last_post_at WHERE bbs_rate_limits.last_post_at <= ? RETURNING last_post_at').bind(key,now,now-60).first();
   if(!allowed)return contactFailure('rate',429,'rate',{}, {'retry-after':'60'});
+  const sent=await countDaily(db,`contact:${japanDay(now)}:${sender}`,CONTACT_IP_DAILY_LIMIT);
+  if(!sent)return contactFailure('daily',429);
+  if(sent.requests===1)await clearOldUsage(db,now);
   let upstream;
   try{
     upstream=await fetch('https://api.resend.com/emails',{

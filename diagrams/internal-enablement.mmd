@@ -1,17 +1,14 @@
 flowchart LR
   subgraph data["データ転記の自動化"]
     direction __SUB__
-    a1["`**元データ**
-手作業で転記していた情報`"] --> a2["`**自動で転記**
-Google Apps Script`"]:::key --> a3["`**転記先のデータ**
-工数と転記ミスを削減`"]
+    a1["データ転記"] --> a2["`**自動化**
+Google Apps Script`"]:::key --> a3["作業工数と<br>ヒューマンエラーを削減"]
   end
-  subgraph news["ニュースレター制作の内製化"]
+  subgraph news["制作業務の内製化"]
     direction __SUB__
-    b1["`**題材**
-掲載する内容`"] --> b2["`**AIで原稿を作成**
-Dify・ChatGPT`"]:::key --> b3["`**紙面を制作**
-Canva`"]:::key --> b4["`**ニュースレター**
-外注から社内制作へ`"]
+    b1["`**AI原稿制作**
+Dify・ChatGPT`"]:::key --> b2["`**ニュースレター制作**
+Canva`"]:::key --> b3["`**内製化**
+外注していた制作を社内へ`"]
   end
   data ~~~ news

@@ -1,27 +1,22 @@
 flowchart LR
-  subgraph before["再設計前：複数部門に分かれた情報"]
+  subgraph target["整理した対象（複数部門）"]
 %%wide:    direction LR
 %%tall:    direction TB
-%%wide:    a1["業務の手順"] ~~~ a2["承認フロー"] ~~~ a3["関連資料"]
-%%tall:    a1["業務の手順"]
+%%wide:    a1["業務"] ~~~ a2["承認フロー"] ~~~ a3["関連資料"]
+%%tall:    a1["業務"]
 %%tall:    a2["承認フロー"]
 %%tall:    a3["関連資料"]
   end
-  subgraph work["整理と合意"]
+  subgraph work["担当したこと"]
     direction __SUB__
-    b1["`**要求の差分を整理**
-部門ごとの要望を比べる`"] --> b2["`**関係者と合意**
-部門間ですり合わせる`"] --> b3["`**モックで確認**
-構造案に落とし込む`"]
+    b1["要求差分の整理"] --> b2["関係者との合意形成"] --> b3["モック・構造案への<br>落とし込み"]
   end
-  subgraph after["再設計後の構造案"]
-    direction __SUB__
-    c1["`**全社業務マニュアル**
-共通の入口`"]:::key --> c2["`**業務の分類**
-利用者の目的から探す`"]:::key --> c3["`**業務のページ**
-必要な情報をまとめる`"]:::key
-    c3 --> c4["手順"]
-    c3 --> c5["承認フロー"]
-    c3 --> c6["関連資料"]
+  subgraph after["再設計したこと（利用者視点）"]
+%%wide:    direction LR
+%%tall:    direction TB
+%%wide:    c1["情報階層"]:::key ~~~ c2["導線"]:::key
+%%tall:    c1["情報階層"]:::key
+%%tall:    c2["導線"]:::key
   end
-  before --> work --> after
+  target --> work --> after --> result["`**全社業務マニュアル**
+構造案としてまとめる`"]:::key

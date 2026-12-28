@@ -176,4 +176,27 @@ for(const [mode,expected] of [['question',true],[undefined,false]]){
   assert.equal((await post({version:2,mode,messages:[user('BPRについて教えて')]})).status,200);
   assert.equal(instructions.includes(conciergeFaq[0].items[0].question),expected,String(mode));
 }
+// 利用者ごとの上限。Cookieで数え、Cookieを消してもIPの上限で止まる。
+{
+  const counts=new Map();
+  const db={batch:async()=>{},prepare:sql=>({bind:(key,limit)=>({first:async()=>{
+    if(!sql.includes('concierge_daily_usage'))return {};
+    const next=(counts.get(key)||0)+1;
+    if(next>limit)return null;
+    counts.set(key,next);return {requests:next};
+  }})})};
+  const ask=cookie=>worker.fetch(new Request(url,{method:'POST',headers:{origin,'content-type':'application/json','cf-connecting-ip':'192.0.2.1',...(cookie?{cookie}:{})},body:JSON.stringify({version:2,messages:[firstMessage]})}),{...env,DB:db},{});
+  globalThis.fetch=success;
+  const first=await ask();
+  const cookie=first.headers.get('set-cookie').split(';')[0];
+  assert.match(cookie,/^ai_visitor=[0-9a-f-]{36}$/);
+  for(let i=1;i<30;i++)assert.equal((await ask(cookie)).status,200);
+  const limited=await ask(cookie);
+  assert.equal(limited.status,429);
+  assert.deepEqual(await limited.json(),{reason:'daily'});
+  let total=30;
+  while((await ask()).status===200)total++;
+  assert.equal(total,100);
+  assert.doesNotMatch(JSON.stringify([...counts.keys()]),/192\.0\.2\.1/);
+}
 console.log('Concierge assets, model selection, hearing turns, compatibility and error handling passed.');

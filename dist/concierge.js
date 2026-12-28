@@ -349,14 +349,17 @@
     } else if (problem) {
       const box = add(row(activity, 'assistant'), 'div', '', 'notice');
       const message = {
+        daily: '本日のAIへの問い合わせ回数の上限に達しました。よくあるご質問は引き続きご覧いただけます。ご相談は、お問い合わせフォームからお送りください。',
         limit: '現在、利用回数が上限に達しています。時間をおいてお試しいただくか、フォームからご相談ください。',
         interrupted: '直前の相談への回答を受け取れませんでした。入力した内容は履歴に残っています。',
         failed: '現在、AIの回答を取得できません。入力した内容は履歴に残っています。',
       };
       add(box, 'p', message[problem]);
       const controls = add(box, 'div', '', 'inline-actions');
-      button(controls, 'もう一度試す', requestAnswer, 'text-link');
-      button(controls, 'お問い合わせフォームへ', reviewUnanswered, 'text-link');
+      if (problem === 'daily') button(controls, 'お問い合わせフォームへ', reviewUnanswered, 'primary');
+      else button(controls, 'もう一度試す', requestAnswer, 'text-link');
+      if (problem === 'daily') button(controls, 'よくあるご質問を見る', () => openMenu('categories'), 'text-link');
+      else button(controls, 'お問い合わせフォームへ', reviewUnanswered, 'text-link');
     }
     syncComposer();
     if (responseStart) scrollToResponse(responseStart);
@@ -403,7 +406,9 @@
       });
       if (request !== pending) return;
       if (!response.ok) {
-        problem = response.status === 429 ? 'limit' : 'failed';
+        const { reason } = await response.json().catch(() => ({}));
+        if (request !== pending) return;
+        problem = reason === 'daily' ? 'daily' : response.status === 429 ? 'limit' : 'failed';
         return;
       }
       const data = await response.json();
@@ -510,9 +515,11 @@
     });
     const post = () => fetch('/api/concierge', { method: 'POST', headers: { 'content-type': 'application/json' }, body, signal: pending.signal });
     let proposal;
+    let daily = false;
     try {
       let response = await post();
-      if (response.status === 429) {
+      if (response.status === 429) daily = (await response.json().catch(() => ({}))).reason === 'daily';
+      if (response.status === 429 && !daily) {
         await new Promise(resolve => setTimeout(resolve, 2200));
         response = await post();
       }
@@ -531,7 +538,9 @@
       persist();
       review(transferText(proposal.summary?.trim() || latestSummary(), proposal));
     } else {
-      review(transferText(latestSummary()), '最新の提案を作成できなかったため、要約のみを表示しています。変更前の条件が残っていないかご確認ください。もう一度ボタンを押すと作り直せます。');
+      review(transferText(latestSummary()), daily
+        ? '本日のAIの利用回数が上限に達したため、要約のみを表示しています。変更前の条件が残っていないかご確認のうえ、このまま転記いただけます。'
+        : '最新の提案を作成できなかったため、要約のみを表示しています。変更前の条件が残っていないかご確認ください。もう一度ボタンを押すと作り直せます。');
     }
   }
 
