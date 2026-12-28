@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { mkdir, readFile, readdir, unlink, writeFile } from "node:fs/promises";
 import { extname, parse, resolve } from "node:path";
 
-await import("./generate-pages.mjs");
+const { conciergeFaq } = await import("./generate-pages.mjs");
 
 const root = resolve(import.meta.dirname, "..");
 const dist = resolve(root, "dist");
@@ -77,7 +77,7 @@ const fingerprintedNames = new Map();
 for (const filename of fingerprintedFiles) {
   const file = await readFile(resolve(dist, filename));
   const source = filename === "concierge.js"
-    ? file.toString("utf8").replace("/concierge.css", `/${fingerprintedNames.get("concierge.css")}`)
+    ? file.toString("utf8").replace("/concierge.css", `/${fingerprintedNames.get("concierge.css")}`).replace("/*FAQ_DATA*/null", () => JSON.stringify(conciergeFaq))
     : file;
   const { name, ext } = parse(filename);
   const hash = createHash("sha256").update(source).digest("hex").slice(0, 8);
@@ -140,7 +140,8 @@ for (const filename of files) {
 }
 
 const runtime = await readFile(resolve(root, "worker/runtime.js"), "utf8");
-const output = `${runtime}\nconst embeddedAssets=${JSON.stringify(assets)};\nexport default createWorker(embeddedAssets);\n`;
+const siteFaq = conciergeFaq.map((category) => `## ${category.label}（${category.links[0].url}）\n${category.items.map((item) => `Q. ${item.question}\nA. ${item.answer}`).join("\n")}`).join("\n");
+const output = `${runtime}\nconst SITE_FAQ=${JSON.stringify(siteFaq)};\nconst embeddedAssets=${JSON.stringify(assets)};\nexport default createWorker(embeddedAssets);\n`;
 await mkdir(resolve(dist, "server"), { recursive: true });
 await mkdir(resolve(dist, ".openai"), { recursive: true });
 await writeFile(resolve(dist, "server/index.js"), output);

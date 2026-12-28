@@ -156,4 +156,24 @@ allowed=true;
 quotaAvailable=false;
 assert.equal((await conversation([firstMessage])).status,429);
 assert.equal(attempts,1);
+// FAQはページと同じ文面がコンシェルジュに埋め込まれ、質問モードのときだけAIの指示に加わる。
+const conciergeName=(await readdir('dist')).find(name=>/^concierge\.[0-9a-f]{8}\.js$/.test(name));
+const built=await readFile('dist/'+conciergeName,'utf8');
+// 生成スクリプトを読み込むと dist を書き換えるため、ビルド済みの JS からデータを取り出す。
+const conciergeFaq=JSON.parse(built.match(/const faqData = (\[.*\]);$/m)[1]);
+assert.equal(conciergeFaq.length,10);
+for(const category of conciergeFaq){
+  assert.ok(category.items.length,category.key);
+  if(category.key==='pricing')continue;
+  const page=await readFile(`dist${category.links[0].url}/index.html`,'utf8');
+  for(const {question,answer} of category.items)assert.ok(page.includes(`<h3>${question}</h3><p>${answer}</p>`),question);
+}
+allowed=true;quotaAvailable=true;
+generated={type:'answer',question:'',...emptyProposal,answer:'可能です。',pages:['bpr']};
+for(const [mode,expected] of [['question',true],[undefined,false]]){
+  let instructions='';
+  globalThis.fetch=(url,init)=>{instructions=JSON.parse(init.body).instructions;return success(url,init)};
+  assert.equal((await post({version:2,mode,messages:[user('BPRについて教えて')]})).status,200);
+  assert.equal(instructions.includes(conciergeFaq[0].items[0].question),expected,String(mode));
+}
 console.log('Concierge assets, model selection, hearing turns, compatibility and error handling passed.');

@@ -326,3 +326,15 @@ p, h2, h3 { margin: 0; }
   font-weight: 700;
   text-underline-offset: 3px;
 }
+
+.menu { display: flex; flex-direction: column; gap: 10px; }
+.faq-list { display: grid; gap: 7px; padding-left: 50px; }
+.chip.faq { border-radius: 10px; text-align: left; line-height: 1.5; }
+.menu-nav { display: flex; flex-wrap: wrap; gap: 6px 16px; padding-left: 50px; }
+.menu-nav .text-link { font-size: .82rem; min-height: 32px; }
+.consult-start { background: var(--teal); color: #fff; }
+.consult-start:hover { background: var(--teal-hover); }
+@media (max-width: 600px) {
+  .faq-list, .menu-nav { padding-left: 0; }
+  .menu-nav .text-link { min-height: 42px; }
+}

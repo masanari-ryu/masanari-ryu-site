@@ -143,6 +143,12 @@ AI研修（半日〜1日）は1回10万〜50万円、自社業務を題材にし
 summaryはフォーム転記専用です。利用者の発言に明示された状況、使用ツール、件数、希望だけを短くまとめてください。解釈、仮説、課題の分析、AIが提案した施策やツール、発言にない情報は入れないでください。発言から要約できる事実がない場合は空文字です。提案時はtypeをproposalとし、questionとanswerを空文字、choicesとpagesを空配列にしてください。質問時はtypeをquestionとし、questionに文章を入れ、answer、提案欄は空文字にしてください。回答時はtypeをanswerとし、answerとsummary以外の文章欄は空文字にしてください。提案より後の質問と回答、または利用者が直接の相談を希望した場合の回答では、summaryに会話全体の相談内容をまとめ直し、追加や変更は最新の発言を優先してください。それ以外の質問と回答ではsummaryは空文字です。decline以外のdeclineReasonはnoneです。
 ${SITE_FACTS}`;
 
+// 「サービスについて質問したい」を選んだ利用者向け。FAQは build-worker.mjs がページと同じデータから埋め込む。
+const questionModeInstructions=`
+利用者は「サービスについて質問したい」を選んでいます。質問や知りたい内容には、ヒアリングをせずtypeをanswerとして答え、関連するページがあればpagesに入れます。下の【サイトのFAQと料金】を含む掲載情報を優先し、掲載にないことは推測せず「サイトには掲載していませんので、劉政成へ直接ご相談ください。」と伝えます。利用者が自分の業務の困りごとや導入を具体的に相談してきた場合だけ、通常の相談として扱います。
+【サイトのFAQと料金】
+`;
+
 function readConversation(payload){
   if(payload?.version===2){
     const messages=payload.messages;
@@ -154,7 +160,7 @@ function readConversation(payload){
       return message.role==='assistant'&&['question','proposal','answer','decline'].includes(message.type)&&
         message.text.length<=MAX_ASSISTANT_MESSAGE;
     });
-    return valid?{messages,legacy:false,finish:payload.finish===true}:null;
+    return valid?{messages,legacy:false,finish:payload.finish===true,asking:payload.mode==='question'}:null;
   }
   const history=payload?.history;
   if(!Array.isArray(history)||history.length%2!==1||history.length>19||
@@ -206,7 +212,7 @@ async function consult(request,env){
   try{payload=JSON.parse(body+decoder.decode())}catch{return responseJson({},400)}
   const conversation=readConversation(payload);
   if(!conversation)return responseJson({reason:'input'},400);
-  const {messages,legacy,finish}=conversation;
+  const {messages,legacy,finish,asking}=conversation;
   const now=new Date();
   const epochSeconds=Math.floor(now.getTime()/1000);
   const db=getDb(env);
@@ -248,7 +254,8 @@ async function consult(request,env){
     instructions:consultationInstructions+(!canQuestion
       ? '\n追加質問の上限に達したか要約を求められました。相談の相手には提案を出してください。情報が不足する場合は前提とご確認が必要な点を明示してください。'
       +(finish&&!legacy?'これは問い合わせフォームに転記する最終版です。会話全体を見直し、summaryと提案の両方を最新の条件で作り直してください。最後のまとめ依頼そのものはsummaryに含めません。提案は問い合わせ本文として読まれるため、フォームへの転記や送信を促す文は入れません。':'')
-      : !canPropose?`\nヒアリングは${asks}問まで済みました。業務の相談には、まだ提案せず質問してください。`:''),
+      : !canPropose?`\nヒアリングは${asks}問まで済みました。業務の相談には、まだ提案せず質問してください。`:'')
+      +(asking&&!finish?questionModeInstructions+(typeof SITE_FAQ==='string'?SITE_FAQ:''):''),
     text:{format:{type:'json_schema',name:'consultation',strict:true,
       schema:{type:'object',additionalProperties:false,properties,required:Object.keys(properties)}}}
   };

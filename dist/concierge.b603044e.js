@@ -2,8 +2,11 @@
   if (document.documentElement.lang !== 'ja' || /^\/(?:en|secret)(?:[/.]|$)/.test(location.pathname)) return;
 
   const photo = '/operator-photo.png';
-  const greeting = 'こんにちは。劉政成のAIコンシェルジュです。AIの導入や業務改善、社員研修など、お困りのことをお気軽にお聞かせください。';
+  const greeting = 'こんにちは。劉政成のAIコンシェルジュです。ご希望の内容をお選びください。';
   const topics = ['業務を効率化したい', 'AIを導入したい', '社内研修を実施したい', 'システムを開発したい', 'DXを推進したい', '費用感を知りたい', '実績・スキルを知りたい', 'その他の相談'];
+  // ビルド時に、サイトのページと同じFAQデータへ置き換える（scripts/build-worker.mjs）。
+  const faqData = [{"key":"consulting","label":"AI・DXコンサルティング","links":[{"title":"AI・DXコンサルティング","url":"/services/consulting"}],"items":[{"question":"生成AIは何から始めればいいですか","answer":"まず、対象業務と現在困っていることを整理し、効果と実現難度の両面から優先順位を付けます。いきなり全社導入せず、範囲を限定した業務で検証し、実際の運用に合うものだけを広げます。"},{"question":"導入したものの社内で使われていません。どうすればいいですか","answer":"利用状況と使われない理由を、権限、入力負荷、出力精度、業務導線の観点で確認します。必要に応じて設定や手順を修正し、短い研修と運用ルールまで整えて日常業務に組み込みます。"},{"question":"中小企業でも依頼できますか","answer":"可能です。対象業務と関係者の範囲を絞り、現在使っているツールや予算に合わせて進め方を組み立てます。大規模なシステム導入を前提にせず、既存環境を活かせる方法から検討します。"}]},{"key":"training","label":"法人向けAI・IT研修","links":[{"title":"法人向けAI・IT研修","url":"/services/training"}],"items":[{"question":"AIに詳しくない社員でも受講できますか","answer":"受講できます。事前に利用環境と経験を確認し、用語の説明、講師によるデモ、手順に沿った演習の順で進めます。操作に差が出やすい箇所には補足手順を用意します。"},{"question":"オンラインでの開催は可能ですか","answer":"可能です。画面共有による説明とハンズオンを組み合わせ、受講者の進行状況を確認しながら質問に対応します。使用ツールへのアクセス方法やアカウント準備も事前に確認します。"},{"question":"対象者に合わせたカリキュラムは作れますか","answer":"対象部署、受講者の経験、使用できるツール、研修後にできるようになってほしい業務を確認して設計します。実際の業務に近い題材へ置き換え、講義、デモ、演習、Q&Aの配分も調整します。"}]},{"key":"bpr","label":"BPR・業務改善","links":[{"title":"BPR・業務改善・自動化","url":"/services/bpr"}],"items":[{"question":"業務が属人化しています。何から手をつければいいですか","answer":"担当者へのヒアリングと実際の作業確認から始め、入力、判断、出力、例外対応を業務フローにします。関連資料や使用ツールも紐づけ、引き継ぎに必要な情報と改善すべき箇所を分けて整理します。"},{"question":"マニュアルを作ったのに使われません","answer":"実際の作業順序とマニュアルの構成が合っているか、必要な情報へすぐ到達できるかを確認します。更新担当と更新手順も決め、現場で参照しながら直せる運用に組み替えます。"},{"question":"業務改善は何から始めればいいですか","answer":"作業頻度、所要時間、ミス、手戻りを確認し、負担が大きい業務から優先順位を付けます。そのうえで、廃止、統合、標準化、自動化の順に検討し、効果を確認できる範囲から着手します。"}]},{"key":"poc","label":"AI・PoC開発","links":[{"title":"AIソリューション・PoC開発","url":"/services/poc"}],"items":[{"question":"社内のナレッジをAIで検索できるようにしたいのですが可能ですか","answer":"可能です。対象文書を整理し、閲覧権限や更新方法を確認したうえで、小さな範囲からRAGを構築します。実際の質問例で回答精度と根拠表示を確認し、利用範囲を広げます。"},{"question":"PoCはどのくらいの期間で形になりますか","answer":"資料の量、権限設計、外部サービスとの連携範囲によって変わります。最初に検証項目と合格条件を決め、最小構成を動かしてから必要な機能を追加します。"},{"question":"既存のSaaS型チャットボットから移行できますか","answer":"データの書き出し可否、API、会話ログ、現在の分岐ルールを確認して移行範囲を決めます。必要な機能を新しい構成で再現し、既存システムと並行して応答を比較してから切り替えます。"}]},{"key":"dify","label":"Dify","links":[{"title":"Dify導入支援・Dify研修","url":"/services/dify"}],"items":[{"question":"Difyを触ったことがない社員でも研修を受けられますか","answer":"前提知識は求めません。環境の準備段階でつまずく方が出ることを想定して、代替手順を用意したうえで進めます。全員が演習を最後まで完了できる状態を目標にしています。"},{"question":"Difyで作ったものは社内で運用し続けられますか","answer":"そこを前提に設計します。作って納めるだけでは、変更が必要になった時点で止まります。構成の意図を引き継げる形で残し、必要なら社内の担当者向けに操作研修まで行います。"},{"question":"ChatGPTやClaudeをそのまま使うのと何が違いますか","answer":"汎用のチャットに毎回同じ指示を打ち込む運用は、人によって結果がばらつきます。Difyで処理手順を標準化することで、利用者による出力品質のばらつきを抑えられます。"}]},{"key":"gas","label":"GAS・Google Workspace","links":[{"title":"Google Apps Script・Google Workspace 業務効率化","url":"/services/gas"}],"items":[{"question":"プログラミングができない社員でも保守できますか","answer":"全部を任せるのは現実的ではありませんが、「どこを直せば何が変わるか」が分かる状態にはできます。設定値を変える程度の変更は社内で完結するよう作ります。"},{"question":"どのくらいの規模から依頼できますか","answer":"一つの業務からで構いません。毎日15分かかっている転記作業のような、小さく効果を確かめられるところから始めるほうが定着します。"},{"question":"研修だけ、開発だけでも依頼できますか","answer":"どちらでも対応します。作ったものを社内に引き継ぐ段階で研修を組み合わせる形が多いです。"}]},{"key":"automation","label":"業務自動化","links":[{"title":"エージェントツール導入支援・業務自動化","url":"/services/n8n"}],"items":[{"question":"どの業務から自動化すればいいか分かりません","answer":"その切り分けから入ります。毎日発生していて、手順が決まっていて、人が判断する余地が少ない業務が最初の候補です。ヒアリングで洗い出します。"},{"question":"すでにExcelやスプレッドシートで回しています。作り直しになりますか","answer":"なりません。今の運用を残したまま、転記や集計といった手作業の部分だけを自動化する形も取れます。"},{"question":"作った後は自社で保守できますか","answer":"引き継げる状態にすることを前提に組みます。構成が追える形で残し、必要なら担当者向けの操作説明まで行います。"}]},{"key":"rag","label":"RAG開発","links":[{"title":"RAG開発・社内ナレッジ検索","url":"/services/rag"}],"items":[{"question":"社内文書が整理されていなくても始められますか","answer":"始められますが、精度は文書の状態に左右されます。まず対象を絞って試作し、どこを整えれば実用に足りるかを見極める進め方を取ります。整理そのものも業務範囲に含められます。"},{"question":"どのくらいの期間で試せますか","answer":"対象範囲によります。全社ではなく一つの部署、一種類の文書に絞れば、短期間で触れる形にできます。まず小さく試して判断すると、手戻りを抑えられます。"},{"question":"機密情報を含む文書でも扱えますか","answer":"扱い方を決めるところからご相談ください。どの情報をどこまで渡すか、社内の方針や契約条件に合わせて構成を変えます。要件が固まっていない段階でも構いません。"}]},{"key":"claude_code","label":"Claude Code研修","links":[{"title":"法人向けClaude Code研修","url":"/services/claude-code-training"}],"items":[{"question":"プログラミング未経験でも受講できますか","answer":"受講できます。非エンジニア向けには環境構築の補助手順を用意し、用語の説明、デモ、手順に沿った演習の順で進めます。扱う題材と進行速度も経験に合わせて調整します。"},{"question":"社内のコードを使って演習できますか","answer":"事前に、コードを外部に出せる範囲や社内ルールを確認します。利用が難しい場合は、架空の演習用コードに置き換えて実施します。"},{"question":"オンラインでの開催は可能ですか","answer":"可能です。画面共有による説明とハンズオンを組み合わせ、受講者の進行状況を確認しながら質問に対応します。使用ツールへのアクセス方法やアカウント準備も事前に確認します。"},{"question":"受講後の社内展開まで相談できますか","answer":"可能です。対象部署、利用環境、社内ルール、研修後にできるようになってほしい業務を確認し、カリキュラムと展開方法を整理します。"}]},{"key":"pricing","label":"料金について","links":[{"title":"料金の目安","url":"/pricing"}],"items":[{"question":"AI研修（半日〜1日）","answer":"1回 10万〜50万円\n金額が変わる要因：時間、受講人数、実施形式（オンライン・対面）\n\n掲載料金はすべて税別です。「当方の料金」と明記した項目を除き、掲載料金は一般的な相場であり、当方の見積額ではありません。正式な料金はご相談内容に応じてお見積もりします。"},{"question":"自社業務を題材にした研修","answer":"30万〜100万円\n金額が変わる要因：教材のカスタマイズ範囲、事前ヒアリングの量\n\n掲載料金はすべて税別です。「当方の料金」と明記した項目を除き、掲載料金は一般的な相場であり、当方の見積額ではありません。正式な料金はご相談内容に応じてお見積もりします。"},{"question":"継続の伴走支援","answer":"月 10万〜50万円\n金額が変わる要因：打ち合わせの頻度、対応する業務の範囲\n\n掲載料金はすべて税別です。「当方の料金」と明記した項目を除き、掲載料金は一般的な相場であり、当方の見積額ではありません。正式な料金はご相談内容に応じてお見積もりします。"},{"question":"小規模なチャットボット・試作","answer":"当方の料金：5万円〜\n金額が変わる要因：会話の分岐、扱うデータ、設置先\n\n掲載料金はすべて税別です。「当方の料金」と明記した項目を除き、掲載料金は一般的な相場であり、当方の見積額ではありません。正式な料金はご相談内容に応じてお見積もりします。"},{"question":"本格的なPoC（外部連携・検証あり）","answer":"50万〜300万円\n金額が変わる要因：検証する機能、扱うデータ、外部連携\n\n掲載料金はすべて税別です。「当方の料金」と明記した項目を除き、掲載料金は一般的な相場であり、当方の見積額ではありません。正式な料金はご相談内容に応じてお見積もりします。"},{"question":"AIシステムの構築","answer":"初期費用100万円〜（規模により500万円以上）\n＋保守・運用は月額（お見積もり）\n金額が変わる要因：機能の範囲、権限設計、既存システムとの連携、運用。初期費用を抑えた月額プランもご相談ください\n\n掲載料金はすべて税別です。「当方の料金」と明記した項目を除き、掲載料金は一般的な相場であり、当方の見積額ではありません。正式な料金はご相談内容に応じてお見積もりします。"}]}];
+  const categories = faqData || [];
   const requiredFields = ['core', 'solution'];
   const storageKey = 'ryu.concierge.v2';
   const launcherKey = 'ryu.concierge.launcher.v1';
@@ -38,6 +41,10 @@
   const saved = readSession(storageKey);
   let messages = Array.isArray(saved?.messages) ? saved.messages.filter(validMessage) : [];
   let problem = messages.at(-1)?.type === 'user' ? 'interrupted' : '';
+  // mode は質問か相談か。menu は会話の末尾に出している選択肢の階層。
+  let mode = ['question', 'consult'].includes(saved?.mode) ? saved.mode : '';
+  let menu = typeof saved?.menu === 'string' ? saved.menu : '';
+  if (!messages.length && !menu) menu = 'start';
   let request = null;
   let composing = false;
   let justComposed = false;
@@ -95,7 +102,7 @@
 
   const stylesheet = document.createElement('link');
   stylesheet.rel = 'stylesheet';
-  stylesheet.href = '/concierge.39cd70a5.css';
+  stylesheet.href = '/concierge.2a228488.css';
   const showLauncher = () => { launcherReady = true; scheduleLauncher(); };
   stylesheet.addEventListener('load', showLauncher, { once: true });
   stylesheet.addEventListener('error', showLauncher, { once: true });
@@ -154,14 +161,14 @@
   }
 
   function persist() {
-    saveSession(storageKey, { messages, draft: draft.value });
+    saveSession(storageKey, { messages, draft: draft.value, mode, menu });
   }
 
   function syncComposer() {
     draft.style.height = 'auto';
     draft.style.height = Math.min(draft.scrollHeight, 128) + 'px';
     send.disabled = Boolean(request) || !draft.value.trim();
-    for (const chip of history.querySelectorAll('.chip, .consult')) chip.disabled = Boolean(request);
+    for (const chip of history.querySelectorAll('.chip, .consult, .menu button')) chip.disabled = Boolean(request);
   }
 
   function renderProposal(parent, message) {
@@ -199,10 +206,87 @@
     add(row(history, 'assistant'), 'p', greeting, 'bubble');
     for (const message of messages) renderMessage(message);
     renderChoices();
-    if (!messages.length) {
-      const chips = add(history, 'div', '', 'chips');
-      chips.setAttribute('aria-label', '相談の例');
+  }
+
+  function openMenu(next) {
+    if (request) return;
+    menu = next;
+    if (next === 'consult') mode = 'consult';
+    else if (next !== 'start') mode = 'question';
+    transfer.replaceChildren();
+    persist();
+    renderChoices();
+    syncComposer();
+    scrollLatest();
+  }
+
+  function chooseFaq(category, item) {
+    if (request) return;
+    transfer.replaceChildren();
+    activity.replaceChildren();
+    problem = '';
+    mode = 'question';
+    menu = '';
+    messages.push({ type: 'user', text: item.question, tapped: true }, { type: 'answer', text: item.answer, links: category.links, faq: category.key });
+    persist();
+    for (const chips of history.querySelectorAll('.chips, .consult-again, .menu')) chips.remove();
+    renderMessage(messages.at(-2));
+    const response = renderMessage(messages.at(-1));
+    renderChoices();
+    syncComposer();
+    scrollToResponse(response);
+  }
+
+  // 質問と相談の選択肢。FAQの表示と回答は端末内で完結し、AIは呼び出さない。
+  function renderMenu() {
+    history.querySelector('.menu')?.remove();
+    if (request) return;
+    const last = messages.at(-1);
+    const current = menu.startsWith('faq:') ? categories.find(category => category.key === menu.slice(4)) : null;
+    if (!menu && (mode !== 'question' || !last)) return;
+    const box = add(history, 'div', '', 'menu');
+    const say = text => add(row(box, 'assistant'), 'p', text, 'bubble');
+    const group = (label, className = 'chips') => {
+      const chips = add(box, 'div', '', className);
+      chips.setAttribute('role', 'group');
+      chips.setAttribute('aria-label', label);
+      return chips;
+    };
+    const nav = (...items) => {
+      const controls = add(box, 'div', '', 'menu-nav');
+      for (const [text, handler] of items) button(controls, text, handler, 'text-link');
+    };
+    const toConsult = ['具体的な相談をする', () => openMenu('consult')];
+    if (menu === 'start') {
+      const chips = group('ご希望の内容');
+      button(chips, 'サービスについて質問したい', () => openMenu('categories'), 'chip');
+      button(chips, '具体的な相談をしたい', () => openMenu('consult'), 'chip');
+      if (messages.length) nav(['戻る', () => openMenu('categories')]);
+    } else if (menu === 'categories') {
+      say('ご質問の内容をお選びください。');
+      const chips = group('質問のカテゴリ');
+      for (const category of categories) button(chips, category.label, () => openMenu('faq:' + category.key), 'chip');
+      button(chips, 'その他の質問', () => openMenu('other'), 'chip');
+      nav(['戻る', () => openMenu('start')], toConsult);
+    } else if (current) {
+      say(current.label + 'について、知りたい項目をお選びください。自由に入力してもかまいません。');
+      const list = group(current.label + 'の質問', 'faq-list');
+      for (const item of current.items) button(list, item.question, () => chooseFaq(current, item), 'chip faq');
+      nav(['戻る', () => openMenu('categories')], ['最初から', restart], toConsult);
+    } else if (menu === 'other') {
+      say('ご質問を入力欄にご記入ください。');
+      nav(['戻る', () => openMenu('categories')], toConsult);
+    } else if (menu === 'consult') {
+      say('お困りのことをお気軽にお聞かせください。');
+      const chips = group('相談の例');
       for (const topic of topics) button(chips, topic, () => submit(topic, false), 'chip');
+      nav(['戻る', () => openMenu(messages.length ? 'categories' : 'start')]);
+    } else {
+      const chips = group('次の操作');
+      const asked = categories.find(category => category.key === last.faq);
+      if (asked) button(chips, '同じカテゴリの質問', () => openMenu('faq:' + asked.key), 'chip');
+      button(chips, '別の質問を見る', () => openMenu('categories'), 'chip');
+      button(chips, '具体的な相談をする', () => openMenu('consult'), 'chip consult-start');
     }
   }
 
@@ -220,8 +304,9 @@
   function renderChoices() {
     history.querySelector('.choices')?.remove();
     renderConsult();
+    renderMenu();
     const last = messages.at(-1);
-    if (last?.type !== 'question' || !Array.isArray(last.choices)) return;
+    if (menu || last?.type !== 'question' || !Array.isArray(last.choices)) return;
     const chips = add(history, 'div', '', 'chips choices');
     chips.setAttribute('aria-label', '回答の選択肢');
     for (const choice of last.choices) {
@@ -258,10 +343,14 @@
     const text = value.trim();
     if (request || !text || text.length > inputLimit) return;
     transfer.replaceChildren();
+    // カテゴリの画面から自由入力した場合は質問、相談の例を選んだ場合は相談として扱う。
+    if (menu === 'consult') mode = 'consult';
+    else if (menu === 'categories' || menu === 'other' || menu.startsWith('faq:')) mode = 'question';
+    menu = '';
     messages.push(fromDraft ? { type: 'user', text } : { type: 'user', text, tapped: true });
     if (fromDraft) draft.value = '';
     persist();
-    for (const chips of history.querySelectorAll('.chips, .consult-again')) chips.remove();
+    for (const chips of history.querySelectorAll('.chips, .consult-again, .menu')) chips.remove();
     renderMessage(messages.at(-1));
     requestAnswer();
   }
@@ -284,7 +373,7 @@
       const response = await fetch('/api/concierge', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ version: 2, messages: messages.slice(-contextLimit).map(toRequestMessage) }),
+        body: JSON.stringify({ version: 2, ...(mode === 'question' ? { mode } : {}), messages: messages.slice(-contextLimit).map(toRequestMessage) }),
         signal: pending.signal,
       });
       if (request !== pending) return;
@@ -311,6 +400,7 @@
       }
       if (typeof data.summary === 'string' && data.summary.trim()) message.summary = data.summary;
       messages.push(message);
+      if (message.type === 'question' || message.type === 'proposal') mode = 'consult';
       responseStart = renderMessage(message);
       renderChoices();
       persist();
@@ -320,6 +410,7 @@
       clearTimeout(timeout);
       if (request === pending) {
         request = null;
+        renderChoices();
         renderActivity(responseStart);
       }
     }
@@ -480,6 +571,8 @@
     request = null;
     pending?.abort();
     messages = [];
+    mode = '';
+    menu = 'start';
     draft.value = '';
     problem = '';
     unopenedResponse = null;

@@ -2,8 +2,11 @@
   if (document.documentElement.lang !== 'ja' || /^\/(?:en|secret)(?:[/.]|$)/.test(location.pathname)) return;
 
   const photo = '/operator-photo.png';
-  const greeting = 'こんにちは。劉政成のAIコンシェルジュです。AIの導入や業務改善、社員研修など、お困りのことをお気軽にお聞かせください。';
+  const greeting = 'こんにちは。劉政成のAIコンシェルジュです。ご希望の内容をお選びください。';
   const topics = ['業務を効率化したい', 'AIを導入したい', '社内研修を実施したい', 'システムを開発したい', 'DXを推進したい', '費用感を知りたい', '実績・スキルを知りたい', 'その他の相談'];
+  // ビルド時に、サイトのページと同じFAQデータへ置き換える（scripts/build-worker.mjs）。
+  const faqData = /*FAQ_DATA*/null;
+  const categories = faqData || [];
   const requiredFields = ['core', 'solution'];
   const storageKey = 'ryu.concierge.v2';
   const launcherKey = 'ryu.concierge.launcher.v1';
@@ -38,6 +41,10 @@
   const saved = readSession(storageKey);
   let messages = Array.isArray(saved?.messages) ? saved.messages.filter(validMessage) : [];
   let problem = messages.at(-1)?.type === 'user' ? 'interrupted' : '';
+  // mode は質問か相談か。menu は会話の末尾に出している選択肢の階層。
+  let mode = ['question', 'consult'].includes(saved?.mode) ? saved.mode : '';
+  let menu = typeof saved?.menu === 'string' ? saved.menu : '';
+  if (!messages.length && !menu) menu = 'start';
   let request = null;
   let composing = false;
   let justComposed = false;
@@ -154,14 +161,14 @@
   }
 
   function persist() {
-    saveSession(storageKey, { messages, draft: draft.value });
+    saveSession(storageKey, { messages, draft: draft.value, mode, menu });
   }
 
   function syncComposer() {
     draft.style.height = 'auto';
     draft.style.height = Math.min(draft.scrollHeight, 128) + 'px';
     send.disabled = Boolean(request) || !draft.value.trim();
-    for (const chip of history.querySelectorAll('.chip, .consult')) chip.disabled = Boolean(request);
+    for (const chip of history.querySelectorAll('.chip, .consult, .menu button')) chip.disabled = Boolean(request);
   }
 
   function renderProposal(parent, message) {
@@ -199,10 +206,87 @@
     add(row(history, 'assistant'), 'p', greeting, 'bubble');
     for (const message of messages) renderMessage(message);
     renderChoices();
-    if (!messages.length) {
-      const chips = add(history, 'div', '', 'chips');
-      chips.setAttribute('aria-label', '相談の例');
+  }
+
+  function openMenu(next) {
+    if (request) return;
+    menu = next;
+    if (next === 'consult') mode = 'consult';
+    else if (next !== 'start') mode = 'question';
+    transfer.replaceChildren();
+    persist();
+    renderChoices();
+    syncComposer();
+    scrollLatest();
+  }
+
+  function chooseFaq(category, item) {
+    if (request) return;
+    transfer.replaceChildren();
+    activity.replaceChildren();
+    problem = '';
+    mode = 'question';
+    menu = '';
+    messages.push({ type: 'user', text: item.question, tapped: true }, { type: 'answer', text: item.answer, links: category.links, faq: category.key });
+    persist();
+    for (const chips of history.querySelectorAll('.chips, .consult-again, .menu')) chips.remove();
+    renderMessage(messages.at(-2));
+    const response = renderMessage(messages.at(-1));
+    renderChoices();
+    syncComposer();
+    scrollToResponse(response);
+  }
+
+  // 質問と相談の選択肢。FAQの表示と回答は端末内で完結し、AIは呼び出さない。
+  function renderMenu() {
+    history.querySelector('.menu')?.remove();
+    if (request) return;
+    const last = messages.at(-1);
+    const current = menu.startsWith('faq:') ? categories.find(category => category.key === menu.slice(4)) : null;
+    if (!menu && (mode !== 'question' || !last)) return;
+    const box = add(history, 'div', '', 'menu');
+    const say = text => add(row(box, 'assistant'), 'p', text, 'bubble');
+    const group = (label, className = 'chips') => {
+      const chips = add(box, 'div', '', className);
+      chips.setAttribute('role', 'group');
+      chips.setAttribute('aria-label', label);
+      return chips;
+    };
+    const nav = (...items) => {
+      const controls = add(box, 'div', '', 'menu-nav');
+      for (const [text, handler] of items) button(controls, text, handler, 'text-link');
+    };
+    const toConsult = ['具体的な相談をする', () => openMenu('consult')];
+    if (menu === 'start') {
+      const chips = group('ご希望の内容');
+      button(chips, 'サービスについて質問したい', () => openMenu('categories'), 'chip');
+      button(chips, '具体的な相談をしたい', () => openMenu('consult'), 'chip');
+      if (messages.length) nav(['戻る', () => openMenu('categories')]);
+    } else if (menu === 'categories') {
+      say('ご質問の内容をお選びください。');
+      const chips = group('質問のカテゴリ');
+      for (const category of categories) button(chips, category.label, () => openMenu('faq:' + category.key), 'chip');
+      button(chips, 'その他の質問', () => openMenu('other'), 'chip');
+      nav(['戻る', () => openMenu('start')], toConsult);
+    } else if (current) {
+      say(current.label + 'について、知りたい項目をお選びください。自由に入力してもかまいません。');
+      const list = group(current.label + 'の質問', 'faq-list');
+      for (const item of current.items) button(list, item.question, () => chooseFaq(current, item), 'chip faq');
+      nav(['戻る', () => openMenu('categories')], ['最初から', restart], toConsult);
+    } else if (menu === 'other') {
+      say('ご質問を入力欄にご記入ください。');
+      nav(['戻る', () => openMenu('categories')], toConsult);
+    } else if (menu === 'consult') {
+      say('お困りのことをお気軽にお聞かせください。');
+      const chips = group('相談の例');
       for (const topic of topics) button(chips, topic, () => submit(topic, false), 'chip');
+      nav(['戻る', () => openMenu(messages.length ? 'categories' : 'start')]);
+    } else {
+      const chips = group('次の操作');
+      const asked = categories.find(category => category.key === last.faq);
+      if (asked) button(chips, '同じカテゴリの質問', () => openMenu('faq:' + asked.key), 'chip');
+      button(chips, '別の質問を見る', () => openMenu('categories'), 'chip');
+      button(chips, '具体的な相談をする', () => openMenu('consult'), 'chip consult-start');
     }
   }
 
@@ -220,8 +304,9 @@
   function renderChoices() {
     history.querySelector('.choices')?.remove();
     renderConsult();
+    renderMenu();
     const last = messages.at(-1);
-    if (last?.type !== 'question' || !Array.isArray(last.choices)) return;
+    if (menu || last?.type !== 'question' || !Array.isArray(last.choices)) return;
     const chips = add(history, 'div', '', 'chips choices');
     chips.setAttribute('aria-label', '回答の選択肢');
     for (const choice of last.choices) {
@@ -258,10 +343,14 @@
     const text = value.trim();
     if (request || !text || text.length > inputLimit) return;
     transfer.replaceChildren();
+    // カテゴリの画面から自由入力した場合は質問、相談の例を選んだ場合は相談として扱う。
+    if (menu === 'consult') mode = 'consult';
+    else if (menu === 'categories' || menu === 'other' || menu.startsWith('faq:')) mode = 'question';
+    menu = '';
     messages.push(fromDraft ? { type: 'user', text } : { type: 'user', text, tapped: true });
     if (fromDraft) draft.value = '';
     persist();
-    for (const chips of history.querySelectorAll('.chips, .consult-again')) chips.remove();
+    for (const chips of history.querySelectorAll('.chips, .consult-again, .menu')) chips.remove();
     renderMessage(messages.at(-1));
     requestAnswer();
   }
@@ -284,7 +373,7 @@
       const response = await fetch('/api/concierge', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ version: 2, messages: messages.slice(-contextLimit).map(toRequestMessage) }),
+        body: JSON.stringify({ version: 2, ...(mode === 'question' ? { mode } : {}), messages: messages.slice(-contextLimit).map(toRequestMessage) }),
         signal: pending.signal,
       });
       if (request !== pending) return;
@@ -311,6 +400,7 @@
       }
       if (typeof data.summary === 'string' && data.summary.trim()) message.summary = data.summary;
       messages.push(message);
+      if (message.type === 'question' || message.type === 'proposal') mode = 'consult';
       responseStart = renderMessage(message);
       renderChoices();
       persist();
@@ -320,6 +410,7 @@
       clearTimeout(timeout);
       if (request === pending) {
         request = null;
+        renderChoices();
         renderActivity(responseStart);
       }
     }
@@ -480,6 +571,8 @@
     request = null;
     pending?.abort();
     messages = [];
+    mode = '';
+    menu = 'start';
     draft.value = '';
     problem = '';
     unopenedResponse = null;

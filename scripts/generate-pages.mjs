@@ -1811,3 +1811,24 @@ for (const [filename, contents] of outputs) {
 }
 
 console.log(`Generated ${outputs.size} localized HTML and sitemap files.`);
+
+// AIコンシェルジュの「質問」で使うFAQ。ページと同じデータから作るので、ここに文面を書き写さない。
+const faqCategory = (key, label, slug) => {
+  const page = serviceRecord(slug).ja;
+  return { key, label, links: [{ title: page.h1, url: page.path }], items: page.faqs.map(({ question, answer }) => ({ question, answer })) };
+};
+export const conciergeFaq = [
+  faqCategory("consulting", "AI・DXコンサルティング", "consulting"),
+  faqCategory("training", "法人向けAI・IT研修", "training"),
+  faqCategory("bpr", "BPR・業務改善", "bpr"),
+  faqCategory("poc", "AI・PoC開発", "poc"),
+  faqCategory("dify", "Dify", "dify"),
+  faqCategory("gas", "GAS・Google Workspace", "gas"),
+  faqCategory("automation", "業務自動化", "n8n"),
+  faqCategory("rag", "RAG開発", "rag"),
+  faqCategory("claude_code", "Claude Code研修", "claude-code-training"),
+  {
+    key: "pricing", label: "料金について", links: [{ title: pricingCopy.ja.h1, url: pricingCopy.ja.path }],
+    items: pricingItems.map(([name, price, factor]) => ({ question: name, answer: `${price.replace(/<br>/g, "\n")}\n${pricingCopy.ja.factor}${factor}\n\n${pricingCopy.ja.lead}` })),
+  },
+];
