@@ -95,7 +95,7 @@
 
   const stylesheet = document.createElement('link');
   stylesheet.rel = 'stylesheet';
-  stylesheet.href = '/concierge.f0db3050.css';
+  stylesheet.href = '/concierge.39cd70a5.css';
   const showLauncher = () => { launcherReady = true; scheduleLauncher(); };
   stylesheet.addEventListener('load', showLauncher, { once: true });
   stylesheet.addEventListener('error', showLauncher, { once: true });
@@ -171,7 +171,7 @@
     for (const paragraph of proposalParagraphs(proposal)) add(copy, 'p', paragraph);
     const actions = add(card, 'div', '', 'card-actions');
     add(actions, 'p', 'ここまでの内容を要約します。ご確認・修正のうえ、送信いただけます。');
-    button(actions, '劉政成に直接相談する', () => reviewProposal(message), 'primary consult');
+    button(actions, '劉政成に直接相談する', reviewConsultation, 'primary consult');
     add(actions, 'span', 'ご相談・お見積りは無料です', 'free');
     const followup = add(actions, 'a', 'もう少しAIに相談する', 'text-link');
     followup.href = '#concierge-message';
@@ -206,8 +206,20 @@
     }
   }
 
+  // 提案後に会話が続いた場合や、直接相談を希望された場合は、最新の返答にも相談ボタンを出す。
+  function renderConsult() {
+    history.querySelector('.consult-again')?.remove();
+    const last = messages.at(-1);
+    if (!last || ['user', 'proposal', 'decline'].includes(last.type)) return;
+    const asked = messages.findLast(message => message.type === 'user')?.text;
+    if (!messages.some(message => message.type === 'proposal') && !/直接.{0,4}相談|劉.{0,8}相談/.test(asked)) return;
+    const box = add(history, 'div', '', 'consult-again');
+    button(box, '劉政成に直接相談する', reviewConsultation, 'primary consult');
+  }
+
   function renderChoices() {
     history.querySelector('.choices')?.remove();
+    renderConsult();
     const last = messages.at(-1);
     if (last?.type !== 'question' || !Array.isArray(last.choices)) return;
     const chips = add(history, 'div', '', 'chips choices');
@@ -249,7 +261,7 @@
     messages.push(fromDraft ? { type: 'user', text } : { type: 'user', text, tapped: true });
     if (fromDraft) draft.value = '';
     persist();
-    for (const chips of history.querySelectorAll('.chips')) chips.remove();
+    for (const chips of history.querySelectorAll('.chips, .consult-again')) chips.remove();
     renderMessage(messages.at(-1));
     requestAnswer();
   }
@@ -297,6 +309,7 @@
         problem = 'failed';
         return;
       }
+      if (typeof data.summary === 'string' && data.summary.trim()) message.summary = data.summary;
       messages.push(message);
       responseStart = renderMessage(message);
       renderChoices();
@@ -327,12 +340,15 @@
     return true;
   }
 
-  function reviewProposal(message) {
-    const earlier = messages.slice(0, messages.indexOf(message));
-    const previousProposal = earlier.findLastIndex(item => item.type === 'proposal');
-    const userInput = earlier.slice(previousProposal + 1).filter(item => item.type === 'user');
-    const summary = message.proposal.summary?.trim() || userInput.map(item => item.text).join('\n\n');
-    review('相談の要約\n' + summary + '\n\nAIの提案\n' + proposalParagraphs(message.proposal).join('\n\n'));
+  // 転記内容は、どのボタンから開いても会話の最新状態から作る。
+  function reviewConsultation() {
+    const summaryOf = message => (message.type === 'proposal' ? message.proposal.summary : message.summary)?.trim();
+    const summarized = messages.findLastIndex(summaryOf);
+    const proposal = messages.findLast(message => message.type === 'proposal');
+    const added = messages.slice(summarized + 1).filter(message => message.type === 'user').map(message => message.text);
+    const summary = [summarized < 0 ? '' : summaryOf(messages[summarized]), ...added].filter(Boolean).join('\n');
+    const advice = proposal ? '\n\nAIの提案\n' + proposalParagraphs(proposal.proposal).join('\n\n') : '';
+    review('相談の要約\n' + summary + advice);
   }
 
   function reviewUnanswered() {

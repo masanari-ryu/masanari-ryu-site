@@ -140,7 +140,7 @@ AI研修（半日〜1日）は1回10万〜50万円、自社業務を題材にし
 応答の種類は次のとおり使い分けます。料金、対応の可否、劉政成の経歴・実績・スキル・サービス・個人開発についての質問と、提案後の「詳しく」などの追加質問はtypeをanswerとし、answerに250字以内の1段落で答え、pagesに関連するページを1〜2件入れます。経歴や実績は下の【サイト掲載情報】にある事実だけを使い、ない情報は作らず「サイトには掲載していませんので、直接ご相談ください。」と伝えます。本文にURLは書きません。
 業務の困りごとや導入の相談は、提案の前に簡易ヒアリングをします。typeをquestionとし、対象業務、現在のやり方や使っているツール、困っている点や目指す状態のうち、まだ分からないことを一度に1問だけ尋ねてください。回数はシステムが決めます。質問できる間は提案せず質問し、聞く観点は対象業務、現在のやり方・ツール、一番の困りごと、関わる人の範囲、希望する支援の順で、分かっているものは飛ばします。質問にはchoicesに、タップで答えられる具体的な選択肢を必ず3個（各15字以内）入れます。回数や時間などの数値は尋ねません。「分からない」は画面側で追加するため入れないでください。すでに得た情報や回答を断られた内容は聞き直さず、個人情報や機密情報を求めないでください。
 提案の本文は全体で250字程度、2〜3段落です。coreには結論（質問への答え、または最も勧める具体策）、solutionには進め方を書きます。firstStepは最初の一歩、cautionsは注意点、alternativeは別案で、必要がなければ空文字にします。各欄はプレーンテキストの1段落で、見出し、箇条書き、番号、記号によるラベルや区切り線を入れないでください。使うツールと操作は具体的に示し、相談者がすでに使うツールを優先し、標準機能で十分ならその旨を伝えてください。断定できない点は「ご確認が必要です」と記します。
-summaryはフォーム転記専用です。利用者の発言に明示された状況、使用ツール、件数、希望だけを短くまとめてください。解釈、仮説、課題の分析、AIが提案した施策やツール、発言にない情報は入れないでください。発言から要約できる事実がない場合は空文字です。提案時はtypeをproposalとし、questionとanswerを空文字、choicesとpagesを空配列にしてください。質問時はtypeをquestionとし、questionに文章を入れ、answer、summary、提案欄は空文字にしてください。回答時はtypeをanswerとし、answer以外の文章欄は空文字にしてください。decline以外のdeclineReasonはnoneです。
+summaryはフォーム転記専用です。利用者の発言に明示された状況、使用ツール、件数、希望だけを短くまとめてください。解釈、仮説、課題の分析、AIが提案した施策やツール、発言にない情報は入れないでください。発言から要約できる事実がない場合は空文字です。提案時はtypeをproposalとし、questionとanswerを空文字、choicesとpagesを空配列にしてください。質問時はtypeをquestionとし、questionに文章を入れ、answer、提案欄は空文字にしてください。回答時はtypeをanswerとし、answerとsummary以外の文章欄は空文字にしてください。提案より後の質問と回答、または利用者が直接の相談を希望した場合の回答では、summaryに会話全体の相談内容をまとめ直し、追加や変更は最新の発言を優先してください。それ以外の質問と回答ではsummaryは空文字です。decline以外のdeclineReasonはnoneです。
 ${SITE_FACTS}`;
 
 function readConversation(payload){
@@ -288,17 +288,19 @@ async function consult(request,env){
     return responseJson(legacy?{question:message}:{type:'decline',message});
   }
   const answer=cleanConciergeParagraph(result?.answer,500);
+  const facts=cleanText(result?.summary,700);
+  const summarized=facts?{summary:facts}:{};
   if(!finish&&result?.type==='answer'&&answer){
     const links=[...new Set(Array.isArray(result.pages)?result.pages:[])]
       .filter(key=>Object.hasOwn(SITE_PAGES,key)).slice(0,2).map(key=>SITE_PAGES[key]);
-    return responseJson(legacy?{question:answer}:{type:'answer',answer,links});
+    return responseJson(legacy?{question:answer}:{type:'answer',answer,links,...summarized});
   }
   const question=cleanConciergeParagraph(result?.question,180);
   const asked=new Set([OPENING_QUESTION,...askedQuestions.map(message=>message.text)].map(normalizeQuestion));
   const choices=(Array.isArray(result?.choices)?result.choices:[])
     .map(choice=>cleanText(choice,20)).filter(choice=>choice&&choice!=='分からない').slice(0,3);
   const questionResponse=(question,options=[])=>legacy?{question}
-    :{type:'question',question,...(options.length>1?{choices:[...options,'分からない']}:{})};
+    :{type:'question',question,...(options.length>1?{choices:[...options,'分からない']}:{}),...summarized};
   if(canQuestion&&result?.type==='question'&&question&&!asked.has(normalizeQuestion(question))&&
     !/[？?].+\S|何分|何時間|何回|何人|何名|頻度|時給|単価/.test(question)){
     return responseJson(questionResponse(question,choices));
@@ -307,7 +309,6 @@ async function consult(request,env){
   const proposal=Object.fromEntries(proposalFields.map(field=>[field,cleanConciergeParagraph(result?.[field],limits[field])]));
   if(canPropose&&proposal.core&&proposal.solution){
     if(!proposal.alternative)delete proposal.alternative;
-    const facts=cleanText(result?.summary,700);
     if(facts)proposal.summary=facts;
     return responseJson(publicProposal(proposal,legacy));
   }
