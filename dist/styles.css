@@ -55,7 +55,6 @@
 .hero-stats small{margin-left:2px;font-size:.45em}
 html[lang="ja"] .hero-grid{min-height:calc(100vh - 78px);align-content:center;gap:36px 4vw;padding-block:44px 32px}
 .about-photo{display:block;width:min(100%,260px);height:auto;margin:32px 0 24px}
-.about-secret{display:inline-block;margin-top:18px;padding:10px 0;color:var(--blue);font-size:14px;text-decoration:underline;text-underline-offset:4px}
 @media(max-width:680px){
 html[lang="ja"] .hero-grid{min-height:0;gap:26px;padding-block:44px 48px}
 .hero-stats{order:1;grid-template-columns:1fr;padding-top:0}

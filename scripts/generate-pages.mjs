@@ -1268,7 +1268,7 @@ function aboutSection(lang) {
     [ja ? "2025–現在" : "2025–Present", "AI / DX Consultant", ja ? "生成AI・DXコンサルティング、法人研修、BPR、業務改善、AI・業務自動化。" : "AI & DX consulting, corporate training, BPR, process improvement and intelligent automation."],
   ];
   return `<section class="section about-section" id="about"><div class="container">
-      <div class="about-grid"><div class="about-sticky reveal"><p class="eyebrow">04 — ABOUT</p><h2>${ja ? phrases("業務と技術の｜間をつなぐ。") : "Bridging Business<br>and Technology."}</h2>${ja ? '<img class="about-photo" src="/profile-ryu.webp" width="640" height="630" loading="lazy" alt="劉 政成の顔写真">' : ""}<div class="signature"><strong>${ja ? "劉 政成" : "Masanari Ryu"}</strong><span>AI / DX Consultant<br>&amp; Corporate Trainer</span></div>${ja ? '<a class="about-secret" href="/secret">仕事以外の顔は、裏ページで →</a>' : ""}</div>
+      <div class="about-grid"><div class="about-sticky reveal"><p class="eyebrow">04 — ABOUT</p><h2>${ja ? phrases("業務と技術の｜間をつなぐ。") : "Bridging Business<br>and Technology."}</h2>${ja ? '<img class="about-photo" src="/profile-ryu.webp" width="640" height="630" loading="lazy" alt="劉 政成の顔写真">' : ""}<div class="signature"><strong>${ja ? "劉 政成" : "Masanari Ryu"}</strong><span>AI / DX Consultant<br>&amp; Corporate Trainer</span></div></div>
         <div class="about-body reveal">${paragraphs.map((paragraph) => `<p>${paragraph}</p>`).join("")}</div>
       </div>
       <details class="career-details"><summary>${ja ? "これまでの経歴を見る" : "View career history"}</summary><div class="timeline reveal">
