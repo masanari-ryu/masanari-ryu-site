@@ -14,125 +14,87 @@
   const CABBAGE=['..gggg..','.gGgGgg.','gGgggGgg','gggGgggg','.gwwwwg.','.wwWwWw.','.wWwwww.','..wwww..'];
   const CABBAGE_COLORS={g:'#7fd13b',G:'#3f9a2a',w:'#fffbe0',W:'#cfd8a8'};
 
+  // 15秒よけるだけのレース。96×120ドット、黒＋4色。
   function initRace(){
     const canvas=document.querySelector('#race-canvas');
     const start=document.querySelector('#race-start');
     const message=document.querySelector('#race-message');
     if(!canvas||!start||!message)return;
     const ctx=canvas.getContext('2d');
-    const W=240,H=300,GOAL=2000,LIMIT=60,ROAD=132;
-    const CHILI=['.....gg.','....gg..','...rrr..','..rrrr..','..rrr...','.rrr....','.rr.....','r.......'];
-    const GARLIC=['...ww...','...ww...','..wwww..','.wwPwww.','wwPwwPww','wwPwwPww','.wwwwww.','..wwww..'];
-    const ITEMS=[
-      {name:'白菜',rows:CABBAGE,colors:CABBAGE_COLORS},
-      {name:'唐辛子',rows:CHILI,colors:{g:'#5bd04a',r:'#ff4a3d'}},
-      {name:'にんにく',rows:GARLIC,colors:{w:'#fff6ea',P:'#c99ad6'}}
-    ];
-    // 上から見た軽トラと軽バン
-    const TRUCK=['.kyyyyyyk.','.yyyyyyyy.','.yccccccy.','.yccccccy.','.yyyyyyyy.','.tttttttt.','ktbbbbbbtk','.tbbbbbbt.','.tbgbbgbt.','.tbbbbbbt.','.tbbgbbbt.','ktbbbbbbtk','.tttttttt.','.rttttttr.'];
-    const VAN=['.vvvvvvvv.','.vccccccv.','kvccccccvk','.vvvvvvvv.','.vsvvvvsv.','.vsvvvvsv.','.vsvvvvsv.','.vvvvvvvv.','kvvvvvvvvk','.vccccccv.','.rvvvvvvr.'];
-    const TRUCK_COLORS={k:'#11111c',y:'#ffd23f',c:'#7ee0ff',t:'#e8e8f2',b:'#8a5a34',g:'#7fd13b',r:'#ff4a3d'};
-    const VAN_COLORS=['#ff8fc7','#5ce0c0','#b79bff','#f5f0e0'];
+    const W=96,H=120,LIMIT=15,LANE=16,LEFT=16,CAR_Y=100,STEP=1/30;
+    const COLORS={W:'#f4f4f4',C:'#00c8d8',M:'#e048b0',Y:'#f0d820'};
+    const CAR=['..####..','.######.','##....##','##....##','########','.######.','.######.','########','##.##.##','##.##.##','########','.#....#.'];
+    const GLYPHS={'0':'111101101101111','1':'010110010010111','2':'111001111100111','3':'111001111001111','4':'101101111001001','5':'111100111001111','6':'111100111101111','7':'111001001001001','8':'111101111101111','9':'111101111001111',A:'010101111101101',C:'111100100100111',E:'111100111100111',G:'111100101101111',I:'111010010010111',L:'100100100100111',M:'101111111101101',O:'111101101101111',R:'110101110101101',S:'111100111001111',T:'111010010010010','!':'010010010000010'};
     const keys={left:false,right:false};
-    let running=false,frame=0,last=0,x=0,speed=0,dist=0,time=0,count=0,stun=0,objects=[],nextObject=0,flash='';
-    let best=0;
-    try{best=Number(window.localStorage.getItem('ryu_race_best'))||0}catch{}
+    let running=false,last=0,rest=0,time=0,x=44,cars=[],nextRow=0,free=1,road=0;
 
-    const center=(meters)=>W/2+Math.sin(meters/95)*26+Math.sin(meters/41)*10;
-    const metersAt=(y)=>dist+(H-60-y)/6;
-
-    function text(value,tx,ty,color,size,align){
-      ctx.font='bold '+(size||12)+'px "MS Gothic","Osaka-Mono",monospace';
-      ctx.textAlign=align||'left';
-      ctx.fillStyle='#000';ctx.fillText(value,tx+1,ty+1);
-      ctx.fillStyle=color;ctx.fillText(value,tx,ty);
+    const dot=(color,dx,dy,w,h)=>{ctx.fillStyle=color;ctx.fillRect(dx,dy,w,h)};
+    const car=(cx,cy,color)=>drawSprite(ctx,CAR,{'#':color},cx,cy,1);
+    function word(value,tx,ty,color,scale){
+      [...value].forEach((letter,index)=>{
+        const bits=GLYPHS[letter];
+        if(!bits)return;
+        for(let i=0;i<15;i+=1)if(bits[i]==='1')dot(color,tx+(index*4+i%3)*scale,ty+Math.floor(i/3)*scale,scale,scale);
+      });
     }
+    const middle=(value,ty,color,scale)=>word(value,Math.round((W-(value.length*4-1)*scale)/2),ty,color,scale);
 
     function draw(){
-      for(let y=0;y<H;y+=4){
-        const m=metersAt(y),mid=Math.round(center(m)),left=mid-ROAD/2,band=Math.floor(m/4);
-        // 左は海、右は夕方の町
-        ctx.fillStyle=band%3===0?'#1f5f9c':'#174b86';ctx.fillRect(0,y,left-10,4);
-        ctx.fillStyle='#e6b36a';ctx.fillRect(left-14,y,14,4);
-        ctx.fillStyle=band%2?'#5a4a3c':'#665544';ctx.fillRect(left+ROAD,y,W,4);
-        ctx.fillStyle=band%2?'#3d3358':'#423861';ctx.fillRect(left,y,ROAD,4);
-        ctx.fillStyle='#ffe9b0';ctx.fillRect(left+2,y,2,4);ctx.fillRect(left+ROAD-4,y,2,4);
-        if(band%3===0)ctx.fillRect(mid-1,y,2,4);
+      dot('#000',0,0,W,H);
+      for(let y=(Math.floor(road)%16)-16;y<H;y+=16){
+        dot(COLORS.C,LEFT-3,y,2,10);dot(COLORS.C,W-LEFT+1,y,2,10);
+        dot(COLORS.W,W/2-1,y+4,1,6);
       }
-      for(let n=Math.floor(dist/14);n<Math.floor(dist/14)+7;n+=1){
-        const m=n*14,y=H-60-(m-dist)*6,hx=Math.round(center(m)+ROAD/2+8);
-        ctx.fillStyle=['#a8433f','#38708a','#7b5a9a'][n%3];ctx.fillRect(hx,Math.round(y),34,24);
-        ctx.fillStyle='#ffd98a';ctx.fillRect(hx+5,Math.round(y)+10,6,6);ctx.fillRect(hx+17,Math.round(y)+10,6,6);
-      }
-      if(GOAL-dist<60){
-        const y=Math.round(H-60-(GOAL-dist)*6),left=Math.round(center(GOAL)-ROAD/2);
-        ctx.fillStyle='#ff5ce1';ctx.fillRect(left,y,ROAD,16);
-        text('わが家',left+ROAD/2,y+13,'#fff',12,'center');
-      }
-      objects.forEach((o)=>{
-        const y=H-60-(o.m-dist)*6,ox=center(o.m)+o.lane;
-        if(o.item)drawSprite(ctx,o.item.rows,o.item.colors,ox-8,y-8,2);
-        else drawSprite(ctx,VAN,{k:'#11111c',v:o.color,c:'#27405e',s:'#ffffff',r:'#ff4a3d'},ox-10,y-11,2);
-      });
-      if(!(stun>0&&Math.floor(stun*12)%2))drawSprite(ctx,TRUCK,TRUCK_COLORS,x-10,H-74,2);
-      ctx.fillStyle='rgba(0,0,24,.82)';ctx.fillRect(0,0,W,22);
-      text('のこり'+Math.max(0,Math.ceil(LIMIT-time))+'秒',6,15,time>LIMIT-10?'#ff7b7b':'#ffff66');
-      text('食材'+count,W/2,15,'#8dff8d',12,'center');
-      text('あと'+Math.max(0,Math.ceil(GOAL-dist))+'m',W-6,15,'#7ee0ff',12,'right');
-      if(flash)text(flash,W/2,60,'#fff',14,'center');
+      cars.forEach((o)=>car(o.x,Math.round(o.y),COLORS.M));
+      car(Math.round(x),CAR_Y,COLORS.Y);
+      dot('#000',0,0,W,9);
+      word('TIME '+String(Math.max(0,Math.ceil(LIMIT-time))).padStart(2,'0'),34,2,COLORS.W,1);
     }
 
-    function finish(goal){
+    function finish(clear){
       running=false;keys.left=keys.right=false;
-      const score=goal?Math.ceil(LIMIT-time)*20+count*50:count*50;
-      if(score>best){best=score;try{window.localStorage.setItem('ryu_race_best',String(best))}catch{}}
-      flash='';draw();
-      ctx.fillStyle='rgba(0,0,60,.88)';ctx.fillRect(14,96,W-28,96);
-      text(goal?'夕飯に間に合った！':'おなかがすいた…',W/2,122,'#ffff66',16,'center');
-      text('食材 '+count+'個',W/2,146,'#fff',12,'center');
-      text('SCORE '+score+' / BEST '+best,W/2,172,'#8dff8d',12,'center');
-      message.textContent=(goal?'夕飯に間に合いました！':'時間切れです。')+' 食材'+count+'個、スコア'+score+'点、自己ベスト'+best+'点。';
-      start.textContent='もう一度走る';start.hidden=false;
+      dot('#000',10,42,W-20,22);
+      middle(clear?'CLEAR!':'MISS!',48,clear?COLORS.Y:COLORS.M,2);
+      message.textContent=clear?'15秒よけきりました！':'ぶつかりました。記録は'+Math.floor(time)+'秒です。';
+      start.textContent='もう一度';start.hidden=false;
+    }
+
+    function step(){
+      time+=STEP;
+      const speed=62+time*3.4;
+      road+=speed*STEP;
+      x=Math.max(LEFT,Math.min(W-LEFT-8,x+((keys.right?1:0)-(keys.left?1:0))*2));
+      if(time>=nextRow&&time<LIMIT-1){
+        // 空いた車線は毎回となりまでしか動かないので、必ず通り抜けられる
+        free=Math.max(0,Math.min(3,free+Math.floor(Math.random()*3)-1));
+        const lanes=[0,1,2,3].filter((lane)=>lane!==free).sort(()=>Math.random()-.5).slice(0,time<4?1:2);
+        lanes.forEach((lane)=>cars.push({x:LEFT+lane*LANE+4,y:-12}));
+        nextRow=time+.95-time*.02;
+      }
+      cars.forEach((o)=>{o.y+=speed*STEP});
+      cars=cars.filter((o)=>o.y<H);
+      return cars.some((o)=>Math.abs(o.x-x)<7&&Math.abs(o.y-CAR_Y)<11);
     }
 
     function tick(now){
       if(!running)return;
-      const dt=Math.min((now-last)/1000,.05);last=now;
-      time+=dt;stun=Math.max(0,stun-dt);
-      speed=Math.min(stun>0?16:52,speed+(stun>0?0:26*dt));
-      dist+=speed*dt;
-      const direction=(keys.right?1:0)-(keys.left?1:0);
-      const mid=center(dist),side=ROAD/2-13;
-      x=Math.max(mid-side,Math.min(mid+side,x+direction*150*dt));
-      if(dist>nextObject&&dist<GOAL-70){
-        const m=dist+45,item=Math.random()<.45?ITEMS[Math.floor(Math.random()*ITEMS.length)]:null;
-        objects.push({m,lane:(Math.floor(Math.random()*4)-1.5)*30,item,v:item?0:17,color:VAN_COLORS[Math.floor(Math.random()*VAN_COLORS.length)]});
-        nextObject=dist+13+Math.random()*9-Math.min(6,dist/350);
+      rest+=Math.min((now-last)/1000,.1);last=now;
+      while(rest>=STEP){
+        rest-=STEP;
+        const hit=step();
+        if(hit||time>=LIMIT){draw();return finish(!hit)}
       }
-      objects=objects.filter((o)=>{
-        o.m+=o.v*dt;
-        const y=H-60-(o.m-dist)*6,ox=center(o.m)+o.lane;
-        if(Math.abs(ox-x)<17&&Math.abs(y-(H-60))<(o.item?20:22)){
-          if(o.item){count+=1;flash=o.item.name+' ゲット！';window.setTimeout(()=>{flash=''},600);return false}
-          if(stun<=0){stun=1.1;speed=10;flash='ごつん！';window.setTimeout(()=>{flash=''},600);return false}
-        }
-        return y<H+30;
-      });
-      if(dist>=GOAL)return finish(true);
-      if(time>=LIMIT)return finish(false);
       draw();
-      frame=window.requestAnimationFrame(tick);
+      window.requestAnimationFrame(tick);
     }
 
-    function begin(){
-      window.cancelAnimationFrame(frame);
-      dist=0;time=0;count=0;stun=0;speed=20;objects=[];nextObject=10;flash='';x=center(0);
+    start.addEventListener('click',()=>{
+      if(running)return;
+      time=0;rest=0;x=44;cars=[];nextRow=.4;free=1;road=0;
       running=true;start.hidden=true;message.textContent='';
       canvas.focus({preventScroll:true});
-      last=window.performance.now();frame=window.requestAnimationFrame(tick);
-    }
-
-    start.addEventListener('click',begin);
+      last=window.performance.now();window.requestAnimationFrame(tick);
+    });
     const map={ArrowLeft:'left',a:'left',ArrowRight:'right',d:'right'};
     canvas.addEventListener('keydown',(event)=>{
       const side=map[event.key];
@@ -149,9 +111,7 @@
     canvas.addEventListener('pointerdown',(event)=>{if(running){canvas.setPointerCapture(event.pointerId);steer(event)}});
     canvas.addEventListener('pointermove',(event)=>{if(event.buttons)steer(event)});
     ['pointerup','pointercancel'].forEach((type)=>canvas.addEventListener(type,()=>{keys.left=keys.right=false}));
-    x=center(0);
-    objects=[{m:14,lane:-45,item:ITEMS[0],v:0},{m:24,lane:15,item:null,v:0,color:VAN_COLORS[1]},{m:31,lane:-15,item:ITEMS[1],v:0}];
-    draw();objects=[];
+    cars=[{x:20,y:30},{x:68,y:58}];draw();cars=[];
   }
 
   function initMaze(){

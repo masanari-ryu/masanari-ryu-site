@@ -54,6 +54,7 @@ const fingerprintedFiles = [
   "secret.css",
   "secret.js",
   "secret-games.js",
+  "secret-dialup.js",
 ];
 const staticFiles = [
   "icon-consulting-v2.svg", "icon-training-v2.svg", "icon-bpr-v2.svg", "icon-poc-v2.svg",

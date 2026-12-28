@@ -742,6 +742,8 @@ assert.equal(readMeta(secretHtml, "name", "twitter:description"), "見た目は2
 assert.match(secretHtml, /Ryuのホームページへ<br class="mobile-break">ようこそ！/);
 assert.match(secretHtml, /id="questions"[\s\S]*Q7\. 初めて作ったゲームは？[\s\S]*id="race-canvas"/);
 assert.doesNotMatch(secretHtml, /index\.html/);
+await assertFingerprintedAsset(secretHtml, "secret-dialup.js", "text/javascript; charset=utf-8");
+assert.match(secretHtml, /<dialog id="dialup"/);
 await assertFingerprintedAsset(secretHtml, "secret-games.js", "text/javascript; charset=utf-8");
 assert.match(secretHtml, /♪♪ ようこそRyuの裏ページへ！/);
 assert.match(secretHtml, /aria-label="Ryu 表のホームページへ"/);
