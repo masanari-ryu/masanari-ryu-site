@@ -11,9 +11,6 @@
     });
   };
 
-  const CABBAGE=['..gggg..','.gGgGgg.','gGgggGgg','gggGgggg','.gwwwwg.','.wwWwWw.','.wWwwww.','..wwww..'];
-  const CABBAGE_COLORS={g:'#7fd13b',G:'#3f9a2a',w:'#fffbe0',W:'#cfd8a8'};
-
   // 15秒よけるだけのレース。96×120ドット、黒＋4色。
   function initRace(){
     const canvas=document.querySelector('#race-canvas');
@@ -136,6 +133,20 @@
       ctx.stroke();
     }
 
+    // 上へ向かう階段。手前から奥へ、せまくなりながらのぼる
+    function stairs(near,far){
+      const STEPS=7,at=(i)=>{const k=i/STEPS;return[(near+(far-near)*k)*.82,near*.96-(near*.96+far*.9)*k]};
+      const [topW,topY]=at(STEPS);
+      ctx.fillStyle='#fff4c0';ctx.fillRect(X(-topW),Y(-near*.98),X(topW)-X(-topW),Y(topY)-Y(-near*.98));
+      for(let i=STEPS-1;i>=0;i-=1){
+        const [w,y]=at(i),[w2,y2]=at(i+1),tread=y2+(y-y2)*.35;
+        ctx.fillStyle='#120a1e';ctx.fillRect(X(-w2),Y(y2),X(w2)-X(-w2),Y(tread)-Y(y2));
+        ctx.fillStyle='#2a1a3a';ctx.fillRect(X(-w),Y(tread),X(w)-X(-w),Y(y)-Y(tread));
+        lines([[-w,y],[-w,tread],[w,tread],[w,y],[-w,y]],'#7ee0ff');
+        lines([[-w,tread],[-w2,y2],[w2,y2],[w,tread]],'#7ee0ff');
+      }
+    }
+
     function draw(){
       ctx.fillStyle='#120a1e';ctx.fillRect(0,0,W,H);
       ctx.lineWidth=2;
@@ -165,7 +176,7 @@
       }
       if(thing){
         const size=thing[1]===1?6:thing[1]===2?4:2,base=Y(SCALE[thing[1]]*.82);
-        if(thing[0]==='goal')drawSprite(ctx,CABBAGE,CABBAGE_COLORS,W/2-size*4,base-size*8,size);
+        if(thing[0]==='goal')stairs(SCALE[thing[1]],SCALE[thing[1]+1]);
         else drawSprite(ctx,['w.....w.','ww...ww.','wwwwwww.','wkwwwkw.','wwwpwww.','.wwwww.w','.wwwwwww','.w.w.w..'],{w:'#fff4e0',k:'#222',p:'#ff8fb0'},W/2-size*4,base-size*8,size);
       }
       ctx.font='bold 12px "MS Gothic","Osaka-Mono",monospace';ctx.textAlign='left';ctx.fillStyle='#7ee0ff';
@@ -182,15 +193,15 @@
         if(wall(nx,ny))note='ゴツン！ 壁です。';
         else{
           px=nx;py=ny;steps+=1;note='一歩すすみました。';
-          if(px===CAT[0]&&py===CAT[1])note='ねこ「にゃあ。白菜なら、入口から見て南東のすみだにゃ」';
+          if(px===CAT[0]&&py===CAT[1])note='ねこ「にゃあ。出口なら、入口から見て南東のすみだにゃ」';
           if(cell(px,py)==='G'){
-            done=true;note='幻の白菜を見つけた！ '+steps+'歩でクリア！ どれかのボタンで最初から遊べます。';
+            done=true;note='階段をのぼって外に出た！ '+steps+'歩で脱出！ どれかのボタンで最初から遊べます。';
           }
         }
       }
       message.textContent=note;
       draw();
-      if(done)drawSprite(ctx,CABBAGE,CABBAGE_COLORS,W/2-48,H/2-52,12);
+      if(done){ctx.fillStyle='#120a1e';ctx.fillRect(0,0,W,H);stairs(1,.35)}
     }
 
     buttons.forEach((button)=>button.addEventListener('click',()=>act(button.dataset.maze)));
