@@ -13,12 +13,15 @@
 | チャット、相談の転記、ランチャー | `dist/concierge.js`、`dist/concierge.css` |
 | オペレーター写真 | `dist/operator-photo.png` |
 | 問い合わせフォームの送信と表示 | `dist/script.js` |
+| 日本語ページのMermaid図（コード、表示と操作） | `diagrams/*.mmd`、`dist/diagram.js`、`dist/diagram.css`。キャプションと代替テキストは `scripts/generate-pages.mjs` の `diagrams` |
 | サイトのページとフォームのHTML | `scripts/generate-pages.mjs` |
 | 日本語ページのサイトマップ更新日 | `scripts/lastmod.json`（本文などが変わるとビルドが更新する。生成物と一緒にコミット） |
 | `/api/concierge` のプロンプト・構造化出力と `/api/contact` のメール送信 | `worker/runtime.js` |
 | D1の設定とマイグレーション | `.openai/hosting.json`、`db/schema.ts`、`drizzle/` |
 
 `dist/` には編集元と生成物が混在する。表にあるハッシュなしのJS・CSSを編集し、生成HTML、ハッシュ付きのJS・CSS、`dist/server/index.js` は `npm run build` で再生成する。ビルド後は生成物を含む差分を確認する。
+
+図は実行時にMermaidを読み込まず、事前に生成した `dist/diagram-*-{wide,tall}.svg` を表示する。`.mmd` を直したら `python3 scripts/render-diagrams.py` で再生成してコミットする（準備は同ファイルの冒頭。SVGが古いとビルドが失敗する）。図を増やすときは `scripts/build-worker.mjs` の `staticFiles` にも名前を足す。
 
 ## ローカルで確認する
 

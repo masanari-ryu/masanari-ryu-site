@@ -24,8 +24,8 @@
     "date": "2026-12-28"
   },
   "/services/bpr": {
-    "hash": "1f1659b75044546e",
-    "date": "2026-09-20"
+    "hash": "a48f2bd569bcfe74",
+    "date": "2026-12-28"
   },
   "/services/poc": {
     "hash": "93e5c4fece4f259e",
@@ -48,7 +48,7 @@
     "date": "2026-12-28"
   },
   "/services/rag": {
-    "hash": "4d28eab6af388baa",
+    "hash": "0a79fc68ca57f638",
     "date": "2026-12-28"
   },
   "/cases/manual-redesign": {
@@ -56,7 +56,7 @@
     "date": "2026-09-20"
   },
   "/cases/ai-chatbot": {
-    "hash": "04985e6635b0e07b",
+    "hash": "79c29ac967b99205",
     "date": "2026-12-28"
   },
   "/cases/internal-enablement": {

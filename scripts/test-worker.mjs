@@ -579,7 +579,19 @@ for (const [path, questions] of Object.entries(faqQuestions)) {
 }
 assert.match(rootHtml, /src="\/portfolio-business\.webp"/);
 assert.match(htmlByPath.get("/services/consulting"), /src="\/portfolio-business\.webp"/);
-assert.match(htmlByPath.get("/services/bpr"), /src="\/portfolio-business\.webp"/);
+assert.match(htmlByPath.get("/en/services/bpr"), /src="\/portfolio-business\.webp"/);
+for (const [path, name] of [["/services/rag", "rag"], ["/services/bpr", "bpr"], ["/cases/ai-chatbot", "ai-chatbot"]]) {
+  const html = htmlByPath.get(path);
+  assert.match(html, /<figure class="diagram">/, path);
+  for (const variant of ["wide", "tall"]) {
+    const url = html.match(new RegExp(`/diagram-${name}-${variant}\\.svg\\?v=[0-9a-f]{8}`))?.[0];
+    assert.ok(url, `${path} ${variant}`);
+    const response = await worker.fetch(new Request(`${origin}${url}`), env, ctx);
+    assert.equal(response.status, 200, url);
+    assert.match(response.headers.get("content-type"), /^image\/svg\+xml/, url);
+  }
+}
+for (const [path, html] of htmlByPath) if (path.startsWith("/en")) assert.doesNotMatch(html, /diagram/, path);
 assert.match(htmlByPath.get("/services/poc"), /src="\/portfolio-business\.webp"/);
 assert.match(htmlByPath.get("/services/training"), /src="\/portfolio-business\.webp"/);
 assert.match(rootHtml, /href="\/cases"/);

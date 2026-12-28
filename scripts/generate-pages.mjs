@@ -1106,6 +1106,36 @@ function visualFigure(kind, lang, extraClass = "") {
   return `<figure class="section-visual ${extraClass} reveal"><img src="${visual.src}" width="1672" height="941" loading="lazy" decoding="async" alt="${visual.alt[lang]}"></figure>`;
 }
 
+// 日本語版の図。diagrams/*.mmd から scripts/render-diagrams.py で生成した SVG を表示する。
+const diagrams = {
+  rag: { caption: "RAGの基本構成（説明用の概念図）", alt: "社内文書を整理・分割して検索用データにし、利用者の質問に関連する箇所を検索して、生成AIが根拠を示した回答を作成する流れ" },
+  bpr: { caption: "業務改善の前後イメージ（説明用の概念図）", alt: "改善前は担当者ごとの手順、何度もの入力、目視の確認、資料の分散。改善後は共通の手順、一度の入力、定型の自動化と人の判断、資料と手順の共有" },
+  "ai-chatbot": { caption: "この事例の処理構成（簡略化した図）", alt: "利用者の入力を分類して条件分岐し、ルールでの応答か LLM API での応答を行い、導線を案内する流れ" },
+};
+const diagramFiles = new Map();
+for (const name of Object.keys(diagrams)) {
+  const source = await readFile(resolve(import.meta.dirname, "..", "diagrams", `${name}.mmd`), "utf8");
+  const digest = createHash("sha256").update(source).digest("hex").slice(0, 12);
+  for (const variant of ["wide", "tall"]) {
+    const filename = `diagram-${name}-${variant}.svg`;
+    const svg = await readFile(resolve(import.meta.dirname, "..", "dist", filename), "utf8");
+    if (!svg.startsWith(`<!-- source:${digest} -->`)) throw new Error(`${filename} が古いです。scripts/render-diagrams.py を実行してください。`);
+    const [, width, height] = svg.match(/<svg[^>]*?viewBox="\S+ \S+ (\S+) (\S+)"/);
+    const version = createHash("sha256").update(svg).digest("hex").slice(0, 8);
+    diagramFiles.set(`${name}-${variant}`, { src: `/${filename}?v=${version}`, width: Math.ceil(width), height: Math.ceil(height) });
+  }
+}
+
+function diagramFigure(name) {
+  const { caption, alt } = diagrams[name];
+  const wide = diagramFiles.get(`${name}-wide`);
+  const tall = diagramFiles.get(`${name}-tall`);
+  return `<link rel="stylesheet" href="/diagram.css"><figure class="diagram">
+      <div class="diagram-stage"><picture><source media="(max-width: 899px)" srcset="${tall.src}" width="${tall.width}" height="${tall.height}"><img src="${wide.src}" width="${wide.width}" height="${wide.height}" alt="${alt}" loading="lazy" decoding="async" draggable="false"></picture></div>
+      <div class="diagram-bar"><figcaption>${caption}</figcaption><div class="diagram-controls" role="group" aria-label="図の表示操作" hidden><button type="button" data-zoom="out" aria-label="縮小">−</button><button type="button" data-zoom="in" aria-label="拡大">＋</button><button type="button" data-zoom="reset">全体表示</button></div></div>
+    </figure><script src="/diagram.js" defer></script>`;
+}
+
 function serviceCards(lang) {
   const ja = lang === "ja";
   const cards = [
@@ -1440,7 +1470,7 @@ ${header(lang, page.path, pairPath)}
         <div class="service-detail-copy reveal"><p class="eyebrow">SERVICE ${record.number}</p><h1>${page.h1}</h1>${intro}<div class="card-tags">${page.tags.map((tag) => `<span>${tag}</span>`).join("")}</div>${topParentLink}</div>
       </div>
     </section>
-    <div class="service-image-band"><div class="container">${visualFigure(visualKind, lang, "service-page-visual")}</div></div>
+    <div class="service-image-band"><div class="container">${ja && diagrams[slug] ? diagramFigure(slug) : visualFigure(visualKind, lang, "service-page-visual")}</div></div>
     ${topics}
     ${specializedServicesSection(slug, lang)}
     <section class="section related-section"><div class="container">
@@ -1617,7 +1647,7 @@ ${header(lang, page.path, pairPath)}
     </section>
     <section class="section case-detail-section"><div class="container case-detail-grid">
       ${sections.map(([heading, body]) => `<article class="case-detail-block reveal"><h2>${heading}</h2>${heading === (ja ? "使用技術" : "Technologies") ? body : `<p>${body}</p>`}</article>`).join("\n      ")}
-    </div></section>
+    </div>${ja && diagrams[slug] ? `<div class="container">${diagramFigure(slug)}</div>` : ""}</section>
     ${caseRelatedServicesSection(slug, lang)}
   </main>
 ${footer(lang)}`;

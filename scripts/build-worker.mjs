@@ -48,6 +48,8 @@ const fingerprintedFiles = [
   "styles.css",
   "image-styles.css",
   "script.js",
+  "diagram.css",
+  "diagram.js",
   "secret.css",
   "secret.js",
 ];
@@ -58,6 +60,7 @@ const staticFiles = [
   "og-main.png",
   "og-secret.png",
   "operator-photo.png",
+  ...["rag", "bpr", "ai-chatbot"].flatMap((name) => [`diagram-${name}-wide.svg`, `diagram-${name}-tall.svg`]),
   "lab-chocotto-chat.png",
   "lab-chocotto-settings.png",
   "portfolio-canva.webp",

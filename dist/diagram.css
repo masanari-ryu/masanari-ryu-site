@@ -1,0 +1,15 @@
+.diagram{margin:0;background:#fff;border:1px solid #d9e1ea}
+.diagram-stage{overflow:hidden;position:relative;touch-action:pan-y pinch-zoom}
+.diagram-stage picture{display:block}
+.diagram-stage img{display:block;margin:0 auto;width:auto;max-width:100%;height:auto;max-height:none;transform-origin:0 0;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
+.diagram.is-ready .diagram-stage{touch-action:pan-y}
+.diagram.is-ready.is-zoomed .diagram-stage{touch-action:none;cursor:grab}
+.diagram.is-zoomed .diagram-stage:active{cursor:grabbing}
+.diagram-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid #d9e1ea;padding:10px 14px}
+.diagram figcaption{font-size:12px;color:#5f6f82;letter-spacing:.04em}
+.diagram-controls{display:flex;gap:6px;margin-left:auto}
+.diagram-controls[hidden]{display:none}
+.diagram-controls button{min-width:36px;height:36px;padding:0 10px;border:1px solid #cbd8e4;background:#fff;color:#0a2443;font-size:13px;cursor:pointer}
+.diagram-controls button:disabled{opacity:.4;cursor:default}
+@media(max-width:899px){.diagram{max-width:560px;margin-inline:auto}.diagram-stage picture{margin:8px 0}.diagram-controls{margin-left:0;width:100%}}
+.case-detail-section .diagram{margin-top:56px}

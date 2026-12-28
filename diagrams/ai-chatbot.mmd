@@ -1,0 +1,6 @@
+flowchart LR
+  input["利用者の入力"] --> route["入力分類・条件分岐"]
+  route -->|条件で判定| rule["ルールで応答"]
+  route -->|AIに渡す| llm["LLM APIで応答"]:::key
+  rule --> guide["導線案内"]
+  llm --> guide

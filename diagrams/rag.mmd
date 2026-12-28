@@ -1,0 +1,4 @@
+flowchart LR
+  docs["社内文書<br>規程・マニュアル<br>問い合わせ履歴・議事録"] --> split["整理・分割"] --> index["検索用データ"]
+  question["利用者の質問"] --> search["関連する箇所を検索"] --> ai["生成AIが<br>回答を作成"]:::key --> answer["根拠を示した回答"]
+  index --> search
