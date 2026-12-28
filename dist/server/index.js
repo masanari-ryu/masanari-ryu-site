@@ -247,7 +247,7 @@ async function consult(request,env){
     model,store:false,input,max_output_tokens:2200,
     instructions:consultationInstructions+(!canQuestion
       ? '\n追加質問の上限に達したか要約を求められました。相談の相手には提案を出してください。情報が不足する場合は前提とご確認が必要な点を明示してください。'
-      +(finish&&!legacy?'これは問い合わせフォームに転記する最終版です。会話全体を見直し、summaryと提案の両方を最新の条件で作り直してください。最後のまとめ依頼そのものはsummaryに含めません。':'')
+      +(finish&&!legacy?'これは問い合わせフォームに転記する最終版です。会話全体を見直し、summaryと提案の両方を最新の条件で作り直してください。最後のまとめ依頼そのものはsummaryに含めません。提案は問い合わせ本文として読まれるため、フォームへの転記や送信を促す文は入れません。':'')
       : !canPropose?`\nヒアリングは${asks}問まで済みました。業務の相談には、まだ提案せず質問してください。`:''),
     text:{format:{type:'json_schema',name:'consultation',strict:true,
       schema:{type:'object',additionalProperties:false,properties,required:Object.keys(properties)}}}
