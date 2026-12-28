@@ -9,7 +9,7 @@
   const categories = faqData || [];
   const requiredFields = ['core', 'solution'];
   const storageKey = 'ryu.concierge.v2';
-  const launcherKey = 'ryu.concierge.launcher.v1';
+  const launcherKey = 'ryu.concierge.launcher.v2';
   const transferKey = 'ryu.contact.draft.v1';
   const inputLimit = 1200;
   const contextLimit = 25;
@@ -49,8 +49,9 @@
   let composing = false;
   let justComposed = false;
   let unopenedResponse = null;
-  const savedLauncher = readSession(launcherKey);
-  let launcherPreference = typeof savedLauncher === 'boolean' ? savedLauncher : null;
+  // 一度スクロールしたら右端に引っ込め、以降は矢印だけを残す。
+  let tucked = readSession(launcherKey) === true;
+  let shownAt = scrollY;
   let launcherReady = false;
 
   const host = document.createElement('div');
@@ -59,9 +60,9 @@
     '<div class="launcher" hidden>',
     '<button class="launch" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="chat">',
     '<img class="avatar launch-avatar" src="/operator-photo.webp" alt="" width="32" height="32"><span class="launch-label">ご相談はこちらへ</span></button>',
-    '<button class="launch-toggle launch-collapse" type="button" aria-label="ランチャーを小さくする">×</button>',
-    '<button class="launch-toggle launch-expand" type="button" hidden>ひらく</button>',
+    '<button class="launch-toggle launch-collapse" type="button" aria-label="右端にしまう">×</button>',
     '</div>',
+    '<button class="peek" type="button" aria-label="AIコンシェルジュのボタンを表示する" hidden><span aria-hidden="true">‹</span></button>',
     '<dialog class="chat" id="chat" aria-labelledby="chat-title">',
     '<header class="chat-header">',
     '<img class="avatar" src="/operator-photo.webp" alt="" width="40" height="40">',
@@ -83,9 +84,8 @@
 
   const launcher = shadow.querySelector('.launcher');
   const launch = shadow.querySelector('.launch');
-  const launchLabel = shadow.querySelector('.launch-label');
   const collapseLauncher = shadow.querySelector('.launch-collapse');
-  const expandLauncher = shadow.querySelector('.launch-expand');
+  const peek = shadow.querySelector('.peek');
   const panel = shadow.querySelector('.chat');
   const title = shadow.querySelector('#chat-title');
   const conversation = shadow.querySelector('.conversation');
@@ -626,6 +626,7 @@
     if (narrow.matches) panel.showModal();
     else panel.show();
     launcher.hidden = true;
+    peek.hidden = true;
     launch.setAttribute('aria-expanded', 'true');
     syncMobileViewport();
     title.focus({ preventScroll: true });
@@ -644,19 +645,14 @@
   }
 
   function layoutLauncher() {
-    const compact = launcherPreference ?? narrow.matches;
-    launcher.classList.toggle('is-compact', compact);
-    launchLabel.hidden = compact;
-    collapseLauncher.hidden = compact;
-    expandLauncher.hidden = !compact;
-    if (compact) launch.setAttribute('aria-label', 'AIコンシェルジュを開く');
-    else launch.removeAttribute('aria-label');
     host.classList.toggle('is-scrolled', Boolean(topButton && scrollY > 700));
     const excluded = launcherExclusions.some(element => {
       const box = element.getBoundingClientRect();
       return box.height > 0 && box.bottom > 0 && box.top < innerHeight;
     });
-    launcher.hidden = !launcherReady || panel.open || excluded;
+    const away = !launcherReady || panel.open || excluded;
+    launcher.hidden = away || tucked;
+    peek.hidden = away || !tucked;
   }
 
   let frame = 0;
@@ -668,16 +664,22 @@
     });
   }
 
-  function setLauncherCompact(compact) {
-    launcherPreference = compact;
-    saveSession(launcherKey, compact);
+  function setTucked(value) {
+    tucked = value;
+    shownAt = scrollY;
+    saveSession(launcherKey, value);
     layoutLauncher();
-    launch.focus({ preventScroll: true });
+  }
+
+  function tuckOnScroll() {
+    // キーボードで操作している間は、フォーカスのあるボタンを消さない。
+    if (!tucked && !panel.open && !launcher.hidden && Math.abs(scrollY - shownAt) > 40 && !launcher.querySelector(':focus-visible')) setTucked(true);
+    else scheduleLauncher();
   }
 
   launch.addEventListener('click', showChat);
-  collapseLauncher.addEventListener('click', () => setLauncherCompact(true));
-  expandLauncher.addEventListener('click', () => setLauncherCompact(false));
+  collapseLauncher.addEventListener('click', () => { setTucked(true); peek.focus({ preventScroll: true }); });
+  peek.addEventListener('click', () => { setTucked(false); launch.focus({ preventScroll: true }); });
   shadow.querySelector('.close').addEventListener('click', () => panel.close());
   const restartButton = shadow.querySelector('.restart');
   let restartTimer = 0;
@@ -699,6 +701,7 @@
   panel.addEventListener('close', () => {
     if (panel.open) return;
     launch.setAttribute('aria-expanded', 'false');
+    shownAt = scrollY;
     layoutLauncher();
     if (!launcher.hidden && (shadow.activeElement !== null || document.activeElement === document.body)) launch.focus({ preventScroll: true });
   });
@@ -727,7 +730,7 @@
     submit(draft.value, true);
   });
   composer.addEventListener('submit', event => { event.preventDefault(); submit(draft.value, true); });
-  addEventListener('scroll', scheduleLauncher, { passive: true });
+  addEventListener('scroll', tuckOnScroll, { passive: true });
   addEventListener('resize', scheduleLauncher, { passive: true });
   if (launcherExclusions.length && 'IntersectionObserver' in window) {
     const launcherObserver = new IntersectionObserver(scheduleLauncher);
