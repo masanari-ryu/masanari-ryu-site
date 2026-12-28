@@ -58,6 +58,8 @@ const staticFiles = [
   "og-main.png",
   "og-secret.png",
   "operator-photo.png",
+  "lab-chocotto-chat.png",
+  "lab-chocotto-settings.png",
   "portfolio-canva.webp",
   "portfolio-business.webp",
   "visual-workflow.webp",

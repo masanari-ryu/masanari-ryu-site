@@ -1,4 +1,5 @@
-import { mkdir, writeFile } from "node:fs/promises";
+import { createHash } from "node:crypto";
+import { readFile, mkdir, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 
 const root = resolve(import.meta.dirname, "..");
@@ -12,7 +13,7 @@ const pages = {
       path: "/services/consulting",
       title: "生成AI・DX導入支援コンサルティング | 劉 政成",
       h1: "AI・DXコンサルティング",
-      description: "現場ヒアリング、課題整理、業務分析、As-Is整理から改善案・導入・運用設計まで支援します。導入して終わりにせず、活用支援と定着支援を一連の伴走支援として行い、最終的に社内で内製化できる状態を目指します。",
+      description: "現場ヒアリング、課題整理、業務分析、現状の業務整理から改善案・導入・運用設計まで支援します。導入して終わりにせず、活用支援と定着支援を一連の伴走支援として行い、最終的に社内で内製化できる状態を目指します。",
       tags: ["Business Analysis", "DX", "Operational Design"],
       related: ["operations", "aiDx"],
       faqs: [
@@ -106,7 +107,7 @@ const pages = {
       path: "/services/poc",
       title: "生成AI PoC開発・AIチャットボット・RAG構築 | 劉 政成",
       h1: "AIソリューション・PoC開発",
-      description: "社内ナレッジ検索や社内FAQへの応答をRAGで試作し、必要に応じてAIエージェントとしての自動化やノーコード・ローコードでの運用も検証します。大規模開発の前に実際に触れ、業務適合性を確かめます。",
+      description: "社内ナレッジ検索や社内FAQへの応答をRAGで試作し、必要に応じてAIエージェントとしての自動化やノーコード・ローコードでの運用も検証します。大規模開発の前に実際に触れ、実際の業務に適しているかを確かめます。",
       tags: ["PoC", "RAG", "LLM API", "AI Workflow"],
       related: ["chatbot", "transcription", "chocotto"],
       faqs: [
@@ -156,7 +157,7 @@ const pages = {
       h1: "法人向けAI・IT研修",
       description: "企業研修・社内研修・セミナー形式に対応し、人材育成の一環としてDX人材を育てる実務型カリキュラムを設計します。約250名規模のITインフラ研修では約30名を担当。担当グループで満足度90〜98%を記録しており、Google Apps Script、Google Workspace、Claude Codeはいずれも対応テーマです。",
       tags: ["Training Design", "Hands-on", "Enablement"],
-      related: ["infraTraining", "difyTraining", "hqTraining", "smeTraining"],
+      related: ["claudeTraining", "difyTraining", "hqTraining", "smeTraining", "infraTraining"],
       topics: [
         "生成AI活用（ChatGPT / Claude / Gemini / Microsoft 365 Copilot）",
         "Dify ハンズオン",
@@ -176,7 +177,7 @@ const pages = {
         },
         {
           question: "対象者に合わせたカリキュラムは作れますか",
-          answer: "対象部署、受講者の経験、使用できるツール、研修後にできるようになってほしい業務を確認して設計します。実際の業務に近い題材へ置き換え、講義、デモ、演習、QAの配分も調整します。",
+          answer: "対象部署、受講者の経験、使用できるツール、研修後にできるようになってほしい業務を確認して設計します。実際の業務に近い題材へ置き換え、講義、デモ、演習、Q&Aの配分も調整します。",
         },
       ],
     },
@@ -219,7 +220,7 @@ const pages = {
       path: "/services/dify",
       title: "Dify導入支援・Dify法人研修｜生成AIアプリ構築 | 劉 政成",
       h1: "Dify導入支援・Dify研修",
-      description: "Difyによるチャットボット、ワークフロー、RAGの設計・構築と、法人向けハンズオン研修を支援します。既存のDifyハンズオンでは、環境アクセス時の代替手順やアカウント作成方法も案内し、受講者全員のワーク完走を支援しました。",
+      description: "Difyによるチャットボット、ワークフロー、RAGの設計・構築と、法人向けハンズオン研修を支援します。既存のDifyハンズオンでは、環境アクセス時の代替手順やアカウント作成方法も案内し、受講者全員が演習を最後まで完了できるよう支援しました。",
       intro: [
         "Difyは、コードをほとんど書かずに生成AIアプリを組み立てられるツールです。チャットボット、AIワークフロー、社内ドキュメントを参照するRAGまで、画面上で構成できます。",
         "ただ、触ること自体は難しくありません。実際に難しいのは「自社のどの業務に、どう当てはめるか」です。ツールの使い方を覚えても、業務に接続できなければ使われないまま終わります。",
@@ -250,7 +251,7 @@ const pages = {
       faqs: [
         {
           question: "Difyを触ったことがない社員でも研修を受けられますか",
-          answer: "前提知識は求めません。環境の準備段階でつまずく方が出ることを想定して、代替手順を用意したうえで進めます。全員がワークを完走できる状態を目標にしています。",
+          answer: "前提知識は求めません。環境の準備段階でつまずく方が出ることを想定して、代替手順を用意したうえで進めます。全員が演習を最後まで完了できる状態を目標にしています。",
         },
         {
           question: "Difyで作ったものは社内で運用し続けられますか",
@@ -258,7 +259,7 @@ const pages = {
         },
         {
           question: "ChatGPTやClaudeをそのまま使うのと何が違いますか",
-          answer: "汎用のチャットに毎回同じ指示を打ち込む運用は、人によって結果がばらつきます。Difyは手順を固定できるので、誰が使っても同じ品質で返せるようになります。",
+          answer: "汎用のチャットに毎回同じ指示を打ち込む運用は、人によって結果がばらつきます。Difyで処理手順を標準化することで、利用者による出力品質のばらつきを抑えられます。",
         },
       ],
     },
@@ -369,7 +370,7 @@ const pages = {
       topics: [
         {
           title: "データ転記・集計・帳票作成の自動化",
-          description: "複数のシートやフォームにまたがる手作業をなくします。",
+          description: "複数のシートやフォームにまたがる手作業を減らします。",
         },
         {
           title: "Googleフォーム / スプレッドシート / Gmail / ドライブの連携",
@@ -391,7 +392,7 @@ const pages = {
         },
         {
           question: "どのくらいの規模から依頼できますか",
-          answer: "一つの業務からで構いません。毎日15分かかっている転記作業のような、小さく確実に減るところから始めるほうが定着します。",
+          answer: "一つの業務からで構いません。毎日15分かかっている転記作業のような、小さく効果を確かめられるところから始めるほうが定着します。",
         },
         {
           question: "研修だけ、開発だけでも依頼できますか",
@@ -423,10 +424,10 @@ const pages = {
       path: "/services/rag",
       title: "RAG開発・社内ナレッジ検索・社内FAQチャットボット | 劉 政成",
       h1: "RAG開発・社内ナレッジ検索",
-      description: "社内ドキュメントを対象にRAGを構築し、社内ナレッジ検索や社内FAQへの応答を実装します。PoCでは実際の質問と回答根拠を確認し、業務適合性を検証してから対象範囲を広げます。",
+      description: "社内ドキュメントを対象にRAGを構築し、社内ナレッジ検索や社内FAQへの応答を実装します。PoCでは実際の質問と回答根拠を確認し、実際の業務に適しているかを検証してから対象範囲を広げます。",
       intro: [
-        "RAG（検索拡張生成）は、社内のドキュメントを検索して、その内容をもとにAIが回答する仕組みです。一般的な生成AIが知らないことを答えてしまう問題に対して、根拠となる社内文書を参照させることで精度を上げます。",
-        "規程、業務マニュアル、過去の問い合わせ履歴、議事録。社内に蓄積されているのに探せない情報を、聞けば返ってくる状態にします。",
+        "RAG（検索拡張生成）は、社内のドキュメントを検索して、その内容をもとにAIが回答する仕組みです。一般的な生成AIが知らないことを答えてしまう問題に対して、根拠となる社内文書を参照させることで精度の向上を図ります。",
+        "規程、業務マニュアル、過去の問い合わせ履歴、議事録。社内に蓄積されているのに探せない情報を、聞けば返ってくる状態を目指します。",
         "ただしRAGは、入れれば動くものではありません。<strong>元の文書が整理されていなければ、精度は上がりません。</strong> 業務マニュアルの再設計から関わることが多いのはこのためです。",
       ],
       tags: ["RAG", "Internal Search", "FAQ Chatbot", "PoC"],
@@ -447,7 +448,7 @@ const pages = {
           description: "条件分岐で処理できるものはルールで返し、判断が必要なものだけAIに渡す構成にします。",
         },
         {
-          title: "PoCによる業務適合性の検証",
+          title: "PoCで実際の業務に適しているかを検証",
           description: "本格開発の前に、実際に触って判断できる状態を作ります。使えないと分かることにも価値があります。",
         },
         {
@@ -462,7 +463,7 @@ const pages = {
         },
         {
           question: "どのくらいの期間で試せますか",
-          answer: "対象範囲によります。全社ではなく一つの部署、一種類の文書に絞れば、短期間で触れる形にできます。まず小さく試して判断するほうが失敗しません。",
+          answer: "対象範囲によります。全社ではなく一つの部署、一種類の文書に絞れば、短期間で触れる形にできます。まず小さく試して判断すると、手戻りを抑えられます。",
         },
         {
           question: "機密情報を含む文書でも扱えますか",
@@ -505,7 +506,7 @@ const standaloneServices = {
         "説明を聞くだけでなく、受講者自身が操作し、結果を確認しながら学ぶハンズオン形式です。",
       ],
       tags: ["Claude Code", "AI Coding", "Hands-on", "Corporate Training"],
-      related: ["infraTraining"],
+      related: ["claudeTraining", "infraTraining"],
       topicEyebrow: "TRAINING MENU",
       topicHeading: "研修内容例・カリキュラム例",
       topics: [
@@ -545,16 +546,16 @@ const standaloneServices = {
             "デモ：既存コードの調査、改修、テスト",
             "ハンズオン：手順に沿った基本操作",
             "演習：業務に近い題材での実践",
-            "QA：操作や社内利用に関する質問対応",
+            "Q&A：操作や社内利用に関する質問対応",
           ],
         },
         {
           title: "ハンズオン形式について",
-          description: "講義、講師によるデモ、受講者自身のハンズオン、演習、QAを組み合わせます。説明を聞くだけで終わらせず、受講者が操作しながら理解を深める構成です。",
+          description: "講義、講師によるデモ、受講者自身のハンズオン、演習、Q&Aを組み合わせます。説明を聞くだけで終わらせず、受講者が操作しながら理解を深める構成です。",
         },
         {
           title: "エンジニア向け・非エンジニア向けの調整",
-          description: "エンジニア向けには既存コードの調査・改修・テストを中心に、非エンジニア向けには定型作業の自動化を中心に、題材と進行速度を分けます。非エンジニア向けには環境構築の補助手順も用意します。Difyハンズオンで代替手順やアカウント作成方法を案内し、受講者全員のワーク完走を支援した経験を、進行設計に活かします。",
+          description: "エンジニア向けには既存コードの調査・改修・テストを中心に、非エンジニア向けには定型作業の自動化を中心に、題材と進行速度を分けます。非エンジニア向けには環境構築の補助手順も用意します。Difyハンズオンで代替手順やアカウント作成方法を案内し、受講者全員が演習を最後まで完了できるよう支援した経験を、進行設計に活かします。",
         },
         {
           title: "社内環境・セキュリティを考慮した実施",
@@ -571,7 +572,7 @@ const standaloneServices = {
             "Claude Code・GitHub Copilot・CursorをAI開発ツールとして扱っています",
             "Python / JavaScript / Java / FastAPI等の開発経験があります",
             "提案だけでなく、自ら実装できることを特徴としています",
-            "法人研修全体では約250名規模の研修経験があり、担当グループで満足度90〜98%を記録しています",
+            "約250名規模のITインフラ研修では約30名を担当し、担当グループで満足度90〜98%を記録しています",
           ],
         },
       ],
@@ -685,6 +686,12 @@ const projects = {
 };
 
 const trainingCases = {
+  claudeTraining: {
+    title: { ja: "大手シンクタンク向けClaude Code研修" },
+    body: {
+      ja: "大手シンクタンクのエンジニア約80名を対象とした3日間の研修に講師として参画。AI駆動開発の基本操作、実装・テスト演習、技術的な質問対応を担当。",
+    },
+  },
   infraTraining: {
     title: { ja: "大手企業向けITインフラ研修", en: "Enterprise IT Infrastructure Training" },
     body: {
@@ -699,7 +706,7 @@ const trainingCases = {
   difyTraining: {
     title: { ja: "AI研修・Difyハンズオン", en: "AI Training & Dify Workshop" },
     body: {
-      ja: "環境アクセスのトラブルに対し、代替手順やアカウント作成方法を案内し、受講者全員のワーク完走を支援。",
+      ja: "環境アクセスのトラブルに対し、代替手順やアカウント作成方法を案内し、受講者全員が演習を最後まで完了できるよう支援。",
       en: "Supported a hands-on Dify program, resolving access issues with alternative procedures and account guidance so every participant completed the exercise.",
     },
   },
@@ -713,7 +720,7 @@ const trainingCases = {
   smeTraining: {
     title: { ja: "中小企業向けAI研修", en: "AI Training for SMEs" },
     body: {
-      ja: "製造業・訪問看護事業者などを対象に、課題抽出、研修設計、教材作成、登壇、QAまで一貫して対応。",
+      ja: "製造業・訪問看護事業者などを対象に、課題抽出、研修設計、教材作成、登壇、Q&Aまで一貫して対応。",
       en: "End-to-end support for manufacturers, home-visit nursing providers and other SMEs—from needs analysis and program design to materials, delivery and Q&A.",
     },
   },
@@ -876,7 +883,7 @@ function topStructuredData(lang) {
           : ["Generative AI", "DX Consulting", "Business Process Redesign", "Workflow Automation", "AI Solution Development", "RAG", "Corporate AI Training"],
         owns: { "@id": "https://chocotto.chat/#app" },
         sameAs: [
-          "https://github.com/masanaritanaka",
+          ja ? "https://github.com/masanari-ryu" : "https://github.com/masanaritanaka",
           "https://www.linkedin.com/in/%E6%94%BF%E6%88%90-%E5%8A%89-b2b375365",
           "https://note.com/ryuj1126",
           "https://www.lancers.jp/profile/RyuMasanari",
@@ -1106,7 +1113,7 @@ function serviceCards(lang) {
       slug: "consulting",
       icon: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="19" cy="19" r="10"/><path d="m26 26 9 9M15 19h8M19 15v8"/><path d="M32 13h7M35.5 9.5v7"/></svg>',
       text: ja
-        ? "現場ヒアリング、課題整理、業務分析、As-Is整理から改善案・導入・運用設計まで支援します。AI導入そのものではなく、実際の業務課題を起点に考えます。"
+        ? "現場ヒアリング、課題整理、業務分析、現状の業務整理から改善案・導入・運用設計まで支援します。AI導入そのものではなく、実際の業務課題を起点に考えます。"
         : "Support for business analysis, process structuring, AI adoption, transformation planning and operational design. Projects begin with actual business problems and workflows.",
     },
     {
@@ -1120,14 +1127,14 @@ function serviceCards(lang) {
       slug: "poc",
       icon: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="10" width="36" height="27" rx="3"/><path d="m18 19-5 4 5 4M30 19l5 4-5 4M26 17l-4 12M18 41h12"/></svg>',
       text: ja
-        ? "RAG、AIチャットボット、AIワークフロー、社内業務支援ツールを素早く試作。大規模開発の前に、実際に触れて業務適合性を検証します。"
+        ? "RAG、AIチャットボット、AIワークフロー、社内業務支援ツールを素早く試作。大規模開発の前に、実際の業務に適しているかを触って確かめます。"
         : "Rapid development of RAG systems, AI assistants, workflow tools and internal applications. Build first, validate with users, then decide how far to scale.",
     },
     {
       slug: "training",
       icon: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12h36v22H6zM18 40h12M24 34v6M14 19h20M14 24h12M14 29h16"/></svg>',
       text: ja
-        ? "生成AI、Dify、AIコーディング、ITなどの実務型研修。講義、デモ、ハンズオン、演習、QAを組み合わせ、操作しながら学べる場を設計します。"
+        ? "生成AI、Dify、AIコーディング、ITなどの実務型研修。講義、デモ、ハンズオン、演習、Q&Aを組み合わせ、操作しながら学べる場を設計します。"
         : "Practical training on generative AI, workflows, AI-assisted development and IT, combining explanation, demos, hands-on exercises and Q&A.",
     },
   ];
@@ -1143,7 +1150,7 @@ function triad(lang) {
   const data = [
     ["Business", ja ? "業務ヒアリング、課題整理、BPR、業務構造化、標準化、ステークホルダー調整。" : "Business interviews, problem definition, BPR, process structuring, standardization and stakeholder alignment."],
     ["Technology", ja ? "Python、GAS、Dify、n8n、LLM API、RAGによるPoC・自動化・AI活用ロジックの実装。" : "Prototyping and implementation with Python, GAS, Dify, n8n, LLM APIs and RAG."],
-    ["Training", ja ? "研修設計、教材作成、登壇、ハンズオン、QAを通じ、利用者が実際に使える状態まで支援。" : "Training design, materials, facilitation, hands-on practice and Q&A to support real-world adoption."],
+    ["Training", ja ? "研修設計、教材作成、登壇、ハンズオン、Q&Aを通じ、利用者が実際に使える状態まで支援。" : "Training design, materials, facilitation, hands-on practice and Q&A to support real-world adoption."],
   ];
   return `<section class="section triad-section"><div class="container"><div class="section-heading compact reveal"><p class="eyebrow">ONE CONTINUOUS APPROACH</p><h2>Consulting × Implementation × Training</h2></div><div class="triad-grid">
       ${data.map(([title, body], index) => `<article class="triad reveal"><span>0${index + 1}</span><h3>${title}</h3><p>${body}</p></article>`).join("\n      ")}
@@ -1174,12 +1181,17 @@ function labPage(lang) {
   const path = ja ? "/lab" : "/en/lab";
   const pairPath = ja ? "/en/lab" : "/lab";
   const title = ja ? "個人開発 | 劉 政成" : "Independent Projects | Masanari Ryu";
-  return `${head({lang,path,pairPath,title,description:ja ? "個人で制作したアプリやゲームをご紹介します。" : "Independent applications and games.",structuredData:topStructuredData(lang)})}
+  const h = ja ? "h3" : "h4";
+  const headingStyle = ja ? ` style="font-size:19px;margin:27px 0 10px"` : "";
+  const repo = (name) => ja ? `<a href="https://github.com/masanari-ryu/${name}" target="_blank" rel="noopener noreferrer" style="margin-right:16px">GitHub ↗</a>` : "";
+  const shots = ja ? `<div style="display:flex;gap:10px;margin-top:20px">${[["chat", "ちょこっとチャットのトーク画面"], ["settings", "ちょこっとチャットのプロフィール設定画面"]].map(([name, alt]) => `<img src="/lab-chocotto-${name}.png" alt="${alt}" width="460" height="900" loading="lazy" style="width:calc(50% - 5px);max-width:150px;height:auto;border-radius:8px">`).join("")}</div>` : "";
+  const structured = ja ? { "@context": "https://schema.org", "@type": "CollectionPage", name: title, description: "個人で制作したアプリやゲームをご紹介します。", url: `${origin}${path}`, inLanguage: lang } : topStructuredData(lang);
+  return `${head({lang,path,pairPath,title,description:ja ? "個人で制作したアプリやゲームをご紹介します。" : "Independent applications and games.",structuredData:structured})}
 ${header(lang,path,pairPath)}<main id="main" class="service-page-main"><section class="section projects-section"><div class="container"><div class="section-heading light"><p class="eyebrow">LAB / PERSONAL PROJECTS</p><h1>${ja ? "個人開発" : "Independent Projects"}</h1></div>
-      <div class="public-projects reveal"><div class="public-intro"><p class="eyebrow">PUBLIC PROJECTS</p><h3>${ja ? "公開可能な個人開発" : "Independent Projects"}</h3></div>
-        <article><span class="mini-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><h4>${projects.transcription.title[lang]}</h4><p>${projects.transcription.body[lang]}</p></article>
-        <article><span class="mini-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h6"/></svg></span><h4>${projects.chocotto.title[lang]}</h4><p>${projects.chocotto.body[lang]}</p><a href="https://chocotto.chat/" target="_blank" rel="noopener noreferrer">${ja ? "ちょこっとチャット" : "Chocotto Chat"} ↗</a></article>
-        <article><img src="https://masanari-ryu.github.io/toybox-adventure/assets/toybox-adventure-logo.png" alt="${projects.toybox.title[lang]}" width="1836" height="856" loading="lazy" style="display:block;width:220px;max-width:100%;height:auto;margin-bottom:16px"><h4>${projects.toybox.title[lang]}</h4><p>${projects.toybox.body[lang]}</p><a href="${projects.toybox.url}" target="_blank" rel="noopener noreferrer">${ja ? "特設ページ" : "Project website"} ↗</a><a href="${projects.toybox.playUrl}" target="_blank" rel="noopener noreferrer" style="margin-left:16px">${ja ? "ゲームで遊ぶ" : "Play game"} ↗</a></article>
+      <div class="public-projects reveal"><div class="public-intro"><p class="eyebrow">PUBLIC PROJECTS</p>${ja ? `<h2 style="font-size:26px;margin:0">公開可能な個人開発</h2>` : "<h3>Independent Projects</h3>"}</div>
+        <article><span class="mini-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><${h}${headingStyle}>${projects.transcription.title[lang]}</${h}><p>${projects.transcription.body[lang]}</p>${repo("transcription-app")}</article>
+        <article><span class="mini-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h6"/></svg></span><${h}${headingStyle}>${projects.chocotto.title[lang]}</${h}><p>${projects.chocotto.body[lang]}</p><a href="https://chocotto.chat/" target="_blank" rel="noopener noreferrer">${ja ? "ちょこっとチャット" : "Chocotto Chat"} ↗</a>${shots}</article>
+        <article><img src="https://masanari-ryu.github.io/toybox-adventure/assets/toybox-adventure-logo.png" alt="${projects.toybox.title[lang]}" width="1836" height="856" loading="lazy" style="display:block;width:220px;max-width:100%;height:auto;margin-bottom:16px"><${h}${headingStyle}>${projects.toybox.title[lang]}</${h}><p>${projects.toybox.body[lang]}</p><a href="${projects.toybox.url}" target="_blank" rel="noopener noreferrer">${ja ? "特設ページ" : "Project website"} ↗</a><a href="${projects.toybox.playUrl}" target="_blank" rel="noopener noreferrer" style="margin-left:16px">${ja ? "ゲームで遊ぶ" : "Play game"} ↗</a>${ja ? `<a href="https://github.com/masanari-ryu/toybox-adventure" target="_blank" rel="noopener noreferrer" style="margin-left:16px">GitHub ↗</a>` : ""}</article>
       </div></div></section></main>${footer(lang)}`;
 }
 
@@ -1189,8 +1201,8 @@ function trainingSection(lang) {
       <div class="training-intro reveal"><p class="eyebrow">03 — TRAINING</p><h2>${ja ? "聞くだけで終わらない、実務型のAI研修。" : "Practical AI Training,<br>Not Just Lectures."}</h2><p>${ja ? "生成AIは、説明を聞くだけでは実際の仕事で使えるようにはなりません。業務ケースを想定したデータ、演習、デモ、ハンズオンを組み合わせ、受講者自身がAIを操作しながら学ぶ研修を重視しています。" : "Generative AI is best learned by using it. Programs combine business scenarios, demonstrations, exercises, hands-on practice and Q&A so participants can apply what they learn to real work."}</p></div>
       
       <div class="training-layout"><div class="training-metrics reveal"><div class="metric"><strong>30<sup>名</sup></strong><span>${ja ? "約250名規模のITインフラ研修で<br>担当した受講者数（約）" : "Participants supported within a 250-person program (approximately)"}</span></div><div class="metric"><strong>90–98<sup>%</sup></strong><span>${ja ? "担当グループ満足度" : "Participant satisfaction"}</span></div><div class="metric"><strong>96<sup>%</sup></strong><span>${ja ? "Difyハンズオン満足度" : "Dify workshop satisfaction"}</span></div></div>
-        <div class="training-cases"><article class="training-case reveal"><span>01</span><h3>${ja ? "エンジニア向けAI駆動開発研修" : "AI-assisted development training"}</h3><p>${ja ? "約80名規模のエンジニア向けClaude Code研修に講師として参画。基本操作、実装・テストの演習と技術的な質問対応を担当。" : "Participated as an instructor in a Claude Code program for approximately 80 engineers, supporting hands-on implementation, testing and technical questions."}</p></article>
-          ${Object.values(trainingCases).map((item, index) => `<article class="training-case reveal"><span>0${index + 2}</span><h3>${item.title[lang]}</h3><p>${(item.topBody ?? item.body)[lang]}</p></article>`).join("\n          ")}
+        <div class="training-cases"><article class="training-case reveal"><span>01</span><h3>${ja ? "エンジニア向けAI駆動開発研修" : "AI-assisted development training"}</h3><p>${ja ? "大手シンクタンクのエンジニア約80名を対象とした3日間のClaude Code研修に講師として参画。AI駆動開発の基本操作、実装・テスト演習、技術的な質問対応を担当。" : "Participated as an instructor in a Claude Code program for approximately 80 engineers, supporting hands-on implementation, testing and technical questions."}</p></article>
+          ${Object.entries(trainingCases).filter(([key]) => key !== "claudeTraining").map(([, item]) => item).map((item, index) => `<article class="training-case reveal"><span>0${index + 2}</span><h3>${item.title[lang]}</h3><p>${(item.topBody ?? item.body)[lang]}</p></article>`).join("\n          ")}
         </div>
       </div>
       <div class="topic-cloud reveal" aria-label="Training topics"><span>Generative AI</span><span>ChatGPT</span><span>Claude</span><span>Gemini</span><span>Microsoft 365 Copilot</span><span>Dify</span><span>n8n</span><span>RAG</span><span>AI Agents</span><span>Prompt Design</span><span>AI-assisted Development</span><span>Claude Code</span><span>GitHub Copilot</span><span>Google Apps Script</span><span>Business Automation</span><span>AI Literacy</span><span>LLM</span><span>AI Workflow</span></div>
@@ -1379,7 +1391,7 @@ function parentServiceSection(slug, lang) {
   if (!parentSlug) return "";
   const ja = lang === "ja";
   const parent = pages[parentSlug][lang];
-  return `<section class="case-related-service service-parent-section"><div class="container"><div class="case-related-card reveal"><div><p class="eyebrow">PARENT SERVICE</p><h2>${ja ? "親カテゴリ" : "Parent Service"}</h2><h3>${parent.h1}</h3><p>${parent.description}</p></div><a class="button button-primary" href="${parent.path}">${ja ? "親サービスを見る" : "View parent service"}<b aria-hidden="true">→</b></a></div></div></section>`;
+  return `<section class="case-related-service service-parent-section"><div class="container"><div class="case-related-card reveal"><div><p class="eyebrow">${ja ? "RELATED SERVICE" : "PARENT SERVICE"}</p><h2>${ja ? "関連サービス" : "Parent Service"}</h2><h3>${parent.h1}</h3><p>${parent.description}</p></div><a class="button button-primary" href="${parent.path}">${ja ? `${parent.h1}を見る` : "View parent service"}<b aria-hidden="true">→</b></a></div></div></section>`;
 }
 
 function renderTopic(topic) {
@@ -1417,7 +1429,7 @@ function servicePage(slug, lang) {
     : "";
   const visualKind = slug === "poc" || record.parentSlug === "poc" ? "poc" : slug === "training" || record.parentSlug === "training" ? "training" : "workflow";
   const home = localizedPath(lang);
-  const topParentLink = page.topParentLink ? `<a class="result-link service-parent-link" href="${pages[record.parentSlug][lang].path}">${ja ? "親サービスを見る" : "View parent service"} →</a>` : "";
+  const topParentLink = page.topParentLink ? `<a class="result-link service-parent-link" href="${pages[record.parentSlug][lang].path}">${ja ? `${pages[record.parentSlug].ja.h1}を見る` : "View parent service"} →</a>` : "";
   return `${head({ lang, path: page.path, pairPath, title: page.title, description: page.description, structuredData: serviceStructuredData(slug, lang), omitHreflang: !pairPage })}
 ${header(lang, page.path, pairPath)}
   <main id="main" class="service-page-main">
@@ -1671,6 +1683,25 @@ ${header(lang, c.path, pairPath)}
 ${footer(lang)}`;
 }
 
+// 日本語ページの更新日は、タイトル・説明文・本文が変わった日にする。記録は scripts/lastmod.json。
+const lastmodFile = resolve(import.meta.dirname, "lastmod.json");
+const lastmod = JSON.parse(await readFile(lastmodFile, "utf8"));
+const pageHash = (html) => createHash("sha256").update([/<title>[\s\S]*?<\/title>/, /<meta name="description"[^>]*>/, /<main[\s\S]*<\/main>/].map((pattern) => html.match(pattern)?.[0] ?? "").join("").replace(/\s+/g, " ")).digest("hex").slice(0, 16);
+
+async function updateLastmod(pages) {
+  const today = new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Tokyo" }).format(new Date());
+  let changed = false;
+  for (const [filename, html] of pages) {
+    if (!filename.endsWith(".html") || filename.startsWith("en/")) continue;
+    const path = `/${filename.replace(/(^|\/)index\.html$/, "")}`;
+    const hash = pageHash(html);
+    if (lastmod[path]?.hash === hash) continue;
+    lastmod[path] = { hash, date: today };
+    changed = true;
+  }
+  if (changed) await writeFile(lastmodFile, `${JSON.stringify(lastmod, null, 2)}\n`);
+}
+
 function sitemap() {
   const entries = [
     ["/", "/en/", "1.0"],
@@ -1694,12 +1725,13 @@ function sitemap() {
     [jaPath, jaPath, enPath, priority],
     [enPath, jaPath, enPath, priority],
   ]);
+  const dateOf = (loc) => lastmod[loc]?.date ?? "2026-09-20";
   const pairedEntries = urls.map(([loc, jaPath, enPath, priority]) => `  <url>
     <loc>${origin}${loc}</loc>
     <xhtml:link rel="alternate" hreflang="ja" href="${origin}${jaPath}" />
     <xhtml:link rel="alternate" hreflang="en" href="${origin}${enPath}" />
     <xhtml:link rel="alternate" hreflang="x-default" href="${origin}${jaPath}" />
-    <lastmod>2026-09-20</lastmod>
+    <lastmod>${dateOf(loc)}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>${priority}</priority>
   </url>`).join("\n");
@@ -1709,7 +1741,7 @@ function sitemap() {
 ${pairedEntries}
   <url>
     <loc>${origin}${claudeCodePath}</loc>
-    <lastmod>2026-09-26</lastmod>
+    <lastmod>${dateOf(claudeCodePath)}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -1727,7 +1759,6 @@ const outputs = new Map([
   ["services/claude-code-training/index.html", servicePage("claude-code-training", "ja")],
   ["pricing/index.html", pricingPage("ja")],
   ["en/pricing/index.html", pricingPage("en")],
-  ["sitemap.xml", sitemap()],
 ]);
 
 for (const slug of Object.keys(pages)) {
@@ -1739,6 +1770,9 @@ for (const slug of Object.keys(caseStudies)) {
   outputs.set(`cases/${slug}/index.html`, caseDetailPage(slug, "ja"));
   outputs.set(`en/cases/${slug}/index.html`, caseDetailPage(slug, "en"));
 }
+
+await updateLastmod(outputs);
+outputs.set("sitemap.xml", sitemap());
 
 for (const [filename, contents] of outputs) {
   const target = resolve(dist, filename);

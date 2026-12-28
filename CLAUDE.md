@@ -14,6 +14,7 @@
 | オペレーター写真 | `dist/operator-photo.png` |
 | 問い合わせフォームの送信と表示 | `dist/script.js` |
 | サイトのページとフォームのHTML | `scripts/generate-pages.mjs` |
+| 日本語ページのサイトマップ更新日 | `scripts/lastmod.json`（本文などが変わるとビルドが更新する。生成物と一緒にコミット） |
 | `/api/concierge` のプロンプト・構造化出力と `/api/contact` のメール送信 | `worker/runtime.js` |
 | D1の設定とマイグレーション | `.openai/hosting.json`、`db/schema.ts`、`drizzle/` |
 

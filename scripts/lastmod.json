@@ -1,0 +1,70 @@
+{
+  "/": {
+    "hash": "44101824e2370995",
+    "date": "2026-12-28"
+  },
+  "/lab": {
+    "hash": "86e9f5c934e2bba4",
+    "date": "2026-12-28"
+  },
+  "/cases": {
+    "hash": "e65347f7e00bfe18",
+    "date": "2026-12-28"
+  },
+  "/services/claude-code-training": {
+    "hash": "3baae5ce2d2e62df",
+    "date": "2026-12-28"
+  },
+  "/pricing": {
+    "hash": "2419606bfc2839c1",
+    "date": "2026-12-28"
+  },
+  "/services/consulting": {
+    "hash": "d9a2f19c30ff96d2",
+    "date": "2026-12-28"
+  },
+  "/services/bpr": {
+    "hash": "1f1659b75044546e",
+    "date": "2026-09-20"
+  },
+  "/services/poc": {
+    "hash": "93e5c4fece4f259e",
+    "date": "2026-12-28"
+  },
+  "/services/training": {
+    "hash": "d39d21f77a71814b",
+    "date": "2026-12-28"
+  },
+  "/services/dify": {
+    "hash": "d900e48a4697d615",
+    "date": "2026-12-28"
+  },
+  "/services/n8n": {
+    "hash": "bd1060a824b85022",
+    "date": "2026-12-28"
+  },
+  "/services/gas": {
+    "hash": "414b20eebbf00b3d",
+    "date": "2026-12-28"
+  },
+  "/services/rag": {
+    "hash": "4d28eab6af388baa",
+    "date": "2026-12-28"
+  },
+  "/cases/manual-redesign": {
+    "hash": "550aaf91becc09e6",
+    "date": "2026-09-20"
+  },
+  "/cases/ai-chatbot": {
+    "hash": "04985e6635b0e07b",
+    "date": "2026-12-28"
+  },
+  "/cases/internal-enablement": {
+    "hash": "9fc95ffece649fcb",
+    "date": "2026-12-28"
+  },
+  "/cases/corporate-training": {
+    "hash": "a25eabdd82f6520e",
+    "date": "2026-09-20"
+  }
+}
