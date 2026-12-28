@@ -1,6 +1,14 @@
 flowchart LR
-  input["利用者の入力"] --> route["入力分類・条件分岐"]
-  route -->|条件で判定| rule["ルールで応答"]
-  route -->|AIに渡す| llm["LLM APIで応答"]:::key
-  rule --> guide["導線案内"]
-  llm --> guide
+  user(["`**利用者**
+問い合わせを入力`"]) --> cls
+  subgraph app["自社運用のチャットボット（Python・Vercel）"]
+    cls["`**入力を分類**
+問い合わせの種類を判定`"] --> route{"条件分岐で<br>答えられる？"}
+    route -->|はい| rule["`**ルールで応答**
+決まった回答を返す`"]
+    route -->|いいえ| llm["`**AIで応答**
+LLM APIを呼び出す`"]:::key
+    rule --> guide["`**導線を案内**
+内容に合う案内先へ`"]
+    llm --> guide
+  end

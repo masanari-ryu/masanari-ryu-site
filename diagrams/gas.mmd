@@ -1,0 +1,17 @@
+flowchart LR
+  subgraph ws["Google Workspaceの中で完結（申請業務の例）"]
+    form["`**Googleフォーム**
+申請を受け付ける`"] -->|自動で記録| sheet[("`**スプレッドシート**
+申請の台帳`")]
+    sheet -->|送信時・毎朝| gas["`**Google Apps Script**
+転記・集計・帳票作成`"]:::key
+    gas --> sum["`**集計シート**
+部署別・月別`"]
+    gas --> drive["`**ドライブ**
+帳票をPDFで保存`"]
+%%wide:    gas --> mail["`**Gmail**
+%%tall:    gas ----> mail["`**Gmail**
+担当者へ通知`"]
+  end
+  mail --> b(["`**担当者**
+内容を確認`"])

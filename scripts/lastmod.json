@@ -20,15 +20,15 @@
     "date": "2026-12-28"
   },
   "/services/consulting": {
-    "hash": "d9a2f19c30ff96d2",
+    "hash": "ad46da2971cd35f4",
     "date": "2026-12-28"
   },
   "/services/bpr": {
-    "hash": "ee0bbdc6da449f8b",
+    "hash": "b0c436da01f42380",
     "date": "2026-12-28"
   },
   "/services/poc": {
-    "hash": "93e5c4fece4f259e",
+    "hash": "95d34594be33dbb3",
     "date": "2026-12-28"
   },
   "/services/training": {
@@ -40,27 +40,27 @@
     "date": "2026-12-28"
   },
   "/services/n8n": {
-    "hash": "bd1060a824b85022",
+    "hash": "95d62427871b6fc2",
     "date": "2026-12-28"
   },
   "/services/gas": {
-    "hash": "414b20eebbf00b3d",
+    "hash": "bff447f438898fb6",
     "date": "2026-12-28"
   },
   "/services/rag": {
-    "hash": "629904b914f5a1ad",
+    "hash": "ac62812ca48c031f",
     "date": "2026-12-28"
   },
   "/cases/manual-redesign": {
-    "hash": "550aaf91becc09e6",
-    "date": "2026-09-20"
+    "hash": "92839485b655d98a",
+    "date": "2026-12-28"
   },
   "/cases/ai-chatbot": {
-    "hash": "116d23eb5dea869a",
+    "hash": "db087dd66798fb89",
     "date": "2026-12-28"
   },
   "/cases/internal-enablement": {
-    "hash": "9fc95ffece649fcb",
+    "hash": "f5daa1e1e7f24643",
     "date": "2026-12-28"
   },
   "/cases/corporate-training": {

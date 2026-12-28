@@ -578,9 +578,10 @@ for (const [path, questions] of Object.entries(faqQuestions)) {
   assert.doesNotMatch(html, /FAQPage/, `${path} must not include FAQPage structured data`);
 }
 assert.match(rootHtml, /src="\/portfolio-business\.webp"/);
-assert.match(htmlByPath.get("/services/consulting"), /src="\/portfolio-business\.webp"/);
+assert.match(htmlByPath.get("/en/services/consulting"), /src="\/portfolio-business\.webp"/);
 assert.match(htmlByPath.get("/en/services/bpr"), /src="\/portfolio-business\.webp"/);
-for (const [path, name] of [["/services/rag", "rag"], ["/services/bpr", "bpr"], ["/cases/ai-chatbot", "ai-chatbot"]]) {
+for (const path of ["consulting", "bpr", "poc", "n8n", "gas", "rag"].map((name) => `/services/${name}`).concat(["manual-redesign", "ai-chatbot", "internal-enablement"].map((name) => `/cases/${name}`))) {
+  const name = path.split("/").pop();
   const html = htmlByPath.get(path);
   assert.match(html, /<figure class="diagram">/, path);
   for (const variant of ["wide", "tall"]) {
@@ -592,7 +593,7 @@ for (const [path, name] of [["/services/rag", "rag"], ["/services/bpr", "bpr"], 
   }
 }
 for (const [path, html] of htmlByPath) if (path.startsWith("/en")) assert.doesNotMatch(html, /diagram/, path);
-assert.match(htmlByPath.get("/services/poc"), /src="\/portfolio-business\.webp"/);
+assert.match(htmlByPath.get("/en/services/poc"), /src="\/portfolio-business\.webp"/);
 assert.match(htmlByPath.get("/services/training"), /src="\/portfolio-business\.webp"/);
 assert.match(rootHtml, /href="\/cases"/);
 assert.match(englishRoot, /href="\/en\/cases"/);

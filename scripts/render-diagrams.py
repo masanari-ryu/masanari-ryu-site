@@ -6,14 +6,15 @@ from playwright.sync_api import sync_playwright
 
 root = pathlib.Path(__file__).resolve().parent.parent
 library = sys.argv[1] if len(sys.argv) > 1 else str(root / 'node_modules/mermaid/dist/mermaid.min.js')
-# BPRは改善前と改善後を上下に並べる。改善前の錯綜した線は曲線で描く。
+# 値は（全体の向き, 枠の中の向き）。枠を持つ図は、横長では枠を上下に重ねて中を横に流す。
+ROWS = ('TB', 'LR')
 LAYOUTS = {
-    'wide': {'default': ('LR', 'LR'), 'bpr': ('TB', 'LR')},
+    'wide': {'default': ('LR', 'LR'), **dict.fromkeys(('rag', 'bpr', 'consulting', 'poc', 'internal-enablement', 'manual-redesign'), ROWS)},
     'tall': {'default': ('TB', 'TB')},
 }
 CONFIG = {
     'startOnLoad': False, 'theme': 'base', 'htmlLabels': False,
-    'flowchart': {'htmlLabels': False, 'curve': 'linear', 'nodeSpacing': 24, 'rankSpacing': 36, 'padding': 14, 'diagramPadding': 16},
+    'flowchart': {'htmlLabels': False, 'curve': 'basis', 'nodeSpacing': 22, 'rankSpacing': 32, 'padding': 12, 'diagramPadding': 16, 'subGraphTitleMargin': {'top': 4, 'bottom': 10}, 'wrappingWidth': 400},
     'themeVariables': {
         'fontFamily': '"Hiragino Sans","Noto Sans JP","Noto Sans CJK JP",sans-serif', 'fontSize': '15px',
         'primaryColor': '#ffffff', 'primaryTextColor': '#0a2443', 'primaryBorderColor': '#0a2443',
@@ -34,10 +35,13 @@ with sync_playwright() as p:
         for variant, layouts in LAYOUTS.items():
             # 縦長はスマートフォンで文字が小さくならないよう、余白を詰める。
             tight = {'padding': 8, 'nodeSpacing': 12, 'diagramPadding': 4} if variant == 'tall' else {}
-            curve = {'curve': 'basis', 'nodeSpacing': 8 if tight else 14, 'rankSpacing': 22 if tight else 26, 'subGraphTitleMargin': {'top': 4, 'bottom': 10}} if source.stem == 'bpr' else {}
-            page.evaluate('config => mermaid.initialize(config)', {**CONFIG, 'flowchart': {**CONFIG['flowchart'], **tight, **curve}})
+            dense = {'nodeSpacing': 8 if tight else 14, 'rankSpacing': 22 if tight else 18, 'padding': 8} if source.stem == 'bpr' else {}
+            page.evaluate('config => mermaid.initialize(config)', {**CONFIG, 'flowchart': {**CONFIG['flowchart'], **tight, **dense}})
             direction, inner = layouts.get(source.stem, layouts['default'])
-            text = re.sub(r'^flowchart \w+', f'flowchart {direction}', code).replace('__SUB__', inner)
+            # 「%%wide:」「%%tall:」で始まる行は、その向きのときだけ使う。__TOP__ は常に横並び。
+            other = 'tall' if variant == 'wide' else 'wide'
+            text = re.sub(rf'^%%{other}:.*\n', '', code, flags=re.M).replace(f'%%{variant}:', '')
+            text = re.sub(r'^flowchart \w+', f'flowchart {direction}', text).replace('__SUB__', inner).replace('__TOP__', 'LR')
             text += '\n  classDef key fill:#1d6172,stroke:#1d6172,color:#fff'
             svg = page.evaluate('''async text => {
               const { svg } = await mermaid.render('d', text);

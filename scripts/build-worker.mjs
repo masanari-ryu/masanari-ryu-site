@@ -60,7 +60,7 @@ const staticFiles = [
   "og-main.png",
   "og-secret.png",
   "operator-photo.png",
-  ...["rag", "bpr", "ai-chatbot"].flatMap((name) => [`diagram-${name}-wide.svg`, `diagram-${name}-tall.svg`]),
+  ...["consulting", "bpr", "poc", "n8n", "gas", "rag", "manual-redesign", "ai-chatbot", "internal-enablement"].flatMap((name) => [`diagram-${name}-wide.svg`, `diagram-${name}-tall.svg`]),
   "lab-chocotto-chat.png",
   "lab-chocotto-settings.png",
   "portfolio-canva.webp",
