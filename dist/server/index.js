@@ -197,7 +197,7 @@ async function consult(request,env){
   };
   if(model===CONCIERGE_MODEL||model.startsWith(CONCIERGE_MODEL+'-'))options.reasoning={effort:'low'};
   const upstream=await fetch('https://api.openai.com/v1/responses',{
-    method:'POST',signal:AbortSignal.timeout(36000),redirect:'error',headers,body:JSON.stringify(options)
+    method:'POST',signal:AbortSignal.timeout(36000),redirect:'manual',headers,body:JSON.stringify(options)
   });
   if(!upstream.ok){
     const detail=await upstream.json().catch(()=>null);
@@ -291,7 +291,7 @@ async function sendContact(request,env){
   let upstream;
   try{
     upstream=await fetch('https://api.resend.com/emails',{
-      method:'POST',signal:AbortSignal.timeout(12000),redirect:'error',
+      method:'POST',signal:AbortSignal.timeout(12000),redirect:'manual',
       headers:{authorization:'Bearer '+apiKey,'content-type':'application/json'},
       body:JSON.stringify({from:'お問い合わせ <contact@send.masanari-ryu.com>',to:['contact@masanari-ryu.com'],reply_to:email,subject:'サイトからのお問い合わせ',text:`氏名: ${name}\n会社名: ${company||'未入力'}\nメールアドレス: ${email}\n\n相談内容:\n${message}`})
     });
