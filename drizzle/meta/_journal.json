@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1789564549333,
+      "tag": "0000_hesitant_silver_fox",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1789978286601,
+      "tag": "0001_ordinary_morbius",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1798291905334,
+      "tag": "0002_concierge_daily_usage",
+      "breakpoints": true
+    }
+  ]
+}

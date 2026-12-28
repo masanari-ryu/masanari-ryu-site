@@ -1,0 +1,279 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://masanari-ryu.com/</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://masanari-ryu.com/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://masanari-ryu.com/en/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://masanari-ryu.com/" />
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://masanari-ryu.com/en/</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://masanari-ryu.com/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://masanari-ryu.com/en/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://masanari-ryu.com/" />
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://masanari-ryu.com/lab</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://masanari-ryu.com/lab" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://masanari-ryu.com/en/lab" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://masanari-ryu.com/lab" />
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://masanari-ryu.com/en/lab</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://masanari-ryu.com/lab" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://masanari-ryu.com/en/lab" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://masanari-ryu.com/lab" />
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://masanari-ryu.com/services/consulting</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://masanari-ryu.com/services/consulting" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://masanari-ryu.com/en/services/consulting" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://masanari-ryu.com/services/consulting" />
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://masanari-ryu.com/en/services/consulting</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://masanari-ryu.com/services/consulting" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://masanari-ryu.com/en/services/consulting" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://masanari-ryu.com/services/consulting" />
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://masanari-ryu.com/services/bpr</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://masanari-ryu.com/services/bpr" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://masanari-ryu.com/en/services/bpr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://masanari-ryu.com/services/bpr" />
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://masanari-ryu.com/en/services/bpr</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://masanari-ryu.com/services/bpr" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://masanari-ryu.com/en/services/bpr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://masanari-ryu.com/services/bpr" />
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://masanari-ryu.com/services/poc</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://masanari-ryu.com/services/poc" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://masanari-ryu.com/en/services/poc" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://masanari-ryu.com/services/poc" />
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://masanari-ryu.com/en/services/poc</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://masanari-ryu.com/services/poc" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://masanari-ryu.com/en/services/poc" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://masanari-ryu.com/services/poc" />
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://masanari-ryu.com/services/training</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://masanari-ryu.com/services/training" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://masanari-ryu.com/en/services/training" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://masanari-ryu.com/services/training" />
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://masanari-ryu.com/en/services/training</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://masanari-ryu.com/services/training" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://masanari-ryu.com/en/services/training" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://masanari-ryu.com/services/training" />
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://masanari-ryu.com/services/dify</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://masanari-ryu.com/services/dify" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://masanari-ryu.com/en/services/dify" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://masanari-ryu.com/services/dify" />
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://masanari-ryu.com/en/services/dify</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://masanari-ryu.com/services/dify" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://masanari-ryu.com/en/services/dify" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://masanari-ryu.com/services/dify" />
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://masanari-ryu.com/services/n8n</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://masanari-ryu.com/services/n8n" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://masanari-ryu.com/en/services/n8n" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://masanari-ryu.com/services/n8n" />
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://masanari-ryu.com/en/services/n8n</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://masanari-ryu.com/services/n8n" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://masanari-ryu.com/en/services/n8n" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://masanari-ryu.com/services/n8n" />
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://masanari-ryu.com/services/gas</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://masanari-ryu.com/services/gas" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://masanari-ryu.com/en/services/gas" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://masanari-ryu.com/services/gas" />
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://masanari-ryu.com/en/services/gas</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://masanari-ryu.com/services/gas" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://masanari-ryu.com/en/services/gas" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://masanari-ryu.com/services/gas" />
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://masanari-ryu.com/services/rag</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://masanari-ryu.com/services/rag" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://masanari-ryu.com/en/services/rag" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://masanari-ryu.com/services/rag" />
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://masanari-ryu.com/en/services/rag</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://masanari-ryu.com/services/rag" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://masanari-ryu.com/en/services/rag" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://masanari-ryu.com/services/rag" />
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://masanari-ryu.com/cases</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://masanari-ryu.com/cases" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://masanari-ryu.com/en/cases" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://masanari-ryu.com/cases" />
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://masanari-ryu.com/en/cases</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://masanari-ryu.com/cases" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://masanari-ryu.com/en/cases" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://masanari-ryu.com/cases" />
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://masanari-ryu.com/cases/manual-redesign</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://masanari-ryu.com/cases/manual-redesign" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://masanari-ryu.com/en/cases/manual-redesign" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://masanari-ryu.com/cases/manual-redesign" />
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://masanari-ryu.com/en/cases/manual-redesign</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://masanari-ryu.com/cases/manual-redesign" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://masanari-ryu.com/en/cases/manual-redesign" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://masanari-ryu.com/cases/manual-redesign" />
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://masanari-ryu.com/cases/ai-chatbot</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://masanari-ryu.com/cases/ai-chatbot" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://masanari-ryu.com/en/cases/ai-chatbot" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://masanari-ryu.com/cases/ai-chatbot" />
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://masanari-ryu.com/en/cases/ai-chatbot</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://masanari-ryu.com/cases/ai-chatbot" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://masanari-ryu.com/en/cases/ai-chatbot" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://masanari-ryu.com/cases/ai-chatbot" />
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://masanari-ryu.com/cases/internal-enablement</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://masanari-ryu.com/cases/internal-enablement" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://masanari-ryu.com/en/cases/internal-enablement" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://masanari-ryu.com/cases/internal-enablement" />
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://masanari-ryu.com/en/cases/internal-enablement</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://masanari-ryu.com/cases/internal-enablement" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://masanari-ryu.com/en/cases/internal-enablement" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://masanari-ryu.com/cases/internal-enablement" />
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://masanari-ryu.com/cases/corporate-training</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://masanari-ryu.com/cases/corporate-training" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://masanari-ryu.com/en/cases/corporate-training" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://masanari-ryu.com/cases/corporate-training" />
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://masanari-ryu.com/en/cases/corporate-training</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://masanari-ryu.com/cases/corporate-training" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://masanari-ryu.com/en/cases/corporate-training" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://masanari-ryu.com/cases/corporate-training" />
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://masanari-ryu.com/services/claude-code-training</loc>
+    <lastmod>2026-09-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+</urlset>

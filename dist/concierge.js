@@ -1,0 +1,504 @@
+(() => {
+  if (document.documentElement.lang !== 'ja' || /^\/(?:en|secret)(?:[/.]|$)/.test(location.pathname)) return;
+
+  const photo = '/operator-photo.png';
+  const greeting = 'こんにちは。劉政成のAIコンシェルジュです。お困りごとを自由にお書きください。具体的な進め方を一緒に考えます。ご相談の前に、御社でできることもご提案いたします。内容は要約して、劉政成へお送りいただけます。';
+  const topics = ['業務を効率化したい', 'AIを導入したい', '社内研修を実施したい', 'システムを開発したい', 'DXを推進したい', '費用感を知りたい', 'その他の相談'];
+  const requiredFields = ['core', 'solution'];
+  const storageKey = 'ryu.concierge.v2';
+  const launcherKey = 'ryu.concierge.launcher.v1';
+  const transferKey = 'ryu.contact.draft.v1';
+  const inputLimit = 1200;
+  const contextLimit = 25;
+  const narrow = matchMedia('(max-width: 600px)');
+  const touch = matchMedia('(pointer: coarse)');
+
+  function readSession(key) {
+    try { return JSON.parse(sessionStorage.getItem(key)); }
+    catch { return null; }
+  }
+
+  function saveSession(key, value) {
+    try {
+      if (value === null) sessionStorage.removeItem(key);
+      else sessionStorage.setItem(key, JSON.stringify(value));
+      return true;
+    } catch { return false; }
+  }
+
+  function validProposal(proposal) {
+    return requiredFields.every(key => typeof proposal?.[key] === 'string' && proposal[key].trim());
+  }
+
+  function validMessage(message) {
+    if (message?.type === 'proposal') return validProposal(message.proposal);
+    return ['user', 'question', 'decline'].includes(message?.type) && typeof message.text === 'string' && Boolean(message.text.trim());
+  }
+
+  const saved = readSession(storageKey);
+  let messages = Array.isArray(saved?.messages) ? saved.messages.filter(validMessage) : [];
+  let problem = messages.at(-1)?.type === 'user' ? 'interrupted' : '';
+  let request = null;
+  let composing = false;
+  let justComposed = false;
+  let unopenedResponse = null;
+  const savedLauncher = readSession(launcherKey);
+  let launcherPreference = typeof savedLauncher === 'boolean' ? savedLauncher : null;
+  let launcherReady = false;
+
+  const host = document.createElement('div');
+  const shadow = host.attachShadow({ mode: 'open' });
+  shadow.innerHTML = [
+    '<div class="launcher" hidden>',
+    '<button class="launch" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="chat">',
+    '<img class="avatar launch-avatar" src="/operator-photo.png" alt="" width="32" height="32"><span class="launch-label">ご相談はこちらへ</span></button>',
+    '<button class="launch-toggle launch-collapse" type="button" aria-label="ランチャーを小さくする">×</button>',
+    '<button class="launch-toggle launch-expand" type="button" hidden>ひらく</button>',
+    '</div>',
+    '<dialog class="chat" id="chat" aria-labelledby="chat-title">',
+    '<header class="chat-header">',
+    '<img class="avatar" src="/operator-photo.png" alt="" width="40" height="40">',
+    '<div class="identity"><h2 id="chat-title" tabindex="-1">AIコンシェルジュ</h2><span>AIが自動で応答します</span></div>',
+    '<button class="header-action restart" type="button">最初から</button>',
+    '<button class="header-action close" type="button" aria-label="閉じる">閉じる</button>',
+    '</header>',
+    '<div class="conversation" role="log" aria-label="チャット履歴" aria-live="polite" aria-relevant="additions">',
+    '<div class="history"></div><div class="activity"></div><div class="transfer"></div>',
+    '</div>',
+    '<form class="composer">',
+    '<div class="input-shell"><textarea class="draft" id="concierge-message" rows="1" aria-label="メッセージを入力" placeholder="メッセージを入力" maxlength="1200"></textarea>',
+    '<button class="send" type="submit" aria-label="送信" disabled><span aria-hidden="true">↑</span></button></div>',
+    '<p class="privacy">入力内容はAIサービスに送信されます。個人情報・機密情報の入力はお控えください。</p>',
+    '</form>',
+    '</dialog>',
+  ].join('');
+
+  const launcher = shadow.querySelector('.launcher');
+  const launch = shadow.querySelector('.launch');
+  const launchLabel = shadow.querySelector('.launch-label');
+  const collapseLauncher = shadow.querySelector('.launch-collapse');
+  const expandLauncher = shadow.querySelector('.launch-expand');
+  const panel = shadow.querySelector('.chat');
+  const title = shadow.querySelector('#chat-title');
+  const conversation = shadow.querySelector('.conversation');
+  const history = shadow.querySelector('.history');
+  const activity = shadow.querySelector('.activity');
+  const transfer = shadow.querySelector('.transfer');
+  const composer = shadow.querySelector('.composer');
+  const draft = shadow.querySelector('.draft');
+  const send = shadow.querySelector('.send');
+  const contactField = document.querySelector('#contact-form #message');
+  const launcherExclusions = [document.querySelector('#contact-form'), document.querySelector('footer')].filter(Boolean);
+  const topButton = document.querySelector('.back-to-top');
+  draft.value = typeof saved?.draft === 'string' ? saved.draft.slice(0, inputLimit) : '';
+
+  const stylesheet = document.createElement('link');
+  stylesheet.rel = 'stylesheet';
+  stylesheet.href = '/concierge.css';
+  const showLauncher = () => { launcherReady = true; scheduleLauncher(); };
+  stylesheet.addEventListener('load', showLauncher, { once: true });
+  stylesheet.addEventListener('error', showLauncher, { once: true });
+  shadow.prepend(stylesheet);
+  document.body.append(host);
+
+  function add(parent, tag, text = '', className = '') {
+    const node = document.createElement(tag);
+    if (text) node.textContent = text;
+    if (className) node.className = className;
+    parent.append(node);
+    return node;
+  }
+
+  function button(parent, text, handler, className = '') {
+    const control = add(parent, 'button', text, className);
+    control.type = 'button';
+    control.addEventListener('click', handler);
+    return control;
+  }
+
+  function row(parent, direction) {
+    const container = add(parent, 'div', '', 'row ' + direction);
+    if (direction === 'assistant') {
+      const image = add(container, 'img', '', 'avatar');
+      image.src = photo;
+      image.alt = '';
+      image.width = 40;
+      image.height = 40;
+    }
+    return container;
+  }
+
+  function proposalParagraphs(proposal) {
+    const paragraphs = [proposal.core, proposal.solution, proposal.firstStep, [proposal.cautions, proposal.alternative].filter(Boolean).join('')];
+    return paragraphs.map(text => text
+      .replace(/[\[［【]?要確認[\]］】]?(?:です)?/g, 'ご確認が必要です')
+      .replace(/\s*\n+\s*/g, '')
+      .trim()).filter(Boolean);
+  }
+
+  function scrollLatest() {
+    requestAnimationFrame(() => { conversation.scrollTop = conversation.scrollHeight; });
+  }
+
+  function scrollToResponse(response) {
+    requestAnimationFrame(() => {
+      if (!panel.open) {
+        unopenedResponse = response;
+        return;
+      }
+      const padding = parseFloat(getComputedStyle(conversation).paddingTop) || 0;
+      const top = response.getBoundingClientRect().top - conversation.getBoundingClientRect().top;
+      conversation.scrollTop += top - padding;
+    });
+  }
+
+  function persist() {
+    saveSession(storageKey, { messages, draft: draft.value });
+  }
+
+  function syncComposer() {
+    draft.style.height = 'auto';
+    draft.style.height = Math.min(draft.scrollHeight, 128) + 'px';
+    send.disabled = Boolean(request) || !draft.value.trim();
+    for (const chip of history.querySelectorAll('.chip')) chip.disabled = Boolean(request);
+  }
+
+  function renderProposal(parent, message) {
+    const { proposal } = message;
+    const card = add(row(parent, 'assistant'), 'article', '', 'card');
+    const copy = add(card, 'div', '', 'proposal-copy');
+    for (const paragraph of proposalParagraphs(proposal)) add(copy, 'p', paragraph);
+    const actions = add(card, 'div', '', 'card-actions');
+    add(actions, 'p', 'ここまでの内容を要約します。ご確認・修正のうえ、送信いただけます。');
+    button(actions, '劉政成に直接相談する', () => reviewProposal(message), 'primary consult');
+    add(actions, 'span', 'ご相談・お見積りは無料です', 'free');
+    const followup = add(actions, 'a', 'もう少しAIに相談する', 'text-link');
+    followup.href = '#concierge-message';
+    followup.addEventListener('click', event => { event.preventDefault(); draft.focus(); });
+    return card;
+  }
+
+  function renderMessage(message) {
+    if (message.type === 'proposal') return renderProposal(history, message);
+    const outgoing = message.type === 'user';
+    return add(row(history, outgoing ? 'user' : 'assistant'), 'p', message.text, 'bubble');
+  }
+
+  function renderHistory() {
+    history.replaceChildren();
+    add(row(history, 'assistant'), 'p', greeting, 'bubble');
+    for (const message of messages) renderMessage(message);
+    renderChoices();
+    if (!messages.length) {
+      const chips = add(history, 'div', '', 'chips');
+      chips.setAttribute('aria-label', '相談の例');
+      for (const topic of topics) button(chips, topic, () => submit(topic, false), 'chip');
+    }
+  }
+
+  function renderChoices() {
+    history.querySelector('.choices')?.remove();
+    const last = messages.at(-1);
+    if (last?.type !== 'question' || !Array.isArray(last.choices)) return;
+    const chips = add(history, 'div', '', 'chips choices');
+    chips.setAttribute('aria-label', '回答の選択肢');
+    for (const choice of last.choices) {
+      if (typeof choice === 'string' && choice.trim()) button(chips, choice, () => submit(choice, false), 'chip');
+    }
+  }
+
+  function renderActivity(responseStart) {
+    activity.replaceChildren();
+    if (request) {
+      const typing = add(row(activity, 'assistant'), 'div', '', 'bubble typing');
+      typing.setAttribute('role', 'status');
+      typing.setAttribute('aria-label', 'AIが回答を作成しています');
+      const dots = add(typing, 'span', '…');
+      dots.setAttribute('aria-hidden', 'true');
+    } else if (problem) {
+      const box = add(row(activity, 'assistant'), 'div', '', 'notice');
+      const message = {
+        limit: '現在、利用回数が上限に達しています。時間をおいてお試しいただくか、フォームからご相談ください。',
+        interrupted: '直前の相談への回答を受け取れませんでした。入力した内容は履歴に残っています。',
+        failed: '現在、AIの回答を取得できません。入力した内容は履歴に残っています。',
+      };
+      add(box, 'p', message[problem]);
+      const controls = add(box, 'div', '', 'inline-actions');
+      button(controls, 'もう一度試す', requestAnswer, 'text-link');
+      button(controls, 'お問い合わせフォームへ', reviewUnanswered, 'text-link');
+    }
+    syncComposer();
+    if (responseStart) scrollToResponse(responseStart);
+    else scrollLatest();
+  }
+
+  function submit(value, fromDraft) {
+    const text = value.trim();
+    if (request || !text || text.length > inputLimit) return;
+    transfer.replaceChildren();
+    messages.push({ type: 'user', text });
+    if (fromDraft) draft.value = '';
+    persist();
+    for (const chips of history.querySelectorAll('.chips')) chips.remove();
+    renderMessage(messages.at(-1));
+    requestAnswer();
+  }
+
+  function toRequestMessage(message) {
+    if (message.type === 'user') return { role: 'user', type: 'message', text: message.text };
+    if (message.type !== 'proposal') return { role: 'assistant', type: message.type, text: message.text };
+    return { role: 'assistant', type: 'proposal', text: proposalParagraphs(message.proposal).join('\n\n').slice(0, 1600) };
+  }
+
+  async function requestAnswer() {
+    if (request || messages.at(-1)?.type !== 'user') return;
+    const pending = new AbortController();
+    request = pending;
+    problem = '';
+    renderActivity();
+    const timeout = setTimeout(() => pending.abort(), 42000);
+    let responseStart;
+    try {
+      const response = await fetch('/api/concierge', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ version: 2, messages: messages.slice(-contextLimit).map(toRequestMessage) }),
+        signal: pending.signal,
+      });
+      if (request !== pending) return;
+      if (!response.ok) {
+        problem = response.status === 429 ? 'limit' : 'failed';
+        return;
+      }
+      const data = await response.json();
+      if (request !== pending) return;
+      let message;
+      if (data.type === 'question' && typeof data.question === 'string' && data.question.trim()) {
+        message = { type: 'question', text: data.question };
+        if (Array.isArray(data.choices)) message.choices = data.choices;
+      } else if (data.type === 'proposal' && validProposal(data.proposal)) {
+        message = { type: 'proposal', proposal: data.proposal };
+      } else if (data.type === 'decline' && typeof data.message === 'string' && data.message.trim()) {
+        message = { type: 'decline', text: data.message };
+      } else {
+        problem = 'failed';
+        return;
+      }
+      messages.push(message);
+      responseStart = renderMessage(message);
+      renderChoices();
+      persist();
+    } catch {
+      if (request === pending) problem = 'failed';
+    } finally {
+      clearTimeout(timeout);
+      if (request === pending) {
+        request = null;
+        renderActivity(responseStart);
+      }
+    }
+  }
+
+  function appendToContact(text) {
+    if (!contactField) return false;
+    const combined = [contactField.value, text].filter(Boolean).join('\n\n');
+    const limit = contactField.maxLength > 0 ? contactField.maxLength : 8000;
+    if (combined.length > limit) return false;
+    contactField.value = combined;
+    contactField.dispatchEvent(new Event('input', { bubbles: true }));
+    contactField.dispatchEvent(new Event('change', { bubbles: true }));
+    requestAnimationFrame(() => {
+      contactField.focus({ preventScroll: true });
+      contactField.scrollIntoView({ block: 'center' });
+    });
+    return true;
+  }
+
+  function reviewProposal(message) {
+    const earlier = messages.slice(0, messages.indexOf(message));
+    const previousProposal = earlier.findLastIndex(item => item.type === 'proposal');
+    const userInput = earlier.slice(previousProposal + 1).filter(item => item.type === 'user');
+    const summary = message.proposal.summary?.trim() || userInput.map(item => item.text).join('\n\n');
+    review('相談の要約\n' + summary + '\n\nAIの提案\n' + proposalParagraphs(message.proposal).join('\n\n'));
+  }
+
+  function reviewUnanswered() {
+    const userMessages = messages.filter(message => message.type === 'user');
+    review('相談内容\n' + userMessages.slice(-5).map(message => message.text).join('\n\n'));
+  }
+
+  function review(text) {
+    transfer.replaceChildren();
+    const section = add(transfer, 'section', '', 'review');
+    const heading = add(section, 'h3', 'フォームへ転記する内容');
+    heading.tabIndex = -1;
+    const box = add(section, 'textarea', '', 'review-text');
+    box.maxLength = 8000;
+    box.rows = 6;
+    box.value = text;
+    box.setAttribute('aria-label', 'フォームへ転記する相談内容');
+    add(section, 'p', '内容を編集できます。転記後にフォームで送信してください。', 'review-note');
+    const label = add(section, 'label', '', 'consent');
+    const agree = add(label, 'input');
+    agree.type = 'checkbox';
+    label.append(' この内容をお問い合わせフォームに転記することに同意します。');
+    const alert = add(section, 'p', '', 'review-alert');
+    alert.setAttribute('role', 'status');
+    const controls = add(section, 'div', '', 'inline-actions');
+    const apply = button(controls, '同意して転記する', () => {
+      const value = box.value.trim();
+      if (!agree.checked || !value) return;
+      if (contactField) {
+        if (!appendToContact(value)) {
+          alert.textContent = '入力済みの内容と合わせると上限を超えます。文章を短くしてください。';
+          return;
+        }
+        transfer.replaceChildren();
+        panel.close();
+      } else if (saveSession(transferKey, { text: value, until: Date.now() + 120000 })) {
+        location.assign('/#contact');
+      } else {
+        alert.textContent = '転記できませんでした。内容をコピーして、お問い合わせフォームの相談内容欄に貼り付けてください。';
+      }
+    }, 'primary');
+    apply.disabled = true;
+    agree.addEventListener('change', () => { apply.disabled = !agree.checked || !box.value.trim(); });
+    box.addEventListener('input', () => {
+      agree.checked = false;
+      apply.disabled = true;
+      alert.textContent = '';
+    });
+    button(controls, 'チャットに戻る', () => { transfer.replaceChildren(); draft.focus(); }, 'text-link');
+    heading.focus({ preventScroll: true });
+    scrollLatest();
+  }
+
+  function readTransfer() {
+    if (!contactField || location.hash !== '#contact') return;
+    const copied = readSession(transferKey);
+    if (!copied) return;
+    if (copied.until > Date.now() && typeof copied.text === 'string' && !appendToContact(copied.text)) {
+      return;
+    }
+    saveSession(transferKey, null);
+  }
+
+  function restart() {
+    const pending = request;
+    request = null;
+    pending?.abort();
+    messages = [];
+    draft.value = '';
+    problem = '';
+    unopenedResponse = null;
+    transfer.replaceChildren();
+    persist();
+    renderHistory();
+    renderActivity();
+    draft.focus();
+  }
+
+  function showChat() {
+    if (panel.open) return;
+    if (narrow.matches) panel.showModal();
+    else panel.show();
+    launcher.hidden = true;
+    launch.setAttribute('aria-expanded', 'true');
+    syncMobileViewport();
+    title.focus({ preventScroll: true });
+    syncComposer();
+    if (unopenedResponse?.isConnected) {
+      scrollToResponse(unopenedResponse);
+      unopenedResponse = null;
+    } else if (messages.length) scrollLatest();
+  }
+
+  function syncMobileViewport() {
+    const viewport = window.visualViewport;
+    if (!panel.open || !narrow.matches || !viewport || viewport.scale !== 1) return;
+    host.style.setProperty('--mobile-chat-height', viewport.height + 'px');
+    host.style.setProperty('--mobile-chat-top', viewport.offsetTop + 'px');
+  }
+
+  function layoutLauncher() {
+    const compact = launcherPreference ?? narrow.matches;
+    launcher.classList.toggle('is-compact', compact);
+    launchLabel.hidden = compact;
+    collapseLauncher.hidden = compact;
+    expandLauncher.hidden = !compact;
+    if (compact) launch.setAttribute('aria-label', 'AIコンシェルジュを開く');
+    else launch.removeAttribute('aria-label');
+    host.classList.toggle('is-scrolled', Boolean(topButton && scrollY > 700));
+    const excluded = launcherExclusions.some(element => {
+      const box = element.getBoundingClientRect();
+      return box.height > 0 && box.bottom > 0 && box.top < innerHeight;
+    });
+    launcher.hidden = !launcherReady || panel.open || excluded;
+  }
+
+  let frame = 0;
+  function scheduleLauncher() {
+    if (frame) return;
+    frame = requestAnimationFrame(() => {
+      frame = 0;
+      layoutLauncher();
+    });
+  }
+
+  function setLauncherCompact(compact) {
+    launcherPreference = compact;
+    saveSession(launcherKey, compact);
+    layoutLauncher();
+    launch.focus({ preventScroll: true });
+  }
+
+  launch.addEventListener('click', showChat);
+  collapseLauncher.addEventListener('click', () => setLauncherCompact(true));
+  expandLauncher.addEventListener('click', () => setLauncherCompact(false));
+  shadow.querySelector('.close').addEventListener('click', () => panel.close());
+  shadow.querySelector('.restart').addEventListener('click', restart);
+  panel.addEventListener('close', () => {
+    if (panel.open) return;
+    launch.setAttribute('aria-expanded', 'false');
+    layoutLauncher();
+    if (!launcher.hidden && (shadow.activeElement !== null || document.activeElement === document.body)) launch.focus({ preventScroll: true });
+  });
+  narrow.addEventListener('change', () => {
+    scheduleLauncher();
+    if (!panel.open) return;
+    const keepInputFocus = shadow.activeElement === draft;
+    panel.close();
+    showChat();
+    if (keepInputFocus) draft.focus({ preventScroll: true });
+  });
+  panel.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && panel.open && !narrow.matches && !event.isComposing) panel.close();
+  });
+  draft.addEventListener('compositionstart', () => { composing = true; });
+  draft.addEventListener('compositionend', () => {
+    composing = false;
+    justComposed = true;
+    setTimeout(() => { justComposed = false; }, 0);
+  });
+  draft.addEventListener('input', () => { syncComposer(); persist(); });
+  draft.addEventListener('keydown', event => {
+    if (touch.matches) return;
+    if (event.key !== 'Enter' || event.shiftKey || event.isComposing || composing || justComposed || event.keyCode === 229) return;
+    event.preventDefault();
+    submit(draft.value, true);
+  });
+  composer.addEventListener('submit', event => { event.preventDefault(); submit(draft.value, true); });
+  addEventListener('scroll', scheduleLauncher, { passive: true });
+  addEventListener('resize', scheduleLauncher, { passive: true });
+  if (launcherExclusions.length && 'IntersectionObserver' in window) {
+    const launcherObserver = new IntersectionObserver(scheduleLauncher);
+    launcherExclusions.forEach(element => launcherObserver.observe(element));
+  }
+  window.visualViewport?.addEventListener('resize', syncMobileViewport, { passive: true });
+  window.visualViewport?.addEventListener('scroll', syncMobileViewport, { passive: true });
+  addEventListener('hashchange', readTransfer);
+
+  renderHistory();
+  renderActivity();
+  readTransfer();
+})();

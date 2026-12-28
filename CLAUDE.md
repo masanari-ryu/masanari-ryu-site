@@ -1,0 +1,48 @@
+# masanari-ryu.com の実装引き継ぎ
+
+## 作業の開始点
+
+- 対象は劉政成のサイト `https://masanari-ryu.com/`。
+- ChatGPT Sites から Cloudflare Workers へ移行中。ドメインを切り替えるまで本番は Sites のまま。
+- このリポジトリが今後の編集元。`main` への push で Cloudflare Workers Builds がデプロイする（接続後）。
+
+## 編集する場所
+
+| 対象 | 編集元 |
+| --- | --- |
+| チャット、相談の転記、ランチャー | `dist/concierge.js`、`dist/concierge.css` |
+| オペレーター写真 | `dist/operator-photo.png` |
+| 問い合わせフォームの送信と表示 | `dist/script.js` |
+| サイトのページとフォームのHTML | `scripts/generate-pages.mjs` |
+| `/api/concierge` のプロンプト・構造化出力と `/api/contact` のメール送信 | `worker/runtime.js` |
+| D1の設定とマイグレーション | `.openai/hosting.json`、`db/schema.ts`、`drizzle/` |
+
+`dist/` には編集元と生成物が混在する。表にあるハッシュなしのJS・CSSを編集し、生成HTML、ハッシュ付きのJS・CSS、`dist/server/index.js` は `npm run build` で再生成する。ビルド後は生成物を含む差分を確認する。
+
+## ローカルで確認する
+
+Node.js 22 系で確認済み。依存を変更する場合や Drizzle の CLI が必要な場合は `npm ci` を実行する。以下のビルドとテストは外部APIキーなしで実行できる。
+
+```sh
+npm run build
+npm test
+node scripts/test-concierge.mjs
+node scripts/test-contact.mjs
+git diff --check
+```
+
+画面はビルド後に `npm run dev` を実行し、`http://127.0.0.1:3000/` で確認できる。プレビューはAI応答を模擬する。本番のOpenAIやResendへの通信や、問い合わせメールの実送信は発生しない。
+
+## 現在の挙動と、変更時に確認する点
+
+- AIコンシェルジュは日本語の公開ページで提供する。写真付きのチャットとランチャー、タブ内の会話履歴、回答の先頭へのスクロール、日本語入力の変換確定時の送信防止を実装済み。相談内容をフォームに転記する前に編集と同意が必要で、転記後の送信は利用者が行う。
+- ランチャーの「×」で約48pxの写真ボタンに縮む。「ひらく」で元の表示に戻る。同じタブで状態を保持し、スマホでは最初から縮小表示する。フォームやフッターの表示中は隠し、ページ先頭へ戻るボタンとの重なりを避ける。
+- 問い合わせは `POST /api/contact` から Resend へ送る。認証済みの `contact@send.masanari-ryu.com` が送信元で、`contact@masanari-ryu.com` が宛先。受理時は HTTP 202。同一の送信元の目安は60秒に1回。失敗時にフォーム入力を保持し、ログには `contact_send_failed` と原因分類を残す。個人情報、相談本文、秘密値をログに含めない。
+- 前回の本番障害は `RESEND_API_KEY` の未設定で、HTTP 503 と `{"error":"unavailable"}` が返った。Sitesでシークレットを保存して、環境変数リビジョン7で再公開した。Chromeから短文とAIの相談要約・提案を含む4,000字の転記長文を送信し、両方のGmail受信と長文の全文を確認した。iPhone実機での再確認は未実施。
+
+## 本番設定と公開
+
+- 設定は `wrangler.jsonc`。ビルドは `npm run build`、デプロイは D1 マイグレーション適用と `npx wrangler deploy`。
+- `OPENAI_API_KEY` と `RESEND_API_KEY` は Cloudflare のシークレットに登録する。リポジトリやチャットに書かない。`OPENAI_MODEL` は `gpt-6.2-sol`。
+- D1 の既存データ（掲示板、ランキング、利用回数）は Sites 側にあり、自動では移らない。
+- コンシェルジュの料金相場表は `worker/runtime.js` の指示文にある。金額は劉の確認待ちの仮の値。

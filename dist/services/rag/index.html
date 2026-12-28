@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a2443">
+  <meta name="google-site-verification" content="4KcB3y0_J74COBG1DZQkMwZ86nmtE7ghmLaMiTCfM9k">
+  <title>RAG開発・社内ナレッジ検索・社内FAQチャットボット | 劉 政成</title>
+  <meta name="description" content="社内ドキュメントを対象にRAGを構築し、社内ナレッジ検索や社内FAQへの応答を実装します。PoCでは実際の質問と回答根拠を確認し、業務適合性を検証してから対象範囲を広げます。">
+  <meta name="author" content="劉 政成 / Masanari Ryu">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <link rel="canonical" href="https://masanari-ryu.com/services/rag">
+  <link rel="alternate" hreflang="ja" href="https://masanari-ryu.com/services/rag">
+  <link rel="alternate" hreflang="en" href="https://masanari-ryu.com/en/services/rag">
+  <link rel="alternate" hreflang="x-default" href="https://masanari-ryu.com/services/rag">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:site_name" content="Masanari Ryu | AI / DX Consultant">
+  <meta property="og:title" content="RAG開発・社内ナレッジ検索・社内FAQチャットボット | 劉 政成">
+  <meta property="og:description" content="社内ドキュメントを対象にRAGを構築し、社内ナレッジ検索や社内FAQへの応答を実装します。PoCでは実際の質問と回答根拠を確認し、業務適合性を検証してから対象範囲を広げます。">
+  <meta property="og:url" content="https://masanari-ryu.com/services/rag">
+  <meta property="og:image" content="https://masanari-ryu.com/og-main.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="劉 政成 | 生成AI・DXコンサルタント">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="RAG開発・社内ナレッジ検索・社内FAQチャットボット | 劉 政成">
+  <meta name="twitter:description" content="社内ドキュメントを対象にRAGを構築し、社内ナレッジ検索や社内FAQへの応答を実装します。PoCでは実際の質問と回答根拠を確認し、業務適合性を検証してから対象範囲を広げます。">
+  <meta name="twitter:image" content="https://masanari-ryu.com/og-main.png">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a2443'/%3E%3Cpath d='M15 18h10l7 12 7-12h10L36 39v9h-8v-9z' fill='%234fa8f5'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/styles.14d7322c.css">
+  <link rel="stylesheet" href="/image-styles.b6e01db3.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "inLanguage": "ja",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "トップ",
+          "item": "https://masanari-ryu.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "サービス",
+          "item": "https://masanari-ryu.com/#services"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "AIソリューション・PoC開発",
+          "item": "https://masanari-ryu.com/services/poc"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "RAG開発・社内ナレッジ検索",
+          "item": "https://masanari-ryu.com/services/rag"
+        }
+      ]
+    },
+    {
+      "@type": "Service",
+      "@id": "https://masanari-ryu.com/services/rag#service",
+      "name": "RAG開発・社内ナレッジ検索",
+      "url": "https://masanari-ryu.com/services/rag",
+      "description": "社内ドキュメントを対象にRAGを構築し、社内ナレッジ検索や社内FAQへの応答を実装します。PoCでは実際の質問と回答根拠を確認し、業務適合性を検証してから対象範囲を広げます。",
+      "inLanguage": "ja",
+      "provider": {
+        "@id": "https://masanari-ryu.com/#person"
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "日本"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <header class="site-header" id="top">
+    <div class="header-inner">
+      <a href="/" class="brand" aria-label="Masanari Ryu home"><span class="brand-copy"><strong>劉 政成</strong><small>AI / DX CONSULTANT</small></span></a>
+      <nav class="desktop-nav" aria-label="メインナビゲーション"><a href="/#services">SERVICES</a><a href="/cases">実績</a><a href="/#training">TRAINING</a><a href="/#about">ABOUT</a><a href="/#skills">SKILLS</a><a href="/#contact">CONTACT</a></nav>
+      <div class="header-actions"><nav class="language-switch" aria-label="Language"><a href="/services/rag" class="active" aria-current="page">JP</a><span>/</span><a href="/en/services/rag">EN</a></nav><button class="menu-button" type="button" aria-controls="mobile-nav" aria-expanded="false"><span class="sr-only">Menu</span><i></i><i></i><i></i></button></div>
+    </div>
+    <nav class="mobile-nav" id="mobile-nav" aria-label="モバイルナビゲーション"><a href="/#services">SERVICES</a><a href="/cases">実績</a><a href="/#training">TRAINING</a><a href="/#about">ABOUT</a><a href="/#skills">SKILLS</a><a href="/#contact">CONTACT</a><a href="/secret">SECRET PAGE</a></nav>
+  </header>
+  <main id="main" class="service-page-main">
+    <section class="service-detail-hero">
+      <div class="service-detail-bg" aria-hidden="true"></div>
+      <div class="container">
+        <nav class="breadcrumb" aria-label="パンくず"><ol><li><a href="/">トップ</a></li><li><a href="/#services">サービス</a></li><li><a href="/services/poc">AIソリューション・PoC開発</a></li><li aria-current="page">RAG開発・社内ナレッジ検索</li></ol></nav>
+        <div class="service-detail-copy reveal"><p class="eyebrow">SERVICE 08</p><h1>RAG開発・社内ナレッジ検索</h1><div class="service-intro"><p>RAG（検索拡張生成）は、社内のドキュメントを検索して、その内容をもとにAIが回答する仕組みです。一般的な生成AIが知らないことを答えてしまう問題に対して、根拠となる社内文書を参照させることで精度を上げます。</p><p>規程、業務マニュアル、過去の問い合わせ履歴、議事録。社内に蓄積されているのに探せない情報を、聞けば返ってくる状態にします。</p><p>ただしRAGは、入れれば動くものではありません。<strong>元の文書が整理されていなければ、精度は上がりません。</strong> 業務マニュアルの再設計から関わることが多いのはこのためです。</p></div><div class="card-tags"><span>RAG</span><span>Internal Search</span><span>FAQ Chatbot</span><span>PoC</span></div></div>
+      </div>
+    </section>
+    <div class="service-image-band"><div class="container"><figure class="section-visual service-page-visual reveal"><img src="/portfolio-business.webp" width="1672" height="941" loading="lazy" decoding="async" alt="資料とパソコンを使った業務分析のイメージ"></figure></div></div>
+    <section class="section service-topics"><div class="container"><div class="detail-heading reveal"><p class="eyebrow">SCOPE</p><h2>対応内容</h2></div><ul class="topic-list"><li class="reveal topic-detail"><h3>社内ドキュメントを対象としたRAGの構築</h3><p>対象範囲の選定、読み込ませ方、回答時に根拠を示す形まで設計します。</p></li><li class="reveal topic-detail"><h3>社内FAQ・社内問い合わせ対応の自動化</h3><p>同じ質問が繰り返し来ている窓口から着手します。</p></li><li class="reveal topic-detail"><h3>AIチャットボットへの組み込み</h3><p>条件分岐で処理できるものはルールで返し、判断が必要なものだけAIに渡す構成にします。</p></li><li class="reveal topic-detail"><h3>PoCによる業務適合性の検証</h3><p>本格開発の前に、実際に触って判断できる状態を作ります。使えないと分かることにも価値があります。</p></li><li class="reveal topic-detail"><h3>対象文書の整理・構造化</h3><p>必要に応じて、業務マニュアルの再設計として対応します。</p></li></ul></div></section>
+
+    <section class="section related-section"><div class="container">
+      <div class="detail-heading reveal"><p class="eyebrow">RELATED PROJECTS</p><h2>関連実績</h2></div>
+      <div class="result-grid">
+        <article class="result-card reveal"><span class="result-index">01</span><p class="project-type">RAG / AI CHATBOT</p><h3>ハイブリッド型AIチャットボット</h3><p>条件分岐とAIを組み合わせたチャットボットを構築。月額SaaS型から自社運用型へ刷新。入力分類と適切な導線案内を実装し、成約率約4割を記録。</p><div class="card-tags"><span>Python</span><span>Vercel</span><span>Google Sheets</span><span>LLM API</span></div><a class="result-link" href="/cases/ai-chatbot">1日30件超の問い合わせに対応した事例 →</a></article>
+      </div>
+    </div></section>
+    <section class="case-related-service service-parent-section"><div class="container"><div class="case-related-card reveal"><div><p class="eyebrow">PARENT SERVICE</p><h2>親カテゴリ</h2><h3>AIソリューション・PoC開発</h3><p>社内ナレッジ検索や社内FAQへの応答をRAGで試作し、必要に応じてAIエージェントとしての自動化やノーコード・ローコードでの運用も検証します。大規模開発の前に実際に触れ、業務適合性を確かめます。</p></div><a class="button button-primary" href="/services/poc">親サービスを見る<b aria-hidden="true">→</b></a></div></div></section>
+    <section class="section faq-section"><div class="container">
+      <div class="detail-heading reveal"><p class="eyebrow">FAQ</p><h2>よくあるご質問</h2></div>
+      <div class="faq-list">
+        <article class="faq-item reveal"><h3>社内文書が整理されていなくても始められますか</h3><p>始められますが、精度は文書の状態に左右されます。まず対象を絞って試作し、どこを整えれば実用に足りるかを見極める進め方を取ります。整理そのものも業務範囲に含められます。</p></article>
+        <article class="faq-item reveal"><h3>どのくらいの期間で試せますか</h3><p>対象範囲によります。全社ではなく一つの部署、一種類の文書に絞れば、短期間で触れる形にできます。まず小さく試して判断するほうが失敗しません。</p></article>
+        <article class="faq-item reveal"><h3>機密情報を含む文書でも扱えますか</h3><p>扱い方を決めるところからご相談ください。どの情報をどこまで渡すか、社内の方針や契約条件に合わせて構成を変えます。要件が固まっていない段階でも構いません。</p></article>
+      </div>
+    </div></section>
+    <section class="service-contact"><div class="container service-contact-inner reveal"><div><p class="eyebrow">CONTACT</p><h2>研修・AI活用・業務改善についてご相談ください。</h2><p>まだ具体的な要件が決まっていない段階でも構いません。</p></div><a class="button button-primary" href="/#contact">お問い合わせへ<b aria-hidden="true">↗</b></a></div></section>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><a href="/" class="brand footer-brand"><span class="brand-copy"><strong>劉 政成</strong><small>AI / DX CONSULTANT</small></span></a><p>© 2026 Masanari Ryu</p><a href="#top" class="footer-top">トップへ ↑</a></div></footer>
+  <button class="back-to-top" type="button" aria-label="Back to top">↑</button>
+  <script src="/script.8107f992.js"></script>
+<script src="/concierge.2b13088d.js"></script>
+</body>
+</html>
