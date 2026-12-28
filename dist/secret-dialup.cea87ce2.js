@@ -155,6 +155,8 @@
   });
   dialog.querySelectorAll('[data-dialup=enter]').forEach((button)=>button.addEventListener('click',enter));
   dialog.querySelectorAll('[data-dialup=back]').forEach((button)=>button.addEventListener('click',goBack));
+  // Escキーや端末の「戻る」も、キャンセルと同じ扱いにする
+  dialog.addEventListener('cancel',(event)=>{event.preventDefault();goBack()});
   dialog.addEventListener('close',stopSound);
   window.addEventListener('pagehide',()=>{stopSound();if(dialog.open)dialog.close()});
 
