@@ -697,7 +697,7 @@ assert.equal(missingEnglishClaudeTraining.status, 404);
 const sitemapResponse = await worker.fetch(new Request(`${origin}/sitemap.xml`), env, ctx);
 assert.equal(sitemapResponse.status, 200);
 const sitemap = await sitemapResponse.text();
-assert.equal((sitemap.match(/<loc>/g) ?? []).length, 33);
+assert.equal((sitemap.match(/<loc>/g) ?? []).length, 34);
 assert.doesNotMatch(sitemap, /<loc>[^<]*\/secret<\/loc>/);
 assert.equal((sitemap.match(/hreflang="x-default"/g) ?? []).length, 32);
 const claudeSitemapEntry = sitemap.match(/<url>\s*<loc>https:\/\/masanari-ryu\.com\/services\/claude-code-training<\/loc>[\s\S]*?<\/url>/)?.[0] ?? "";

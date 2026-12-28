@@ -65,10 +65,10 @@ function cleanText(value,maxLength){
   return value.replace(/\r\n?/g,'\n').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g,'').trim().slice(0,maxLength);
 }
 
-async function fingerprint(request){
+// 掲示板とランキングの連続投稿を防ぐための識別子。
+async function fingerprint(request,env){
   const source=(request.headers.get('cf-connecting-ip')||'unknown')+'|'+(request.headers.get('user-agent')||'unknown');
-  const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(source));
-  return Array.from(new Uint8Array(digest)).map(byte=>byte.toString(16).padStart(2,'0')).join('');
+  return keyedHash(env.RESEND_API_KEY||env.OPENAI_API_KEY||'local',source);
 }
 
 // IPアドレスやCookieの値は、復元できないように秘密鍵付きのハッシュにしてから保存する。
@@ -93,7 +93,8 @@ async function clearOldUsage(db,epochSeconds){
   try{
     await db.batch([
       ...['visitor:','ip:','contact:'].map(prefix=>db.prepare('DELETE FROM concierge_daily_usage WHERE day>=? AND day<?').bind(prefix,prefix+day)),
-      db.prepare('DELETE FROM bbs_rate_limits WHERE last_post_at<?').bind(epochSeconds-86400)
+      db.prepare('DELETE FROM bbs_rate_limits WHERE last_post_at<?').bind(epochSeconds-86400),
+      db.prepare('DELETE FROM score_rate_limits WHERE last_post_at<?').bind(epochSeconds-86400)
     ]);
   }catch{
     console.warn('usage_cleanup_failed');
@@ -147,13 +148,16 @@ const SITE_PAGES={
   gas:{title:'GAS・Google Workspace',url:'/services/gas/'},
   rag:{title:'RAG・社内ナレッジ検索',url:'/services/rag/'},
   lab:{title:'個人開発',url:'/lab/'},
-  pricing:{title:'料金の目安',url:'/pricing'}
+  pricing:{title:'料金の目安',url:'/pricing'},
+  privacy:{title:'プライバシーポリシー',url:'/privacy'}
 };
 const SITE_FACTS=`【サイト掲載情報】
 経歴: 2000〜2013年 大手アパレル企業（販売、店長、エリアマネジメント）。2013〜2015年 外資系生命保険会社の営業。2015〜2016年 飲食店経営。2016〜2025年 個人事業のフードデリバリー。2025年から生成AI・DXコンサルタント、法人研修講師。千葉・東京を中心に全国オンライン対応。
 スキル: ChatGPT、Claude、Gemini、Microsoft 365 Copilot、LLM API、RAG、AIエージェント、Dify、n8n、Google Apps Script、Python、JavaScript、Java、FastAPI、WebSocket、AWS、Google Cloud、Vercel、Claude Code、GitHub Copilot、Cursor、研修設計、教材作成。
 研修実績: 約250名規模の大手企業向けITインフラ研修で6グループ約30名を担当し、担当グループの満足度90〜98%。大手シンクタンクのエンジニア約80名を対象とした3日間のClaude Code研修に講師として参画し、基本操作、実装・テスト演習、技術的な質問対応を担当。Difyハンズオン満足度96%。本部運営社員向けAI活用研修。製造業・訪問看護事業者など中小企業向けAI研修。
 支援実績: 資本金5億円規模の企業の全社業務マニュアル再設計。ハイブリッド型AIチャットボット構築（1日30件超の問い合わせに対応、成約率約4割）。GASとAI原稿制作フローの内製化支援（外注費年間約60万円削減）。スーパー、人材派遣会社などの業務効率化。AI会話アプリの本番公開と機能拡張。
+AIチャットボット事例の使用技術: Python、Vercel、Google Sheets、Google Apps Script、LLM API、LINE連携、Dify（初期PoC）、RAG、Markdown。
+個人情報の取り扱い: プライバシーポリシーのページに掲載（pagesにprivacyを入れて案内する）。
 お問い合わせへの返信: 通常、数営業日以内が目安。
 個人開発: 音声文字起こしWebアプリ、ちょこっとチャット、トイボックスアドベンチャー（Web 3D FPS）。`;
 const DECLINE_MESSAGES={
@@ -400,8 +404,7 @@ async function sendContactCopy(db,apiKey,now,{name,company,email,message},en){
   // 宣伝文を第三者へ送る踏み台にされないよう、リンクの多い内容は控えを送らない（受付はする）。
   if((message.match(/https?:\/\//gi)||[]).length>2)return fail('links');
   try{
-    const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(email.toLowerCase()));
-    const key='copy:'+Array.from(new Uint8Array(digest),byte=>byte.toString(16).padStart(2,'0')).join('');
+    const key='copy:'+await keyedHash(apiKey,email.toLowerCase());
     const allowed=await db.prepare('INSERT INTO bbs_rate_limits (fingerprint, last_post_at) VALUES (?, ?) ON CONFLICT(fingerprint) DO UPDATE SET last_post_at = excluded.last_post_at WHERE bbs_rate_limits.last_post_at <= ? RETURNING last_post_at').bind(key,now,now-600).first();
     if(!allowed)return fail('recipient_rate');
     const day='copy:'+new Date(now*1000).toISOString().slice(0,10);
@@ -484,7 +487,7 @@ async function createPost(request,env,ctx){
 
   const db=getDb(env);
   await seedDefaults(db);
-  const key=await fingerprint(request);
+  const key=await fingerprint(request,env);
   const now=Math.floor(Date.now()/1000);
   const allowed=await db.prepare(
     'INSERT INTO bbs_rate_limits (fingerprint, last_post_at) VALUES (?, ?) ON CONFLICT(fingerprint) DO UPDATE SET last_post_at = excluded.last_post_at WHERE bbs_rate_limits.last_post_at <= ? RETURNING last_post_at'
@@ -558,7 +561,7 @@ async function createScore(request,env){
   }
 
   const db=getDb(env);
-  const key=await fingerprint(request);
+  const key=await fingerprint(request,env);
   const now=Math.floor(Date.now()/1000);
   const allowed=await db.prepare(
     'INSERT INTO score_rate_limits (fingerprint, last_post_at) VALUES (?, ?) ON CONFLICT(fingerprint) DO UPDATE SET last_post_at = excluded.last_post_at WHERE score_rate_limits.last_post_at <= ? RETURNING last_post_at'

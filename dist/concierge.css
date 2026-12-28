@@ -339,3 +339,4 @@ p, h2, h3 { margin: 0; }
   .menu-nav .text-link { min-height: 42px; }
 }
 [tabindex="-1"]:focus { outline: none; }
+.privacy a { margin-left: 6px; color: var(--teal); white-space: nowrap; }

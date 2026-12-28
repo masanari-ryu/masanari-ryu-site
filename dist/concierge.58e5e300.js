@@ -76,7 +76,7 @@
     '<form class="composer">',
     '<div class="input-shell"><textarea class="draft" id="concierge-message" rows="1" aria-label="メッセージを入力" placeholder="メッセージを入力してください" maxlength="1200"></textarea>',
     '<button class="send" type="submit" aria-label="送信" disabled><span aria-hidden="true">↑</span></button></div>',
-    '<p class="privacy">入力内容はAIサービスに送信されます。個人情報・機密情報の入力はお控えください。</p>',
+    '<p class="privacy">入力内容はAIサービスに送信されます。個人情報・機密情報の入力はお控えください。<a href="/privacy">プライバシーポリシー</a></p>',
     '</form>',
     '</dialog>',
   ].join('');
@@ -102,7 +102,7 @@
 
   const stylesheet = document.createElement('link');
   stylesheet.rel = 'stylesheet';
-  stylesheet.href = '/concierge.c1b3e1bf.css';
+  stylesheet.href = '/concierge.c96172af.css';
   const showLauncher = () => { launcherReady = true; scheduleLauncher(); };
   stylesheet.addEventListener('load', showLauncher, { once: true });
   stylesheet.addEventListener('error', showLauncher, { once: true });

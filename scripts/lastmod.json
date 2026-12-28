@@ -1,6 +1,6 @@
 {
   "/": {
-    "hash": "a14e4ee3f6590085",
+    "hash": "9c55c0b87bdc4699",
     "date": "2026-12-28"
   },
   "/lab": {
@@ -8,7 +8,7 @@
     "date": "2026-12-28"
   },
   "/cases": {
-    "hash": "e65347f7e00bfe18",
+    "hash": "abe1c5d590100db5",
     "date": "2026-12-28"
   },
   "/services/claude-code-training": {
@@ -56,7 +56,7 @@
     "date": "2026-12-28"
   },
   "/cases/ai-chatbot": {
-    "hash": "00a88d055901fdd5",
+    "hash": "2c2dd81fbcc9071b",
     "date": "2026-12-28"
   },
   "/cases/internal-enablement": {
@@ -66,5 +66,9 @@
   "/cases/corporate-training": {
     "hash": "a25eabdd82f6520e",
     "date": "2026-09-20"
+  },
+  "/privacy": {
+    "hash": "371a7d969c42ef2b",
+    "date": "2026-12-28"
   }
 }

@@ -778,7 +778,7 @@ const caseStudies = {
       overview: "条件分岐とAIを組み合わせたチャットボットを構築。月額SaaS型から自社運用型へ刷新しました。",
       challenge: "問い合わせ内容を分類し、利用者を適切な導線へ案内できる仕組みと、自社で運用できる構成が必要でした。",
       scope: "入力分類、条件分岐、AIによる応答、導線案内を設計・実装し、自社運用型の構成へ移行しました。",
-      technologies: ["Python", "Vercel", "Google Sheets", "LLM API"],
+      technologies: ["Python", "Vercel", "Google Sheets", "Google Apps Script（GAS）", "LLM API", "LINE連携", "Dify（初期PoC）", "RAG", "Markdown"],
       result: "サーバー費月額5ドル＋API実費を中心とする自社運用型へ刷新。1日30件超の問い合わせに対応し、成約率約4割を記録しました。",
     },
     en: {
@@ -1070,7 +1070,7 @@ function header(lang, path, pairPath) {
 function footer(lang) {
   const ja = lang === "ja";
   const home = localizedPath(lang);
-  return `  <footer class="site-footer"><div class="container footer-inner"><a href="${home}" class="brand footer-brand"><span class="brand-copy"><strong>${ja ? "劉 政成" : "Masanari Ryu"}</strong><small>AI / DX CONSULTANT</small></span></a><p>© 2026 Masanari Ryu</p><a href="#top" class="footer-top">${ja ? "トップへ" : "Back to top"} ↑</a></div></footer>
+  return `  <footer class="site-footer"><div class="container footer-inner"><a href="${home}" class="brand footer-brand"><span class="brand-copy"><strong>${ja ? "劉 政成" : "Masanari Ryu"}</strong><small>AI / DX CONSULTANT</small></span></a><p>© 2026 Masanari Ryu</p>${ja ? '<a href="/privacy" class="footer-privacy">プライバシーポリシー</a>' : ""}<a href="#top" class="footer-top">${ja ? "トップへ" : "Back to top"} ↑</a></div></footer>
   <button class="back-to-top" type="button" aria-label="Back to top">↑</button>
   <script src="/script.js"></script>
 </body>
@@ -1296,7 +1296,7 @@ function contactSection(lang) {
   const ja = lang === "ja";
   return `<section class="contact-section" id="contact"><div class="container contact-grid">
       <div class="contact-copy reveal"><p class="eyebrow">06 — CONTACT</p><h2>${ja ? "研修・AI活用・業務改善についてご相談ください。" : "Let's discuss your AI, DX or training project."}</h2><p>${ja ? "企業向けAI研修、生成AI・DX支援、業務改善、業務自動化、PoC開発、研修教材設計などのご相談を受け付けています。まだ具体的な要件が決まっていない段階でも構いません。" : "Available for corporate AI training, AI / DX consulting, business process transformation, automation, prototyping and training program development. Early-stage inquiries are welcome."}</p><div class="contact-note"><span aria-hidden="true">●</span><p><strong>${ja ? "対応領域" : "Available for"}</strong><br>Consulting / Implementation / Training</p></div></div>
-      <form class="contact-form reveal" id="contact-form" novalidate><div class="field"><label for="name">${ja ? "氏名<span class=\"field-mark is-required\">必須</span>" : "Name"}</label><input id="name" name="name" type="text" autocomplete="name" required></div><div class="field"><label for="company">${ja ? "会社名<span class=\"field-mark\">任意</span>" : "Company"}</label><input id="company" name="company" type="text" autocomplete="organization"></div><div class="field"><label for="email">${ja ? "メールアドレス<span class=\"field-mark is-required\">必須</span>" : "Email"}</label><input id="email" name="email" type="email" autocomplete="email" required></div><div class="field"><label for="message">${ja ? "相談内容<span class=\"field-mark is-required\">必須</span>" : "Message"}</label><textarea id="message" name="message" rows="6" ${ja ? 'maxlength="8000" ' : ""}required></textarea></div><button class="button button-primary submit-button" type="submit">${ja ? "送信する" : "Send Message"}<b aria-hidden="true">↗</b></button>${ja ? '<p class="form-note">通常、数営業日以内を目安にご返信いたします。</p>' : ""}<p class="form-status" aria-live="polite"></p><p class="contact-direct">${ja ? "メールでも受け付けています：" : "Email us directly: "}<a href="mailto:contact@masanari-ryu.com">contact@masanari-ryu.com</a></p></form>
+      <form class="contact-form reveal" id="contact-form" novalidate><div class="field"><label for="name">${ja ? "氏名<span class=\"field-mark is-required\">必須</span>" : "Name"}</label><input id="name" name="name" type="text" autocomplete="name" required></div><div class="field"><label for="company">${ja ? "会社名<span class=\"field-mark\">任意</span>" : "Company"}</label><input id="company" name="company" type="text" autocomplete="organization"></div><div class="field"><label for="email">${ja ? "メールアドレス<span class=\"field-mark is-required\">必須</span>" : "Email"}</label><input id="email" name="email" type="email" autocomplete="email" required></div><div class="field"><label for="message">${ja ? "相談内容<span class=\"field-mark is-required\">必須</span>" : "Message"}</label><textarea id="message" name="message" rows="6" ${ja ? 'maxlength="8000" ' : ""}required></textarea></div><button class="button button-primary submit-button" type="submit">${ja ? "送信する" : "Send Message"}<b aria-hidden="true">↗</b></button>${ja ? '<p class="form-note">通常、数営業日以内を目安にご返信いたします。</p><p class="form-note">ご入力内容の取り扱いは、<a href="/privacy">プライバシーポリシー</a>をご確認ください。</p>' : ""}<p class="form-status" aria-live="polite"></p><p class="contact-direct">${ja ? "メールでも受け付けています：" : "Email us directly: "}<a href="mailto:contact@masanari-ryu.com">contact@masanari-ryu.com</a></p></form>
     </div></section>`;
 }
 
@@ -1719,6 +1719,63 @@ ${header(lang, c.path, pairPath)}
 ${footer(lang)}`;
 }
 
+// 日本語版だけのページ。外部サービス、Cookie、保存期間などの実装を変えたら、ここも直す。
+const privacyPolicy = {
+  path: "/privacy",
+  title: "プライバシーポリシー｜劉 政成",
+  description: "劉 政成のサイトで取得する情報、利用目的、AIサービスなど外部サービスへの送信、Cookie、保存期間、開示などのご請求窓口についてのご案内です。",
+  established: "2026年12月28日",
+};
+
+function privacyPage() {
+  const { path, title, description, established } = privacyPolicy;
+  const list = (items) => `<ul class="policy-items">${items.map((item) => `<li>${item}</li>`).join("")}</ul>`;
+  const terms = (rows) => `<dl class="policy-terms">${rows.map(([term, body]) => `<div><dt>${term}</dt><dd>${body}</dd></div>`).join("")}</dl>`;
+  const mail = '<a href="mailto:contact@masanari-ryu.com">contact@masanari-ryu.com</a>';
+  const sections = [
+    ["取得する情報", `${terms([
+      ["お問い合わせフォーム", "氏名、会社名（任意）、メールアドレス、相談内容"],
+      ["AIコンシェルジュ", "入力または選択した内容と、それまでの会話"],
+      ["回数の制限と不正利用の防止", "IPアドレス、ブラウザの種類、メールアドレス、匿名の識別子を、元の値に戻せない形に変換した記録。利用回数、送信時刻"],
+      ["掲示板とゲームのランキング", "書き込んだ名前、題名、本文、得点（ページ上に公開されます）"],
+      ["サイトへのアクセス", "アクセス日時、閲覧したページ、IPアドレス、ブラウザの種類、表示速度などの通信・閲覧の記録"],
+    ])}<p>AIコンシェルジュには、個人情報や機密情報を入力しないでください。</p>`],
+    ["利用目的", list(["お問い合わせへの回答、ご相談やお見積もりの対応、必要なご連絡", "送信内容の控えの送付", "AIコンシェルジュでの回答、相談内容の要約、解決策の提案", "連続送信、迷惑行為、不正利用の防止", "障害の調査、利用状況の把握、サイトの維持管理"])],
+    ["外部サービスの利用", `<p>次の事業者のサービスを使っています。いずれも海外の事業者で、情報が米国など日本国外で処理または保存されることがあります。</p>${terms([
+      ["OpenAI（API）", "AIコンシェルジュの回答と要約のため、入力内容と会話の履歴を送信します。応答を保存しない設定で送信し、学習目的のデータ共有は無効にしています。不正利用の監視のため、OpenAIが原則として最大30日間保存することがあります。"],
+      ["Resend", "お問い合わせメールと控えの送信のため、フォームに入力した内容を送信します。送信したメールの内容は、米国で30日間保存されます。"],
+      ["Cloudflare", "サイトの配信、お問い合わせメールの転送、回数などの記録、動作記録、アクセス解析（Cloudflare Web Analytics）に使います。動作記録の保存期間は最長7日間です。アクセス解析ではCookieを使いません。"],
+      ["Google（Gmail）", "お問い合わせメールの受信と保管に使います。"],
+    ])}<p>よくあるご質問を選んで回答を表示するだけの場合、その内容はOpenAIに送信されません。</p>`],
+    ["Cookieとブラウザへの保存", `${terms([
+      ["Cookie「ai_visitor」", "AIコンシェルジュの1日の利用回数を数えるための匿名の識別子です。1日で無効になります。"],
+      ["Cookie「nekko_counter_seen」", "一部のページで、訪問数を重複して数えないために使います。30分で無効になります。"],
+      ["ブラウザのタブ内の保存領域", "AIコンシェルジュの会話の履歴、入力途中の文章、表示の状態を保持します。タブを閉じると消えます。会話は「最初から」でも消去できます。"],
+    ])}<p>広告や行動追跡を目的とするCookieは設定していません。</p>`],
+    ["保存と管理", list(["お問い合わせのメールは、対応終了から3年間保管し、その後削除します。", "AIコンシェルジュの会話は、当方のデータベースには保存していません。", "回数の制限のための記録は、翌日以降にサイトの利用があった時点で消去します。", "サイトとの通信は暗号化しています。", "氏名、メールアドレス、相談内容を、サイトの動作記録に書き出さないようにしています。"])],
+    ["第三者への提供", "<p>法令に基づく場合を除き、ご本人の同意なく個人情報を第三者に提供しません。「外部サービスの利用」に記載した事業者には、サイトの運営に必要な範囲で情報の取り扱いを任せています。</p>"],
+    ["開示、訂正、削除などのご請求", "<p>ご自身の個人情報について、開示、訂正、利用停止、削除などをご希望の場合は、下記の窓口へご連絡ください。ご本人であることを確認のうえ、法令に従って対応します。</p>"],
+    ["事業者とお問い合わせ窓口", terms([["事業者名", "劉 政成"], ["所在地", "千葉県千葉市（詳細な住所は、ご請求に応じて遅滞なく開示します）"], ["メール", mail]])],
+    ["改定", `<p>内容を変更した場合は、このページでお知らせします。</p><p>制定日：${established}</p>`],
+  ];
+  const structuredData = { "@context": "https://schema.org", "@type": "WebPage", name: title, description, url: `${origin}${path}`, inLanguage: "ja" };
+  return `${head({ lang: "ja", path, pairPath: "/en/", title, description, structuredData, omitHreflang: true })}
+${header("ja", path, "/en/")}
+  <main id="main" class="service-page-main case-page-main">
+    <section class="service-detail-hero case-index-hero">
+      <div class="service-detail-bg" aria-hidden="true"></div>
+      <div class="container">
+        <nav class="breadcrumb" aria-label="パンくず"><ol><li><a href="/">トップ</a></li><li aria-current="page">プライバシーポリシー</li></ol></nav>
+        <div class="service-detail-copy reveal"><p class="eyebrow">PRIVACY POLICY</p><h1>プライバシーポリシー</h1><p>劉 政成（以下「当方」）が、本サイト（${origin}/）で取得する個人情報などの取り扱いについてご案内します。</p></div>
+      </div>
+    </section>
+    <section class="section case-detail-section"><div class="container case-detail-grid">
+      ${sections.map(([heading, body]) => `<article class="case-detail-block"><h2>${heading}</h2><div class="policy-body">${body}</div></article>`).join("\n      ")}
+    </div></section>
+  </main>
+${footer("ja")}`;
+}
+
 // 日本語ページの更新日は、タイトル・説明文・本文が変わった日にする。記録は scripts/lastmod.json。
 const lastmodFile = resolve(import.meta.dirname, "lastmod.json");
 const lastmod = JSON.parse(await readFile(lastmodFile, "utf8"));
@@ -1781,6 +1838,12 @@ ${pairedEntries}
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>${origin}${privacyPolicy.path}</loc>
+    <lastmod>${dateOf(privacyPolicy.path)}</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
 </urlset>
 `;
 }
@@ -1794,6 +1857,7 @@ const outputs = new Map([
   ["en/cases/index.html", caseIndexPage("en")],
   ["services/claude-code-training/index.html", servicePage("claude-code-training", "ja")],
   ["pricing/index.html", pricingPage("ja")],
+  ["privacy/index.html", privacyPage()],
   ["en/pricing/index.html", pricingPage("en")],
 ]);
 

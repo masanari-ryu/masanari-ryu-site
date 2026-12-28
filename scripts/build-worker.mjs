@@ -29,6 +29,7 @@ const htmlFiles = [
   "en/services/gas/index.html",
   "en/services/rag/index.html",
   "pricing/index.html",
+  "privacy/index.html",
   "en/pricing/index.html",
   "cases/index.html",
   "cases/manual-redesign/index.html",
