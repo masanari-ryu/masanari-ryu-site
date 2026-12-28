@@ -416,7 +416,7 @@ for (const heading of [
 ]) {
   assert.match(claudeTrainingHtml, new RegExp(`<h3>${heading}<\\/h3>`), heading);
 }
-assert.match(claudeTrainingHtml, /法人研修全体では約250名規模の研修経験があり、担当グループで満足度90〜98%/);
+assert.match(claudeTrainingHtml, /約250名規模のITインフラ研修では約30名を担当し、担当グループで満足度90〜98%/);
 assert.doesNotMatch(claudeTrainingHtml, /実績はまだありません/);
 assertLinkText(claudeTrainingHtml, "/services/training", "法人向けAI・IT研修を見る", "Claude Code parent-service link");
 assertLinkText(claudeTrainingHtml, "/cases/corporate-training", "約250名規模のITインフラ研修の事例", "Claude Code related case link");
