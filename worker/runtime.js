@@ -380,7 +380,7 @@ async function sendContact(request,env){
   const origin=request.headers.get('origin');
   if(origin!==CANONICAL_ORIGIN&&origin!==new URL(request.url).origin)return contactFailure('origin',403);
   if(!(request.headers.get('content-type')||'').toLowerCase().startsWith('application/json'))return contactFailure('format',415);
-  if(Number(request.headers.get('content-length')||0)>16000)return contactFailure('size',413);
+  if(Number(request.headers.get('content-length')||0)>40000)return contactFailure('size',413);
   let body;
   try{body=await request.json()}catch{return contactFailure('format',400)}
   const name=cleanText(body?.name,150),company=cleanText(body?.company,200),email=cleanText(body?.email,254),message=cleanText(body?.message,8000);

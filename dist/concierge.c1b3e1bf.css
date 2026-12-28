@@ -338,3 +338,4 @@ p, h2, h3 { margin: 0; }
   .faq-list, .menu-nav { padding-left: 0; }
   .menu-nav .text-link { min-height: 42px; }
 }
+[tabindex="-1"]:focus { outline: none; }

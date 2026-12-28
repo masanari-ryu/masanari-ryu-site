@@ -17,8 +17,9 @@
       y = Math.min(0, Math.max(height * (1 - scale), y));
       image.style.transform = scale === 1 ? '' : `translate(${x}px, ${y}px) scale(${scale})`;
       figure.classList.toggle('is-zoomed', scale > 1);
-      button('out').disabled = button('reset').disabled = scale === 1;
-      button('in').disabled = scale === MAX_SCALE;
+      for (const [name, off] of [['out', scale === 1], ['reset', scale === 1], ['in', scale === MAX_SCALE]]) button(name).setAttribute('aria-disabled', off);
+      if (scale > 1) stage.tabIndex = 0;
+      else stage.removeAttribute('tabindex');
     }
 
     // (cx, cy) の位置にある点を動かさずに拡大縮小する。
@@ -30,13 +31,14 @@
       apply();
     }
 
-    const at = event => {
+    const at = event => ({ x: event.clientX, y: event.clientY });
+    const local = point => {
       const box = stage.getBoundingClientRect();
-      return { x: event.clientX - box.left, y: event.clientY - box.top };
+      return { x: point.x - box.left, y: point.y - box.top };
     };
     const span = () => {
       const [a, b] = [...pointers.values()];
-      return { distance: Math.hypot(a.x - b.x, a.y - b.y), x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+      return { distance: Math.hypot(a.x - b.x, a.y - b.y), ...local({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }) };
     };
 
     stage.addEventListener('pointerdown', event => {
@@ -47,6 +49,8 @@
     stage.addEventListener('pointermove', event => {
       const before = pointers.get(event.pointerId);
       if (!before) return;
+      // 等倍のまま図の外で離すと pointerup が届かないので、ボタンが離れていれば操作を終える。
+      if (event.pointerType === 'mouse' && !event.buttons) { pointers.delete(event.pointerId); return; }
       const previous = pointers.size === 2 ? span() : null;
       const now = at(event);
       pointers.set(event.pointerId, now);
@@ -58,17 +62,29 @@
       } else if (pointers.size === 1 && scale > 1) {
         x += now.x - before.x;
         y += now.y - before.y;
+        const wanted = y;
         apply();
+        // 図の端まで動かしたら、残りはページのスクロールに回す。
+        if (event.pointerType !== 'mouse' && wanted !== y) scrollBy({ top: y - wanted, behavior: 'instant' });
       }
     });
     for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) {
       stage.addEventListener(type, event => pointers.delete(event.pointerId));
     }
+    stage.addEventListener('keydown', event => {
+      const move = { ArrowLeft: [60, 0], ArrowRight: [-60, 0], ArrowUp: [0, 60], ArrowDown: [0, -60] }[event.key];
+      if (!move || scale === 1) return;
+      const before = [x, y];
+      x += move[0];
+      y += move[1];
+      apply();
+      if (x !== before[0] || y !== before[1]) event.preventDefault();
+    });
     // 通常のホイールはページのスクロールに使う。Ctrl併用とトラックパッドのピンチだけを拡大縮小にする。
     stage.addEventListener('wheel', event => {
       if (!event.ctrlKey) return;
       event.preventDefault();
-      const point = at(event);
+      const point = local(at(event));
       zoom(scale * Math.exp(-event.deltaY * .01), point.x, point.y);
     }, { passive: false });
     button('in').addEventListener('click', () => zoom(scale * 1.5));

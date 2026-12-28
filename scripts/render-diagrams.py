@@ -38,10 +38,10 @@ with sync_playwright() as p:
             dense = {'nodeSpacing': 8 if tight else 14, 'rankSpacing': 22 if tight else 18, 'padding': 8} if source.stem == 'bpr' else {}
             page.evaluate('config => mermaid.initialize(config)', {**CONFIG, 'flowchart': {**CONFIG['flowchart'], **tight, **dense}})
             direction, inner = layouts.get(source.stem, layouts['default'])
-            # 「%%wide:」「%%tall:」で始まる行は、その向きのときだけ使う。__TOP__ は常に横並び。
+            # 「%%wide:」「%%tall:」で始まる行は、その向きのときだけ使う。
             other = 'tall' if variant == 'wide' else 'wide'
             text = re.sub(rf'^%%{other}:.*\n', '', code, flags=re.M).replace(f'%%{variant}:', '')
-            text = re.sub(r'^flowchart \w+', f'flowchart {direction}', text).replace('__SUB__', inner).replace('__TOP__', 'LR')
+            text = re.sub(r'^flowchart \w+', f'flowchart {direction}', text).replace('__SUB__', inner)
             text += '\n  classDef key fill:#1d6172,stroke:#1d6172,color:#fff'
             svg = page.evaluate('''async text => {
               const { svg } = await mermaid.render('d', text);

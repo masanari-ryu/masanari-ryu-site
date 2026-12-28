@@ -1108,13 +1108,13 @@ function visualFigure(kind, lang, extraClass = "") {
 
 // 日本語版の図。diagrams/*.mmd から scripts/render-diagrams.py で生成した SVG を表示する。
 const diagrams = {
-  consulting: { caption: "支援の進め方（説明用の概念図）", alt: "現場ヒアリング、業務の整理、優先順位付けで現状をつかみ、範囲を絞って検証する。運用に合えば導入・運用設計へ進み、合わなければ改善案を見直して再検証する。その後、研修とルール整備、利用状況の確認を経て社内での内製化を目指す流れ" },
-  bpr: { caption: "業務改善の前後（受注業務を例にした概念図）", alt: "改善前はメール、電話、FAXの注文が担当者別のExcelや紙に分かれ、転記、手入力、差し戻し、聞き直しが行き交う状態。改善後は受付を共通フォームにまとめ、受注台帳への入力は一度、金額・品番・重複を自動でチェックし、例外だけを担当者が判断して基幹システムへ登録する流れ" },
-  poc: { caption: "PoCの進め方と判断（説明用の概念図）", alt: "検証項目と合格条件を決め、範囲を絞って最小構成を試作し、実際の質問で回答の精度と根拠を確認する。合格条件を満たせば導入へ進み、満たさない場合は、直して再検証するか見送るかを判断する流れ" },
-  n8n: { caption: "ルール・AI・人の分担（説明用の概念図）", alt: "メールやフォームで届いた依頼のうち、手順が決まった作業はルールで処理する。それ以外でAIに任せられるものはAIが分類・要約・下書きをして人が確認し、任せられないものや例外は人が判断する。いずれも最後に記録して完了する流れ" },
-  gas: { caption: "Google Workspaceのデータ連携（申請業務を例にした概念図）", alt: "Googleフォームで受け付けた申請をスプレッドシートに記録し、Google Apps Scriptが転記・集計・帳票作成を行う。集計シートの更新、ドライブへの帳票保存、Gmailでの担当者への通知につながる流れ" },
-  rag: { caption: "RAGの基本構成（社内問い合わせを例にした概念図）", alt: "事前準備として社内文書から対象を選び、見出しごとに分割して検索用データにする。利用時は社員の質問に関連する箇所を検索し、根拠があれば生成AIが回答と出典を示し、なければ担当者へ引き継いで文書を補う流れ" },
-  "manual-redesign": { caption: "この事例の情報構造の再設計（簡略化した図）", alt: "複数部門に分かれた業務の手順、承認フロー、関連資料について、要求の差分を整理し、関係者と合意し、モックで構造案に落とし込む。再設計後は、全社業務マニュアルの入口から業務の分類、業務のページへ進み、手順、承認フロー、関連資料にたどり着く構造" },
+  consulting: { caption: "支援の進め方（概念図）", alt: "現場ヒアリング、業務の整理、優先順位付けで現状をつかみ、範囲を絞って検証する。運用に合えば導入・運用設計へ進み、合わなければ改善案を見直して再検証する。その後、研修とルール整備、利用状況の確認を経て社内での内製化を目指す流れ" },
+  bpr: { caption: "業務改善の前後（概念図）", alt: "改善前はメール、電話、FAXの注文が担当者別のExcelや紙に分かれ、転記、手入力、差し戻し、聞き直しが行き交う状態。改善後は受付を共通フォームにまとめ、受注台帳への入力は一度、金額・品番・重複を自動でチェックし、例外だけを担当者が判断して基幹システムへ登録する流れ" },
+  poc: { caption: "PoCの進め方と判断（概念図）", alt: "検証項目と合格条件を決め、範囲を絞って最小構成を試作し、実際の質問で回答の精度と根拠を確認する。合格条件を満たせば導入へ進み、満たさない場合は、直して再検証するか見送るかを判断する流れ" },
+  n8n: { caption: "ルール・AI・人の分担（概念図）", alt: "メールやフォームで届いた依頼のうち、手順が決まった作業はルールで処理する。それ以外でAIに任せられるものはAIが分類・要約・下書きをして人が確認し、任せられないものや例外は人が判断する。いずれも最後に記録して完了する流れ" },
+  gas: { caption: "Google Workspaceのデータ連携（概念図）", alt: "Googleフォームで受け付けた申請をスプレッドシートに記録し、Google Apps Scriptが転記・集計・帳票作成を行う。集計シートの更新、ドライブへの帳票保存、Gmailでの担当者への通知につながる流れ" },
+  rag: { caption: "RAGの基本構成（概念図）", alt: "事前準備として社内文書から対象を選び、見出しごとに分割して検索用データにする。利用時は社員の質問に関連する箇所を検索し、根拠があれば生成AIが回答と出典を示し、なければ担当者へ引き継いで文書を補う流れ" },
+  "manual-redesign": { caption: "この事例の情報構造の再設計（簡略化した図）", alt: "複数部門に分かれた業務の手順、承認フロー、関連資料について、要求の差分を整理し、関係者と合意し、モックで構造案に落とし込む。再設計後の構造案は、全社業務マニュアルの入口から業務の分類、業務のページへ進み、手順、承認フロー、関連資料にたどり着く構造" },
   "ai-chatbot": { caption: "この事例の処理構成（簡略化した図）", alt: "利用者の入力を分類し、条件分岐で答えられるものはルールで応答し、それ以外は LLM API を呼び出してAIが応答したうえで、内容に合う導線を案内する流れ" },
   "internal-enablement": { caption: "この事例の自動化と内製化の構成（簡略化した図）", alt: "データ転記は、手作業で転記していた情報を Google Apps Script が自動で転記する。ニュースレター制作は、Dify と ChatGPT で原稿を作成し、Canva で紙面を制作して社内で仕上げる流れ" },
 };
@@ -1137,7 +1137,7 @@ function diagramFigure(name) {
   const wide = diagramFiles.get(`${name}-wide`);
   const tall = diagramFiles.get(`${name}-tall`);
   return `<link rel="stylesheet" href="/diagram.css"><figure class="diagram">
-      <div class="diagram-stage"><picture><source media="(max-width: 899px)" srcset="${tall.src}" width="${tall.width}" height="${tall.height}"><img src="${wide.src}" width="${wide.width}" height="${wide.height}" alt="${alt}" loading="lazy" decoding="async" draggable="false"></picture></div>
+      <div class="diagram-stage" role="group" aria-label="${caption}"><picture><source media="(max-width: 899px)" srcset="${tall.src}" width="${tall.width}" height="${tall.height}"><img src="${wide.src}" width="${wide.width}" height="${wide.height}" alt="${alt}" loading="lazy" decoding="async" draggable="false"></picture></div>
       <div class="diagram-bar"><figcaption>${caption}</figcaption><div class="diagram-controls" role="group" aria-label="図の表示操作" hidden><button type="button" data-zoom="out" aria-label="縮小">−</button><button type="button" data-zoom="in" aria-label="拡大">＋</button><button type="button" data-zoom="reset">全体表示</button></div></div>
     </figure><script src="/diagram.js" defer></script>`;
 }
@@ -1296,7 +1296,7 @@ function contactSection(lang) {
   const ja = lang === "ja";
   return `<section class="contact-section" id="contact"><div class="container contact-grid">
       <div class="contact-copy reveal"><p class="eyebrow">06 — CONTACT</p><h2>${ja ? "研修・AI活用・業務改善についてご相談ください。" : "Let's discuss your AI, DX or training project."}</h2><p>${ja ? "企業向けAI研修、生成AI・DX支援、業務改善、業務自動化、PoC開発、研修教材設計などのご相談を受け付けています。まだ具体的な要件が決まっていない段階でも構いません。" : "Available for corporate AI training, AI / DX consulting, business process transformation, automation, prototyping and training program development. Early-stage inquiries are welcome."}</p><div class="contact-note"><span aria-hidden="true">●</span><p><strong>${ja ? "対応領域" : "Available for"}</strong><br>Consulting / Implementation / Training</p></div></div>
-      <form class="contact-form reveal" id="contact-form" novalidate><div class="field"><label for="name">${ja ? "氏名" : "Name"}</label><input id="name" name="name" type="text" autocomplete="name" required></div><div class="field"><label for="company">${ja ? "会社名" : "Company"}</label><input id="company" name="company" type="text" autocomplete="organization"></div><div class="field"><label for="email">${ja ? "メールアドレス" : "Email"}</label><input id="email" name="email" type="email" autocomplete="email" required></div><div class="field"><label for="message">${ja ? "相談内容" : "Message"}</label><textarea id="message" name="message" rows="6" required></textarea></div><button class="button button-primary submit-button" type="submit">${ja ? "送信する" : "Send Message"}<b aria-hidden="true">↗</b></button><p class="form-status" aria-live="polite"></p><p class="contact-direct">${ja ? "メールでも受け付けています：" : "Email us directly: "}<a href="mailto:contact@masanari-ryu.com">contact@masanari-ryu.com</a></p></form>
+      <form class="contact-form reveal" id="contact-form" novalidate><div class="field"><label for="name">${ja ? "氏名" : "Name"}</label><input id="name" name="name" type="text" autocomplete="name" required></div><div class="field"><label for="company">${ja ? "会社名" : "Company"}</label><input id="company" name="company" type="text" autocomplete="organization"></div><div class="field"><label for="email">${ja ? "メールアドレス" : "Email"}</label><input id="email" name="email" type="email" autocomplete="email" required></div><div class="field"><label for="message">${ja ? "相談内容" : "Message"}</label><textarea id="message" name="message" rows="6" ${ja ? 'maxlength="8000" ' : ""}required></textarea></div><button class="button button-primary submit-button" type="submit">${ja ? "送信する" : "Send Message"}<b aria-hidden="true">↗</b></button><p class="form-status" aria-live="polite"></p><p class="contact-direct">${ja ? "メールでも受け付けています：" : "Email us directly: "}<a href="mailto:contact@masanari-ryu.com">contact@masanari-ryu.com</a></p></form>
     </div></section>`;
 }
 

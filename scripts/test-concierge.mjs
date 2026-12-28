@@ -13,8 +13,8 @@ for(const path of await readdir('dist',{recursive:true})){
 assert.equal(activePages,17);
 const origin='https://masanari-ryu.com';
 const url=origin+'/api/concierge';
-const photo=await worker.fetch(new Request(origin+'/operator-photo.png'),{},{});
-assert.equal(photo.headers.get('content-type'),'image/png');
+const photo=await worker.fetch(new Request(origin+'/operator-photo.webp'),{},{});
+assert.equal(photo.headers.get('content-type'),'image/webp');
 assert.ok((await photo.arrayBuffer()).byteLength>0);
 
 let allowed=true;

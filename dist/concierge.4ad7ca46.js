@@ -1,7 +1,7 @@
 (() => {
   if (document.documentElement.lang !== 'ja' || /^\/(?:en|secret)(?:[/.]|$)/.test(location.pathname)) return;
 
-  const photo = '/operator-photo.png';
+  const photo = '/operator-photo.webp';
   const greeting = 'こんにちは。劉政成のAIコンシェルジュです。ご希望の内容をお選びください。';
   const topics = ['業務を効率化したい', 'AIを導入したい', '社内研修を実施したい', 'システムを開発したい', 'DXを推進したい', '費用感を知りたい', '実績・スキルを知りたい', 'その他の相談'];
   // ビルド時に、サイトのページと同じFAQデータへ置き換える（scripts/build-worker.mjs）。
@@ -43,7 +43,7 @@
   let problem = messages.at(-1)?.type === 'user' ? 'interrupted' : '';
   // mode は質問か相談か。menu は会話の末尾に出している選択肢の階層。
   let mode = ['question', 'consult'].includes(saved?.mode) ? saved.mode : '';
-  let menu = typeof saved?.menu === 'string' ? saved.menu : '';
+  let menu = ['start', 'categories', 'other', 'consult', ...categories.map(category => 'faq:' + category.key)].includes(saved?.menu) ? saved.menu : '';
   if (!messages.length && !menu) menu = 'start';
   let request = null;
   let composing = false;
@@ -58,13 +58,13 @@
   shadow.innerHTML = [
     '<div class="launcher" hidden>',
     '<button class="launch" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="chat">',
-    '<img class="avatar launch-avatar" src="/operator-photo.png" alt="" width="32" height="32"><span class="launch-label">ご相談はこちらへ</span></button>',
+    '<img class="avatar launch-avatar" src="/operator-photo.webp" alt="" width="32" height="32"><span class="launch-label">ご相談はこちらへ</span></button>',
     '<button class="launch-toggle launch-collapse" type="button" aria-label="ランチャーを小さくする">×</button>',
     '<button class="launch-toggle launch-expand" type="button" hidden>ひらく</button>',
     '</div>',
     '<dialog class="chat" id="chat" aria-labelledby="chat-title">',
     '<header class="chat-header">',
-    '<img class="avatar" src="/operator-photo.png" alt="" width="40" height="40">',
+    '<img class="avatar" src="/operator-photo.webp" alt="" width="40" height="40">',
     '<div class="identity"><h2 id="chat-title" tabindex="-1">AIコンシェルジュ</h2><span>AIが自動で応答します</span></div>',
     '<button class="header-action restart" type="button">最初から</button>',
     '<button class="header-action close" type="button" aria-label="閉じる">閉じる</button>',
@@ -102,7 +102,7 @@
 
   const stylesheet = document.createElement('link');
   stylesheet.rel = 'stylesheet';
-  stylesheet.href = '/concierge.2a228488.css';
+  stylesheet.href = '/concierge.c1b3e1bf.css';
   const showLauncher = () => { launcherReady = true; scheduleLauncher(); };
   stylesheet.addEventListener('load', showLauncher, { once: true });
   stylesheet.addEventListener('error', showLauncher, { once: true });
@@ -218,6 +218,26 @@
     renderChoices();
     syncComposer();
     scrollLatest();
+    focusReply(history.querySelector('.menu'));
+  }
+
+  // 選択肢を閉じて、会話の続き（ヒアリングの回答や次の操作）に戻る。
+  function closeMenu() {
+    if (request) return;
+    menu = '';
+    mode = ['question', 'proposal'].includes(messages.at(-1)?.type) ? 'consult' : 'question';
+    persist();
+    renderChoices();
+    syncComposer();
+    scrollLatest();
+    focusReply(conversation);
+  }
+
+  // 押したボタンは消えるので、フォーカスを次の内容へ移す。
+  function focusReply(node) {
+    if (!node || !panel.open) return;
+    node.tabIndex = -1;
+    node.focus({ preventScroll: true });
   }
 
   function chooseFaq(category, item) {
@@ -235,6 +255,7 @@
     renderChoices();
     syncComposer();
     scrollToResponse(response);
+    focusReply(response);
   }
 
   // 質問と相談の選択肢。FAQの表示と回答は端末内で完結し、AIは呼び出さない。
@@ -243,7 +264,7 @@
     if (request) return;
     const last = messages.at(-1);
     const current = menu.startsWith('faq:') ? categories.find(category => category.key === menu.slice(4)) : null;
-    if (!menu && (mode !== 'question' || !last)) return;
+    if (!menu && !last) return;
     const box = add(history, 'div', '', 'menu');
     const say = text => add(row(box, 'assistant'), 'p', text, 'bubble');
     const group = (label, className = 'chips') => {
@@ -261,18 +282,18 @@
       const chips = group('ご希望の内容');
       button(chips, 'サービスについて質問したい', () => openMenu('categories'), 'chip');
       button(chips, '具体的な相談をしたい', () => openMenu('consult'), 'chip');
-      if (messages.length) nav(['戻る', () => openMenu('categories')]);
+      if (messages.length) nav(['戻る', closeMenu]);
     } else if (menu === 'categories') {
       say('ご質問の内容をお選びください。');
       const chips = group('質問のカテゴリ');
       for (const category of categories) button(chips, category.label, () => openMenu('faq:' + category.key), 'chip');
       button(chips, 'その他の質問', () => openMenu('other'), 'chip');
-      nav(['戻る', () => openMenu('start')], toConsult);
+      nav(['戻る', messages.length ? closeMenu : () => openMenu('start')], toConsult);
     } else if (current) {
-      say(current.label + 'について、知りたい項目をお選びください。自由に入力してもかまいません。');
-      const list = group(current.label + 'の質問', 'faq-list');
+      say(current.label.replace(/について$/, '') + 'について、知りたい項目をお選びください。自由に入力してもかまいません。');
+      const list = group(current.label.replace(/について$/, '') + 'についての質問', 'faq-list');
       for (const item of current.items) button(list, item.question, () => chooseFaq(current, item), 'chip faq');
-      nav(['戻る', () => openMenu('categories')], ['最初から', restart], toConsult);
+      nav(['戻る', () => openMenu('categories')], toConsult);
     } else if (menu === 'other') {
       say('ご質問を入力欄にご記入ください。');
       nav(['戻る', () => openMenu('categories')], toConsult);
@@ -280,7 +301,10 @@
       say('お困りのことをお気軽にお聞かせください。');
       const chips = group('相談の例');
       for (const topic of topics) button(chips, topic, () => submit(topic, false), 'chip');
-      nav(['戻る', () => openMenu(messages.length ? 'categories' : 'start')]);
+      nav(['戻る', messages.length ? closeMenu : () => openMenu('start')]);
+    } else if (mode !== 'question') {
+      if (['question', 'answer'].includes(last.type)) nav(['サービスについて質問する', () => openMenu('categories')]);
+      else box.remove();
     } else {
       const chips = group('次の操作');
       const asked = categories.find(category => category.key === last.faq);
@@ -352,6 +376,7 @@
     persist();
     for (const chips of history.querySelectorAll('.chips, .consult-again, .menu')) chips.remove();
     renderMessage(messages.at(-1));
+    if (!fromDraft) focusReply(conversation);
     requestAnswer();
   }
 
@@ -443,10 +468,15 @@
     return '相談の要約\n' + summary + advice;
   }
 
+  // 見ただけのFAQは相談内容ではないので、要約や転記には含めない。
+  function spoken(from = 0, to = messages.length) {
+    return messages.filter((message, index) => index >= from && index < to && message.type === 'user' && !messages[index + 1]?.faq).map(message => message.text);
+  }
+
   function latestSummary() {
     const summaryOf = message => (message.type === 'proposal' ? message.proposal.summary : message.final?.summary || message.summary)?.trim();
     const index = messages.findLastIndex(summaryOf);
-    const added = messages.slice(index + 1).filter(message => message.type === 'user').map(message => message.text);
+    const added = spoken(index + 1);
     return [index < 0 ? '' : summaryOf(messages[index]), ...added].filter(Boolean).join('\n');
   }
 
@@ -454,7 +484,7 @@
   function finalContext() {
     if (messages.length < contextLimit) return messages.map(toRequestMessage);
     const recent = messages.slice(2 - contextLimit);
-    const earlier = messages.slice(0, -recent.length).filter(message => message.type === 'user').map(message => message.text);
+    const earlier = spoken(0, messages.length - recent.length);
     const head = ('以前の発言（後の発言で変わった条件は後を優先）\n' + earlier.join('\n')).slice(0, inputLimit);
     return [{ role: 'user', type: 'message', text: head }, ...recent.map(toRequestMessage)];
   }
@@ -506,8 +536,7 @@
   }
 
   function reviewUnanswered() {
-    const userMessages = messages.filter(message => message.type === 'user');
-    review('相談内容\n' + userMessages.slice(-5).map(message => message.text).join('\n\n'));
+    review('相談内容\n' + spoken().slice(-5).join('\n\n'));
   }
 
   function review(text, notice = '') {
@@ -641,7 +670,23 @@
   collapseLauncher.addEventListener('click', () => setLauncherCompact(true));
   expandLauncher.addEventListener('click', () => setLauncherCompact(false));
   shadow.querySelector('.close').addEventListener('click', () => panel.close());
-  shadow.querySelector('.restart').addEventListener('click', restart);
+  const restartButton = shadow.querySelector('.restart');
+  let restartTimer = 0;
+  const disarmRestart = () => {
+    clearTimeout(restartTimer);
+    restartTimer = 0;
+    restartButton.textContent = '最初から';
+  };
+  // 会話があるときは、もう一度押すまで消さない。
+  restartButton.addEventListener('click', () => {
+    if (messages.length && !restartTimer) {
+      restartButton.textContent = '消去する？';
+      restartTimer = setTimeout(disarmRestart, 4000);
+      return;
+    }
+    disarmRestart();
+    restart();
+  });
   panel.addEventListener('close', () => {
     if (panel.open) return;
     launch.setAttribute('aria-expanded', 'false');

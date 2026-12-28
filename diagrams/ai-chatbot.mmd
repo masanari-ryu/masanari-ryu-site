@@ -1,7 +1,8 @@
 flowchart LR
   user(["`**利用者**
-問い合わせを入力`"]) --> cls
+問い合わせを入力`"]) --> app
   subgraph app["自社運用のチャットボット（Python・Vercel）"]
+    direction __SUB__
     cls["`**入力を分類**
 問い合わせの種類を判定`"] --> route{"条件分岐で<br>答えられる？"}
     route -->|はい| rule["`**ルールで応答**
