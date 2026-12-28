@@ -1615,14 +1615,15 @@ const pricingItems = [
   ["AI研修（半日〜1日）", "1回 10万〜50万円", "時間、受講人数、実施形式（オンライン・対面）"],
   ["自社業務を題材にした研修", "30万〜100万円", "教材のカスタマイズ範囲、事前ヒアリングの量"],
   ["継続の伴走支援", "月 10万〜50万円", "打ち合わせの頻度、対応する業務の範囲"],
-  ["試作・PoC", "100万円〜数百万円", "検証する機能、扱うデータ、外部連携"],
-  ["AIシステムの構築", "100万〜500万円以上", "機能の範囲、権限設計、既存システムとの連携、運用"],
+  ["小規模なチャットボット・試作", "当方の料金：5万円〜", "会話の分岐、扱うデータ、設置先"],
+  ["本格的なPoC（外部連携・検証あり）", "50万〜300万円", "検証する機能、扱うデータ、外部連携"],
+  ["AIシステムの構築", "初期 100万〜500万円以上<br>＋保守・運用は月額（お見積り）", "機能の範囲、権限設計、既存システムとの連携、運用。初期費用を抑えた月額プランもご相談ください"],
 ];
 
 function pricingPage() {
   const path = "/pricing";
   const title = "料金の目安｜生成AI研修・DX支援・AI開発｜劉 政成";
-  const description = "生成AI研修、伴走支援、PoC開発、AIシステム構築の一般的な相場の目安です。ご相談・お見積りは無料です。";
+  const description = "生成AI研修、伴走支援、チャットボット試作、PoC開発、AIシステム構築の料金の目安です。ご相談・お見積りは無料です。";
   const structuredData = { "@context": "https://schema.org", "@type": "WebPage", name: title, description, url: `${origin}${path}`, inLanguage: "ja" };
   const rows = pricingItems.map(([name, price, factor]) => `<article class="case-detail-block reveal"><h2>${name}</h2><div><p class="price">${price}</p><p>金額が変わる要因：${factor}</p></div></article>`).join("\n      ");
   return `${head({ lang: "ja", path, pairPath: path, title, description, structuredData, omitHreflang: true })}
@@ -1632,7 +1633,7 @@ ${header("ja", path, "/en/")}
       <div class="service-detail-bg" aria-hidden="true"></div>
       <div class="container">
         <nav class="breadcrumb" aria-label="パンくず"><ol><li><a href="/">トップ</a></li><li aria-current="page">料金の目安</li></ol></nav>
-        <div class="service-detail-copy reveal"><p class="eyebrow">PRICING</p><h1>料金の目安</h1><p>以下は一般的な相場の目安（税別）で、当方の見積額ではありません。正式なお見積りは内容を伺ったうえでご提示します。</p></div>
+        <div class="service-detail-copy reveal"><p class="eyebrow">PRICING</p><h1>料金の目安</h1><p>金額は税別の目安です。「当方の料金」と記した項目以外は一般的な相場で、当方の見積額ではありません。正式なお見積りは内容を伺ったうえでご提示します。</p></div>
       </div>
     </section>
     <section class="section case-detail-section"><div class="container case-detail-grid">
