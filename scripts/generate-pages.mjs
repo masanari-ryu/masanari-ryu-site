@@ -1670,7 +1670,7 @@ ${footer(lang)}`;
 }
 
 const pricingItems = [
-  ["AI研修（半日〜1日）", "1回 10万〜50万円", "時間、受講人数、実施形式（オンライン・対面）"],
+  ["AI研修（半日〜1日）", "当方の料金：10万円〜", "受講人数、実施形式（オンライン・対面）"],
   ["自社業務を題材にした研修", "30万〜100万円", "教材のカスタマイズ範囲、事前ヒアリングの量"],
   ["継続の伴走支援", "月 10万〜50万円", "打ち合わせの頻度、対応する業務の範囲"],
   ["小規模なチャットボット・試作", "当方の料金：5万円〜", "会話の分岐、扱うデータ、設置先"],
@@ -1679,7 +1679,7 @@ const pricingItems = [
 ];
 
 const pricingItemsEn = [
-  ["AI training (half day to full day)", "JPY 100,000–500,000 per session", "Length, number of participants, online or on-site"],
+  ["AI training (half day to full day)", "My rate: from JPY 100,000", "Number of participants, online or on-site"],
   ["Training based on your own work", "JPY 300,000–1,000,000", "Extent of material customization and preliminary interviews"],
   ["Ongoing advisory support", "JPY 100,000–500,000 per month", "Meeting frequency and scope of work"],
   ["Small chatbot or prototype", "My rate: from JPY 50,000", "Conversation branching, data used, where it is installed"],

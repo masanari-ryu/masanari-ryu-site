@@ -59,4 +59,4 @@ git diff --check
 - `OPENAI_API_KEY` と `RESEND_API_KEY` は Cloudflare のシークレットに登録する。リポジトリやチャットに書かない。`OPENAI_MODEL` は `gpt-6.2-sol`。
 - カウンターとランキングは `drizzle/0003_import_sites_data.sql` で引き継いだ。掲示板は初期投稿のみだったため移行していない。
 - プライバシーポリシー（`/privacy`、日本語のみ）は `scripts/generate-pages.mjs` の `privacyPage`。外部サービス、Cookie、保存期間、送信内容を変えたら記載も直す。Resend は無料プラン（保存30日）、Workers は無料プラン（動作記録は最長7日）、OpenAI の入出力共有はオフ、Cloudflare Web Analytics は有効であることを、2026-12-28 に管理画面で確認した。
-- 料金は `scripts/generate-pages.mjs` の `pricingItems`（日本語）と `pricingItemsEn`（英語）、`worker/runtime.js` の指示文の3か所をそろえる。「当方の料金」は小規模チャットボット・試作の税別5万円〜。ほかは一般的な相場の目安。
+- 料金は `scripts/generate-pages.mjs` の `pricingItems`（日本語）と `pricingItemsEn`（英語）、`worker/runtime.js` の指示文の3か所をそろえる。「当方の料金」は、AI研修（半日〜1日。半日でも同じ）の税別10万円〜と、小規模チャットボット・試作の税別5万円〜。ほかは一般的な相場の目安。
