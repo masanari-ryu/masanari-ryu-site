@@ -2,7 +2,7 @@
   if (document.documentElement.lang !== 'ja' || /^\/(?:en|secret)(?:[/.]|$)/.test(location.pathname)) return;
 
   const photo = '/operator-photo.png';
-  const greeting = 'こんにちは。劉政成のAIコンシェルジュです。お困りごとやご相談されたいことを、具体的にお伝えいただけますと幸いです。';
+  const greeting = 'こんにちは。劉政成のAIコンシェルジュです。AIの導入や業務改善、社員研修など、お困りのことをお気軽にお聞かせください。';
   const topics = ['業務を効率化したい', 'AIを導入したい', '社内研修を実施したい', 'システムを開発したい', 'DXを推進したい', '費用感を知りたい', '実績・スキルを知りたい', 'その他の相談'];
   const requiredFields = ['core', 'solution'];
   const storageKey = 'ryu.concierge.v2';
@@ -62,12 +62,12 @@
     '<button class="header-action restart" type="button">最初から</button>',
     '<button class="header-action close" type="button" aria-label="閉じる">閉じる</button>',
     '</header>',
-    '<p class="guide">選択肢のタップでも自由記入でも進められます。ヒアリング後にアドバイスします。<br>内容は要約して、劉政成へお送りいただけます。</p>',
+    '<p class="guide">選択肢を選ぶか、自由にメッセージを入力してください。ご相談内容に合わせて、解決策をご提案します。<br>ご相談内容をAIが整理し、劉政成へ直接お問い合わせいただけます。</p>',
     '<div class="conversation" role="log" aria-label="チャット履歴" aria-live="polite" aria-relevant="additions">',
     '<div class="history"></div><div class="activity"></div><div class="transfer"></div>',
     '</div>',
     '<form class="composer">',
-    '<div class="input-shell"><textarea class="draft" id="concierge-message" rows="1" aria-label="メッセージを入力" placeholder="選ぶか、自由にご記入ください" maxlength="1200"></textarea>',
+    '<div class="input-shell"><textarea class="draft" id="concierge-message" rows="1" aria-label="メッセージを入力" placeholder="メッセージを入力してください" maxlength="1200"></textarea>',
     '<button class="send" type="submit" aria-label="送信" disabled><span aria-hidden="true">↑</span></button></div>',
     '<p class="privacy">入力内容はAIサービスに送信されます。個人情報・機密情報の入力はお控えください。</p>',
     '</form>',
@@ -161,7 +161,7 @@
     draft.style.height = 'auto';
     draft.style.height = Math.min(draft.scrollHeight, 128) + 'px';
     send.disabled = Boolean(request) || !draft.value.trim();
-    for (const chip of history.querySelectorAll('.chip')) chip.disabled = Boolean(request);
+    for (const chip of history.querySelectorAll('.chip, .consult')) chip.disabled = Boolean(request);
   }
 
   function renderProposal(parent, message) {
@@ -170,9 +170,9 @@
     const copy = add(card, 'div', '', 'proposal-copy');
     for (const paragraph of proposalParagraphs(proposal)) add(copy, 'p', paragraph);
     const actions = add(card, 'div', '', 'card-actions');
-    add(actions, 'p', 'ここまでの内容を要約します。ご確認・修正のうえ、送信いただけます。');
+    add(actions, 'p', '内容を確認・修正してから送信できます。');
     button(actions, '劉政成に直接相談する', reviewConsultation, 'primary consult');
-    add(actions, 'span', 'ご相談・お見積りは無料です', 'free');
+    add(actions, 'span', 'ご相談・お見積もりは無料です', 'free');
     const followup = add(actions, 'a', 'もう少しAIに相談する', 'text-link');
     followup.href = '#concierge-message';
     followup.addEventListener('click', event => { event.preventDefault(); draft.focus(); });
@@ -325,12 +325,18 @@
     }
   }
 
+  let transferred = '';
+
   function appendToContact(text) {
     if (!contactField) return false;
-    const combined = [contactField.value, text].filter(Boolean).join('\n\n');
+    // 前回転記した内容が欄に残っていれば置き換え、手書きの部分は残す。
+    const combined = transferred && contactField.value.includes(transferred)
+      ? contactField.value.replace(transferred, () => text)
+      : [contactField.value, text].filter(Boolean).join('\n\n');
     const limit = contactField.maxLength > 0 ? contactField.maxLength : 8000;
     if (combined.length > limit) return false;
     contactField.value = combined;
+    transferred = text;
     contactField.dispatchEvent(new Event('input', { bubbles: true }));
     contactField.dispatchEvent(new Event('change', { bubbles: true }));
     requestAnimationFrame(() => {
@@ -340,15 +346,72 @@
     return true;
   }
 
-  // 転記内容は、どのボタンから開いても会話の最新状態から作る。
-  function reviewConsultation() {
-    const summaryOf = message => (message.type === 'proposal' ? message.proposal.summary : message.summary)?.trim();
-    const summarized = messages.findLastIndex(summaryOf);
-    const proposal = messages.findLast(message => message.type === 'proposal');
-    const added = messages.slice(summarized + 1).filter(message => message.type === 'user').map(message => message.text);
-    const summary = [summarized < 0 ? '' : summaryOf(messages[summarized]), ...added].filter(Boolean).join('\n');
-    const advice = proposal ? '\n\nAIの提案\n' + proposalParagraphs(proposal.proposal).join('\n\n') : '';
-    review('相談の要約\n' + summary + advice);
+  // 会話が提案より先に進んでいたら、要約と提案の両方を最新の会話から作り直して転記する。
+  function transferText(summary, proposal) {
+    const advice = proposal ? '\n\nAIの提案\n' + proposalParagraphs(proposal).join('\n\n') : '';
+    return '相談の要約\n' + summary + advice;
+  }
+
+  function latestSummary() {
+    const summaryOf = message => (message.type === 'proposal' ? message.proposal.summary : message.final?.summary || message.summary)?.trim();
+    const index = messages.findLastIndex(summaryOf);
+    const added = messages.slice(index + 1).filter(message => message.type === 'user').map(message => message.text);
+    return [index < 0 ? '' : summaryOf(messages[index]), ...added].filter(Boolean).join('\n');
+  }
+
+  // 件数の上限を超える会話では、古い利用者の発言をまとめて先頭に残し、初期の条件が落ちないようにする。
+  function finalContext() {
+    if (messages.length < contextLimit) return messages.map(toRequestMessage);
+    const recent = messages.slice(2 - contextLimit);
+    const earlier = messages.slice(0, -recent.length).filter(message => message.type === 'user').map(message => message.text);
+    const head = ('以前の発言（後の発言で変わった条件は後を優先）\n' + earlier.join('\n')).slice(0, inputLimit);
+    return [{ role: 'user', type: 'message', text: head }, ...recent.map(toRequestMessage)];
+  }
+
+  async function reviewConsultation() {
+    if (request) return;
+    const last = messages.at(-1);
+    const ready = last.type === 'proposal' ? last.proposal : last.final;
+    if (ready && validProposal(ready)) {
+      review(transferText(ready.summary?.trim() || latestSummary(), ready));
+      return;
+    }
+    const pending = new AbortController();
+    request = pending;
+    transfer.replaceChildren();
+    renderActivity();
+    const timeout = setTimeout(() => pending.abort(), 42000);
+    const body = JSON.stringify({
+      version: 2,
+      finish: true,
+      messages: [...finalContext(),
+        { role: 'user', type: 'message', text: 'ここまでの会話を踏まえて、相談内容の要約と提案をまとめてください。' }],
+    });
+    const post = () => fetch('/api/concierge', { method: 'POST', headers: { 'content-type': 'application/json' }, body, signal: pending.signal });
+    let proposal;
+    try {
+      let response = await post();
+      if (response.status === 429) {
+        await new Promise(resolve => setTimeout(resolve, 2200));
+        response = await post();
+      }
+      const data = response.ok ? await response.json() : null;
+      if (data?.type === 'proposal' && validProposal(data.proposal)) proposal = data.proposal;
+    } catch {
+      // 作り直せない場合は、古い提案を載せずに要約だけを転記できるようにする。
+    } finally {
+      clearTimeout(timeout);
+    }
+    if (request !== pending) return;
+    request = null;
+    renderActivity();
+    if (proposal) {
+      last.final = proposal;
+      persist();
+      review(transferText(proposal.summary?.trim() || latestSummary(), proposal));
+    } else {
+      review(transferText(latestSummary()), '最新の提案を作成できなかったため、要約のみを表示しています。変更前の条件が残っていないかご確認ください。もう一度ボタンを押すと作り直せます。');
+    }
   }
 
   function reviewUnanswered() {
@@ -356,7 +419,7 @@
     review('相談内容\n' + userMessages.slice(-5).map(message => message.text).join('\n\n'));
   }
 
-  function review(text) {
+  function review(text, notice = '') {
     transfer.replaceChildren();
     const section = add(transfer, 'section', '', 'review');
     const heading = add(section, 'h3', 'フォームへ転記する内容');
@@ -371,7 +434,7 @@
     const agree = add(label, 'input');
     agree.type = 'checkbox';
     label.append(' この内容をお問い合わせフォームに転記することに同意します。');
-    const alert = add(section, 'p', '', 'review-alert');
+    const alert = add(section, 'p', notice, 'review-alert');
     alert.setAttribute('role', 'status');
     const controls = add(section, 'div', '', 'inline-actions');
     const apply = button(controls, '同意して転記する', () => {

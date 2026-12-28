@@ -73,11 +73,11 @@ assert.deepEqual((await (await conversation([firstMessage])).json()).choices,['�
 delete generated.choices;
 generated.question='どんなことにお困りですか?';
 const first=(await (await conversation([firstMessage])).json()).question;
-assert.match(first,/どの業務や作業についてのご相談でしょうか？$/);
+assert.match(first,/どの業務についてのご相談ですか？$/);
 generated.question=first;
 const afterFirst=[firstMessage,assistant('question',first),user('売上の集計です。')];
 const second=(await (await conversation(afterFirst)).json()).question;
-assert.match(second,/特に改善したい点をひとつお聞かせいただけますか？$/);
+assert.match(second,/いちばん改善したいことは何ですか？$/);
 // タップで答えると5問まで聞き、そのあと提案に進む。
 const tap=text=>({...user(text),tapped:true});
 const hearing=count=>[tap('AIを導入したい'),...Array.from({length:count},(_,i)=>[assistant('question','質問'+i),tap('選択肢'+i)]).flat()];
@@ -93,6 +93,13 @@ assert.deepEqual(await typeEnum(hearing(4)),['question','answer','decline']);
 assert.deepEqual(await typeEnum(hearing(5)),['proposal','answer','decline']);
 assert.deepEqual(await typeEnum([...hearing(1),assistant('question','q'),user('自由記入'),assistant('question','q2'),tap('a')]),['question','answer','decline']);
 
+// 転記用の最終版（finish）は、回答ではなく提案だけを作り直す。
+let finalEnum;
+const modelFetch=globalThis.fetch;
+globalThis.fetch=async(url,init)=>{finalEnum=JSON.parse(init.body).text.format.schema.properties.type.enum;return modelFetch(url,init)};
+await post({version:2,finish:true,messages:[...hearing(1),assistant('answer','研修の回答'),user('まとめてください。')]});
+assert.deepEqual(finalEnum,['proposal','decline']);
+globalThis.fetch=modelFetch;
 const afterSecond=[...afterFirst,assistant('question',second),user('転記ミスを減らしたいです。')];
 globalThis.fetch=(url,init)=>{
   assert.deepEqual(JSON.parse(init.body).text.format.schema.properties.type.enum,['proposal','answer','decline']);
