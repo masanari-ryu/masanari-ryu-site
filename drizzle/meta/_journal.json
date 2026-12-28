@@ -22,6 +22,13 @@
       "when": 1798291905334,
       "tag": "0002_concierge_daily_usage",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1798442415140,
+      "tag": "0003_import_sites_data",
+      "breakpoints": true
     }
   ]
 }
