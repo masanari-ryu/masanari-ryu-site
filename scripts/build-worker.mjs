@@ -53,6 +53,7 @@ const fingerprintedFiles = [
   "diagram.js",
   "secret.css",
   "secret.js",
+  "secret-games.js",
 ];
 const staticFiles = [
   "icon-consulting-v2.svg", "icon-training-v2.svg", "icon-bpr-v2.svg", "icon-poc-v2.svg",
@@ -61,6 +62,9 @@ const staticFiles = [
   "og-main.png",
   "og-secret.png",
   "operator-photo.webp",
+  "secret-kimchi.webp",
+  "secret-banner-chat.webp",
+  "secret-banner-toybox.webp",
   ...["consulting", "bpr", "poc", "n8n", "gas", "rag", "manual-redesign", "ai-chatbot", "internal-enablement"].flatMap((name) => [`diagram-${name}-wide.svg`, `diagram-${name}-tall.svg`]),
   "lab-chocotto-chat.png",
   "lab-chocotto-settings.png",

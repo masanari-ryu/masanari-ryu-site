@@ -464,6 +464,7 @@ async function sendContact(request,env){
   return responseJson({ok:true,copy},202);
 }
 
+const BBS_DAILY_LIMIT=10;
 async function createPost(request,env,ctx){
   const expectedOrigin=new URL(request.url).origin;
   const origin=request.headers.get('origin');
@@ -484,6 +485,8 @@ async function createPost(request,env,ctx){
   const title=cleanText(body?.title,60);
   const message=cleanText(body?.message,500);
   if(!name||!title||!message)return responseJson({error:'お名前・タイトル・メッセージを入力してください。'},400);
+  if(/管理人/.test(name.normalize('NFKC').replace(/[\s\p{Cf}\p{P}\p{S}]/gu,'')))return responseJson({error:'「管理人」のお名前は使えません。'},400);
+  if(/https?:|www\.|\/\//i.test([name,title,message].join('\n').normalize('NFKC')))return responseJson({error:'リンク（URL）は書き込めません。'},400);
 
   const db=getDb(env);
   await seedDefaults(db);
@@ -493,6 +496,9 @@ async function createPost(request,env,ctx){
     'INSERT INTO bbs_rate_limits (fingerprint, last_post_at) VALUES (?, ?) ON CONFLICT(fingerprint) DO UPDATE SET last_post_at = excluded.last_post_at WHERE bbs_rate_limits.last_post_at <= ? RETURNING last_post_at'
   ).bind(key,now,now-30).first();
   if(!allowed)return responseJson({error:'連続投稿は30秒空けてください。'},429,{'retry-after':'30'});
+  const today=await countDaily(db,`ip:${japanDay(now)}:bbs:`+key,BBS_DAILY_LIMIT);
+  if(!today)return responseJson({error:'本日の書き込みは上限に達しました。また明日お越しください。'},429);
+  if(today.requests===1)await clearOldUsage(db,now);
 
   const createdAt=new Date().toISOString();
   const post=await db.prepare(

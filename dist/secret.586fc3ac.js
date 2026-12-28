@@ -19,7 +19,7 @@
 
   function createPost(post){
     const article=document.createElement('article');
-    article.className='bbs-post';
+    article.className=post.name==='管理人'&&/^Re[:：]/.test(post.title)?'bbs-post reply':'bbs-post';
 
     const heading=document.createElement('h3');
     heading.textContent='['+post.id+'] '+post.title;

@@ -44,7 +44,7 @@ class D1Mock {
 }
 
 const database = new DatabaseSync(":memory:");
-for (const filename of ["0000_hesitant_silver_fox.sql", "0001_ordinary_morbius.sql"]) {
+for (const filename of ["0000_hesitant_silver_fox.sql", "0001_ordinary_morbius.sql", "0002_concierge_daily_usage.sql"]) {
   const migration = await readFile(new URL(`../drizzle/${filename}`, import.meta.url), "utf8");
   for (const statement of migration.split("--> statement-breakpoint")) {
     if (statement.trim()) database.exec(statement);
@@ -739,14 +739,17 @@ assert.equal(readMeta(secretHtml, "property", "og:title"), "Ryuのホームペ�
 assert.equal(readMeta(secretHtml, "property", "og:image:alt"), "Ryuのホームページ｜見た目は2000年、中身はAI/DX");
 assert.equal(readMeta(secretHtml, "name", "twitter:title"), "Ryuのホームページ｜裏ほーむぺーじ");
 assert.equal(readMeta(secretHtml, "name", "twitter:description"), "見た目は2000年、中身はAI/DX。Ryuの裏ホームページです。");
-assert.match(secretHtml, /★★★ Ryuのホームページへ<br class="mobile-break">ようこそ！ ★★★/);
+assert.match(secretHtml, /Ryuのホームページへ<br class="mobile-break">ようこそ！/);
+assert.match(secretHtml, /id="questions"[\s\S]*Q7\. 初めて作ったゲームは？[\s\S]*id="race-canvas"/);
+assert.doesNotMatch(secretHtml, /index\.html/);
+await assertFingerprintedAsset(secretHtml, "secret-games.js", "text/javascript; charset=utf-8");
 assert.match(secretHtml, /♪♪ ようこそRyuの裏ページへ！/);
 assert.match(secretHtml, /aria-label="Ryu 表のホームページへ"/);
 assert.match(secretHtml, /RYU's HOMEPAGE/);
 assert.doesNotMatch(secretHtml, /Nekko Lab|NEKKO LAB/);
 assert.ok(secretHtml.indexOf('id="works"') < secretHtml.indexOf('id="game"'));
 assert.ok(secretHtml.indexOf('id="game"') < secretHtml.indexOf('id="diary"'));
-assert.match(secretHtml, /href="#works">\[ WORKS \]<\/a>\s*<a href="#game">\[ GAME \]<\/a>\s*<a href="#diary">\[ DIARY \]<\/a>/);
+assert.match(secretHtml, /href="#works">\[ WORKS \]<\/a>\s*<a href="#questions">\[ 100の質問 \]<\/a>\s*<a href="#game">\[ GAME \]<\/a>\s*<a href="#diary">\[ DIARY \]<\/a>/);
 assert.match(secretHtml, /<h2 id="game-title">★ ハエたたきゲーム ★<\/h2>/);
 assert.match(secretHtml, /class="game-scoreboard" aria-live="polite"/);
 assert.match(secretHtml, /id="game-score"[^>]*>000000<\/output>/);
@@ -945,6 +948,18 @@ assert.equal((await posted.json()).post.id, 4);
 
 const limited = await worker.fetch(postRequest(), env, ctx);
 assert.equal(limited.status, 429);
+
+const postAs = (body) => worker.fetch(new Request("https://masanari-ryu.com/api/secret/posts", {
+  method: "POST",
+  headers: { "content-type": "application/json", origin: "https://masanari-ryu.com", "cf-connecting-ip": "203.0.113.11" },
+  body: JSON.stringify({ name: "テスト", title: "確認", message: "本文", website: "", ...body }),
+}), env, ctx);
+for (const name of ["管理人", " 管 理 人 ", "★管理人★"]) assert.equal((await postAs({ name })).status, 400, name);
+for (const message of ["https://example.com", "ｗｗｗ．example.com"]) assert.equal((await postAs({ message })).status, 400, message);
+for (let index = 0; index < 11; index += 1) {
+  database.prepare("UPDATE bbs_rate_limits SET last_post_at = 0").run();
+  assert.equal((await postAs({})).status, index < 10 ? 201 : 429, `bbs daily limit ${index}`);
+}
 
 await Promise.all(waits);
 console.log("Localized routes, SEO metadata, structured data, sitemap, counter, BBS, fly-game ranking, and rate limiting passed.");
