@@ -1053,10 +1053,10 @@ function header(lang, path, pairPath) {
   <header class="site-header" id="top">
     <div class="header-inner">
       <a href="${home}" class="brand" aria-label="Masanari Ryu home"><span class="brand-copy"><strong>${ja ? "劉 政成" : "Masanari Ryu"}</strong><small>AI / DX CONSULTANT</small></span></a>
-      <nav class="desktop-nav" aria-label="${ja ? "メインナビゲーション" : "Primary navigation"}"><a href="${home}#services">SERVICES</a><a href="${casesPath}">${ja ? "実績" : "CASE STUDIES"}</a><a href="${home}#training">TRAINING</a><a href="${home}#about">ABOUT</a><a href="${home}#skills">SKILLS</a>${ja ? '<a href="/pricing">料金</a>' : ""}<a href="${home}#contact">CONTACT</a></nav>
+      <nav class="desktop-nav" aria-label="${ja ? "メインナビゲーション" : "Primary navigation"}"><a href="${home}#services">SERVICES</a><a href="${casesPath}">${ja ? "実績" : "CASE STUDIES"}</a><a href="${home}#training">TRAINING</a><a href="${home}#about">ABOUT</a><a href="${home}#skills">SKILLS</a><a href="${ja ? "/pricing" : "/en/pricing"}">${ja ? "料金" : "PRICING"}</a><a href="${home}#contact">CONTACT</a></nav>
       <div class="header-actions"><nav class="language-switch" aria-label="Language"><a href="${jaHref}"${ja ? ' class="active" aria-current="page"' : ""}>JP</a><span>/</span><a href="${enHref}"${ja ? "" : ' class="active" aria-current="page"'}>EN</a></nav><button class="menu-button" type="button" aria-controls="mobile-nav" aria-expanded="false"><span class="sr-only">Menu</span><i></i><i></i><i></i></button></div>
     </div>
-    <nav class="mobile-nav" id="mobile-nav" aria-label="${ja ? "モバイルナビゲーション" : "Mobile navigation"}"><a href="${home}#services">SERVICES</a><a href="${casesPath}">${ja ? "実績" : "CASE STUDIES"}</a><a href="${home}#training">TRAINING</a><a href="${home}#about">ABOUT</a><a href="${home}#skills">SKILLS</a>${ja ? '<a href="/pricing">料金</a>' : ""}<a href="${home}#contact">CONTACT</a><a href="/secret">SECRET PAGE</a></nav>
+    <nav class="mobile-nav" id="mobile-nav" aria-label="${ja ? "モバイルナビゲーション" : "Mobile navigation"}"><a href="${home}#services">SERVICES</a><a href="${casesPath}">${ja ? "実績" : "CASE STUDIES"}</a><a href="${home}#training">TRAINING</a><a href="${home}#about">ABOUT</a><a href="${home}#skills">SKILLS</a><a href="${ja ? "/pricing" : "/en/pricing"}">${ja ? "料金" : "PRICING"}</a><a href="${home}#contact">CONTACT</a><a href="/secret">SECRET PAGE</a></nav>
   </header>`;
 }
 
@@ -1620,34 +1620,62 @@ const pricingItems = [
   ["AIシステムの構築", "初期 100万〜500万円以上<br>＋保守・運用は月額（お見積り）", "機能の範囲、権限設計、既存システムとの連携、運用。初期費用を抑えた月額プランもご相談ください"],
 ];
 
-function pricingPage() {
-  const path = "/pricing";
-  const title = "料金の目安｜生成AI研修・DX支援・AI開発｜劉 政成";
-  const description = "生成AI研修、伴走支援、チャットボット試作、PoC開発、AIシステム構築の料金の目安です。ご相談・お見積りは無料です。";
-  const structuredData = { "@context": "https://schema.org", "@type": "WebPage", name: title, description, url: `${origin}${path}`, inLanguage: "ja" };
-  const rows = pricingItems.map(([name, price, factor]) => `<article class="case-detail-block reveal"><h2>${name}</h2><div><p class="price">${price}</p><p>金額が変わる要因：${factor}</p></div></article>`).join("\n      ");
-  return `${head({ lang: "ja", path, pairPath: path, title, description, structuredData, omitHreflang: true })}
-${header("ja", path, "/en/")}
+const pricingItemsEn = [
+  ["AI training (half day to full day)", "JPY 100,000–500,000 per session", "Length, number of participants, online or on-site"],
+  ["Training based on your own work", "JPY 300,000–1,000,000", "Extent of material customization and preliminary interviews"],
+  ["Ongoing advisory support", "JPY 100,000–500,000 per month", "Meeting frequency and scope of work"],
+  ["Small chatbot or prototype", "My rate: from JPY 50,000", "Conversation branching, data used, where it is installed"],
+  ["Full PoC (integrations and validation)", "JPY 500,000–3,000,000", "Features to validate, data handled, external integrations"],
+  ["AI system development", "Initial: JPY 1,000,000–5,000,000+<br>Plus monthly maintenance (quoted)", "Feature scope, access control, integration with existing systems, operations. Ask about monthly plans with a lower initial cost"],
+];
+
+const pricingCopy = {
+  ja: {
+    path: "/pricing", items: pricingItems, h1: "料金の目安", home: "トップ", crumb: "パンくず",
+    title: "料金の目安｜生成AI研修・DX支援・AI開発｜劉 政成",
+    description: "生成AI研修、伴走支援、チャットボット試作、PoC開発、AIシステム構築の料金の目安です。ご相談・お見積りは無料です。",
+    lead: "金額は税別の目安です。「当方の料金」と記した項目以外は一般的な相場で、当方の見積額ではありません。正式なお見積りは内容を伺ったうえでご提示します。",
+    factor: "金額が変わる要因：", ctaTitle: "ご相談・お見積りは無料です。", ctaText: "要件が固まっていない段階でも構いません。", cta: "お問い合わせへ",
+  },
+  en: {
+    path: "/en/pricing", items: pricingItemsEn, h1: "Pricing Guide", home: "Home", crumb: "Breadcrumb",
+    title: "Pricing Guide | AI Training, DX Support and AI Development | Masanari Ryu",
+    description: "Price guide for generative AI training, advisory support, chatbot prototypes, PoCs and AI system development. Consultations and estimates are free.",
+    lead: "Figures are guides in Japanese yen, excluding tax. Unless marked as my rate, they are typical market ranges, not my quote. A formal estimate follows once I understand your needs.",
+    factor: "What affects the price: ", ctaTitle: "Consultations and estimates are free.", ctaText: "It is fine if your requirements are not settled yet.", cta: "Contact me",
+  },
+};
+
+function pricingPage(lang) {
+  const ja = lang === "ja";
+  const c = pricingCopy[lang];
+  const pairPath = pricingCopy[ja ? "en" : "ja"].path;
+  const home = localizedPath(lang);
+  const structuredData = { "@context": "https://schema.org", "@type": "WebPage", name: c.title, description: c.description, url: `${origin}${c.path}`, inLanguage: lang };
+  const rows = c.items.map(([name, price, factor]) => `<article class="case-detail-block reveal"><h2>${name}</h2><div><p class="price">${price}</p><p>${c.factor}${factor}</p></div></article>`).join("\n      ");
+  return `${head({ lang, path: c.path, pairPath, title: c.title, description: c.description, structuredData })}
+${header(lang, c.path, pairPath)}
   <main id="main" class="service-page-main case-page-main">
     <section class="service-detail-hero case-index-hero">
       <div class="service-detail-bg" aria-hidden="true"></div>
       <div class="container">
-        <nav class="breadcrumb" aria-label="パンくず"><ol><li><a href="/">トップ</a></li><li aria-current="page">料金の目安</li></ol></nav>
-        <div class="service-detail-copy reveal"><p class="eyebrow">PRICING</p><h1>料金の目安</h1><p>金額は税別の目安です。「当方の料金」と記した項目以外は一般的な相場で、当方の見積額ではありません。正式なお見積りは内容を伺ったうえでご提示します。</p></div>
+        <nav class="breadcrumb" aria-label="${c.crumb}"><ol><li><a href="${home}">${c.home}</a></li><li aria-current="page">${c.h1}</li></ol></nav>
+        <div class="service-detail-copy reveal"><p class="eyebrow">PRICING</p><h1>${c.h1}</h1><p>${c.lead}</p></div>
       </div>
     </section>
     <section class="section case-detail-section"><div class="container case-detail-grid">
       ${rows}
     </div></section>
-    <section class="service-contact"><div class="container service-contact-inner"><div><p class="eyebrow">CONTACT</p><h2>ご相談・お見積りは無料です。</h2><p>要件が固まっていない段階でも構いません。</p></div><a class="button button-primary" href="/#contact">お問い合わせへ ↗</a></div></section>
+    <section class="service-contact"><div class="container service-contact-inner"><div><p class="eyebrow">CONTACT</p><h2>${c.ctaTitle}</h2><p>${c.ctaText}</p></div><a class="button button-primary" href="${home}#contact">${c.cta} ↗</a></div></section>
   </main>
-${footer("ja")}`;
+${footer(lang)}`;
 }
 
 function sitemap() {
   const entries = [
     ["/", "/en/", "1.0"],
     ["/lab", "/en/lab", "0.6"],
+    ["/pricing", "/en/pricing", "0.7"],
     ["/services/consulting", "/en/services/consulting", "0.8"],
     ["/services/bpr", "/en/services/bpr", "0.8"],
     ["/services/poc", "/en/services/poc", "0.8"],
@@ -1685,12 +1713,6 @@ ${pairedEntries}
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
-  <url>
-    <loc>${origin}/pricing</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
 </urlset>
 `;
 }
@@ -1703,7 +1725,8 @@ const outputs = new Map([
   ["cases/index.html", caseIndexPage("ja")],
   ["en/cases/index.html", caseIndexPage("en")],
   ["services/claude-code-training/index.html", servicePage("claude-code-training", "ja")],
-  ["pricing/index.html", pricingPage()],
+  ["pricing/index.html", pricingPage("ja")],
+  ["en/pricing/index.html", pricingPage("en")],
   ["sitemap.xml", sitemap()],
 ]);
 

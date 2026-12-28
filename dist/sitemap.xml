@@ -37,6 +37,24 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://masanari-ryu.com/pricing</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://masanari-ryu.com/pricing" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://masanari-ryu.com/en/pricing" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://masanari-ryu.com/pricing" />
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://masanari-ryu.com/en/pricing</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://masanari-ryu.com/pricing" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://masanari-ryu.com/en/pricing" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://masanari-ryu.com/pricing" />
+    <lastmod>2026-09-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://masanari-ryu.com/services/consulting</loc>
     <xhtml:link rel="alternate" hreflang="ja" href="https://masanari-ryu.com/services/consulting" />
     <xhtml:link rel="alternate" hreflang="en" href="https://masanari-ryu.com/en/services/consulting" />
@@ -275,11 +293,5 @@
     <lastmod>2026-09-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://masanari-ryu.com/pricing</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
   </url>
 </urlset>
