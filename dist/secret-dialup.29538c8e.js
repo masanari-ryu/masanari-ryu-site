@@ -118,7 +118,7 @@
   window.addEventListener('pagehide',()=>{stopSound();if(dialog.open)dialog.close()});
 
   render(0);
-  status.textContent='「接続する」を押すと、接続音が流れます。';
+  status.textContent='※接続音が流れます';
   dialog.showModal();
   try{
     audio=new (window.AudioContext||window.webkitAudioContext)();
