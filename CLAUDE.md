@@ -3,8 +3,8 @@
 ## 作業の開始点
 
 - 対象は劉政成のサイト `https://masanari-ryu.com/`。
-- ChatGPT Sites から Cloudflare Workers へ移行中。ドメインを切り替えるまで本番は Sites のまま。
-- このリポジトリが今後の編集元。`main` への push で Cloudflare Workers Builds がデプロイする（接続後）。
+- 本番は Cloudflare Workers の `masanari-ryu-site`。2026-12-28 に ChatGPT Sites（`ryu` Worker 経由）からドメインを切り替えた。
+- このリポジトリが編集元。`main` への push で Cloudflare Workers Builds がデプロイし、そのまま本番に反映される。
 
 ## 編集する場所
 
@@ -42,7 +42,7 @@ git diff --check
 
 ## 本番設定と公開
 
-- 設定は `wrangler.jsonc`。ビルドは `npm run build`、デプロイは D1 マイグレーション適用と `npx wrangler deploy`。
+- 設定は `wrangler.jsonc`。ビルドは `npm run build`、Deploy command は `npx wrangler d1 migrations apply DB --remote && npx wrangler deploy`（ダッシュボード側の設定）。
 - `OPENAI_API_KEY` と `RESEND_API_KEY` は Cloudflare のシークレットに登録する。リポジトリやチャットに書かない。`OPENAI_MODEL` は `gpt-6.2-sol`。
-- D1 の既存データ（掲示板、ランキング、利用回数）は Sites 側にあり、自動では移らない。
+- カウンターとランキングは `drizzle/0003_import_sites_data.sql` で引き継いだ。掲示板は初期投稿のみだったため移行していない。
 - コンシェルジュの料金相場表は `worker/runtime.js` の指示文にある。金額は劉の確認待ちの仮の値。
