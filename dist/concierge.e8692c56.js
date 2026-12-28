@@ -13,6 +13,10 @@
   const transferKey = 'ryu.contact.draft.v1';
   const inputLimit = 1200;
   const contextLimit = 25;
+  // すぐ返せる返事でも、三点リーダを見せて考える間を置く（ミリ秒）。
+  const replyPause = 1000;
+  const menuPause = 700;
+  const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
   const narrow = matchMedia('(max-width: 600px)');
   const touch = matchMedia('(pointer: coarse)');
 
@@ -208,16 +212,32 @@
     renderChoices();
   }
 
-  function openMenu(next) {
+  // 端末内で返事をするときの間。途中で会話が消されたら false を返す。
+  async function pause(ms) {
+    const pending = new AbortController();
+    request = pending;
+    renderActivity(null, '返事を用意しています');
+    await wait(ms);
+    if (request !== pending) return false;
+    request = null;
+    return true;
+  }
+
+  async function openMenu(next) {
     if (request) return;
     menu = next;
     if (next === 'consult') mode = 'consult';
     else if (next !== 'start') mode = 'question';
     transfer.replaceChildren();
     persist();
+    if (next !== 'start') {
+      history.querySelector('.menu')?.remove();
+      history.querySelector('.choices')?.remove();
+      focusReply(conversation);
+      if (!await pause(menuPause)) return;
+    }
     renderChoices();
-    syncComposer();
-    scrollLatest();
+    renderActivity();
     focusReply(history.querySelector('.menu'));
   }
 
@@ -240,7 +260,7 @@
     node.focus({ preventScroll: true });
   }
 
-  function chooseFaq(category, item) {
+  async function chooseFaq(category, item) {
     if (request) return;
     transfer.replaceChildren();
     activity.replaceChildren();
@@ -250,11 +270,13 @@
     messages.push({ type: 'user', text: item.question, tapped: true }, { type: 'answer', text: item.answer, links: category.links, faq: category.key });
     persist();
     for (const chips of history.querySelectorAll('.chips, .consult-again, .menu')) chips.remove();
+    const answer = messages.at(-1);
     renderMessage(messages.at(-2));
-    const response = renderMessage(messages.at(-1));
+    focusReply(conversation);
+    if (!await pause(replyPause)) return;
+    const response = renderMessage(answer);
     renderChoices();
-    syncComposer();
-    scrollToResponse(response);
+    renderActivity(response);
     focusReply(response);
   }
 
@@ -338,12 +360,12 @@
     }
   }
 
-  function renderActivity(responseStart) {
+  function renderActivity(responseStart, label = 'AIが回答を作成しています') {
     activity.replaceChildren();
     if (request) {
       const typing = add(row(activity, 'assistant'), 'div', '', 'bubble typing');
       typing.setAttribute('role', 'status');
-      typing.setAttribute('aria-label', 'AIが回答を作成しています');
+      typing.setAttribute('aria-label', label);
       const dots = add(typing, 'span', '…');
       dots.setAttribute('aria-hidden', 'true');
     } else if (problem) {
@@ -396,6 +418,7 @@
     problem = '';
     renderActivity();
     const timeout = setTimeout(() => pending.abort(), 42000);
+    const thought = wait(replyPause);
     let responseStart;
     try {
       const response = await fetch('/api/concierge', {
@@ -404,6 +427,7 @@
         body: JSON.stringify({ version: 2, ...(mode === 'question' ? { mode } : {}), messages: messages.slice(-contextLimit).map(toRequestMessage) }),
         signal: pending.signal,
       });
+      await thought;
       if (request !== pending) return;
       if (!response.ok) {
         const { reason } = await response.json().catch(() => ({}));
@@ -435,6 +459,7 @@
       renderChoices();
       persist();
     } catch {
+      await thought;
       if (request === pending) problem = 'failed';
     } finally {
       clearTimeout(timeout);
