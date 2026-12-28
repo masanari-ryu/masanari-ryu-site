@@ -1,10 +1,20 @@
 flowchart LR
   subgraph before["改善前"]
     direction __SUB__
-    a1["担当者ごとの<br>手順"] --> a2["同じ内容を<br>何度も入力"] --> a3["目視で確認"] --> a4["資料が分散"]
+    mail["メール"] --> xa["Aさんの<br>Excel"]
+    tel["電話"] --> paper["紙メモ"]
+    chat["チャット"] --> xb["Bさんの<br>Excel"]
+    paper -->|転記| xa
+    paper -->|転記| xb
+    xa <-.->|どれが最新？| xb
+    xa -->|再入力| sys["基幹<br>システム"]
+    xb -->|再入力| sys
+    sys --> check["目視<br>確認"]
+    check -.->|差し戻し| xa
+    check -.->|聞き直し| tel
   end
   subgraph after["改善後"]
     direction __SUB__
-    b1["共通の手順に<br>整理"]:::key --> b2["入力は一度"]:::key --> b3["定型は自動化<br>判断は人"]:::key --> b4["資料と手順を<br>紐づけて共有"]:::key
+    b1["受付を<br>一つに"]:::key --> b2["入力は<br>一度"]:::key --> b3["定型は自動化<br>判断は人"]:::key --> b4["結果と手順を<br>共有"]:::key
   end
   before ~~~ after
