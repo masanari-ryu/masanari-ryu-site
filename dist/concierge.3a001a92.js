@@ -62,12 +62,12 @@
     '<button class="header-action restart" type="button">最初から</button>',
     '<button class="header-action close" type="button" aria-label="閉じる">閉じる</button>',
     '</header>',
-    '<p class="guide">2〜3問のヒアリング後、アドバイスします。<br>内容は要約して、劉政成へお送りいただけます。</p>',
+    '<p class="guide">選択肢のタップでも自由記入でも進められます。ヒアリング後にアドバイスします。<br>内容は要約して、劉政成へお送りいただけます。</p>',
     '<div class="conversation" role="log" aria-label="チャット履歴" aria-live="polite" aria-relevant="additions">',
     '<div class="history"></div><div class="activity"></div><div class="transfer"></div>',
     '</div>',
     '<form class="composer">',
-    '<div class="input-shell"><textarea class="draft" id="concierge-message" rows="1" aria-label="メッセージを入力" placeholder="メッセージを入力" maxlength="1200"></textarea>',
+    '<div class="input-shell"><textarea class="draft" id="concierge-message" rows="1" aria-label="メッセージを入力" placeholder="選ぶか、自由にご記入ください" maxlength="1200"></textarea>',
     '<button class="send" type="submit" aria-label="送信" disabled><span aria-hidden="true">↑</span></button></div>',
     '<p class="privacy">入力内容はAIサービスに送信されます。個人情報・機密情報の入力はお控えください。</p>',
     '</form>',
@@ -246,7 +246,7 @@
     const text = value.trim();
     if (request || !text || text.length > inputLimit) return;
     transfer.replaceChildren();
-    messages.push({ type: 'user', text });
+    messages.push(fromDraft ? { type: 'user', text } : { type: 'user', text, tapped: true });
     if (fromDraft) draft.value = '';
     persist();
     for (const chips of history.querySelectorAll('.chips')) chips.remove();
@@ -255,7 +255,7 @@
   }
 
   function toRequestMessage(message) {
-    if (message.type === 'user') return { role: 'user', type: 'message', text: message.text };
+    if (message.type === 'user') return { role: 'user', type: 'message', text: message.text, ...(message.tapped ? { tapped: true } : {}) };
     if (message.type !== 'proposal') return { role: 'assistant', type: message.type, text: message.text };
     return { role: 'assistant', type: 'proposal', text: proposalParagraphs(message.proposal).join('\n\n').slice(0, 1600) };
   }

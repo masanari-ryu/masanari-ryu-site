@@ -78,10 +78,24 @@ generated.question=first;
 const afterFirst=[firstMessage,assistant('question',first),user('売上の集計です。')];
 const second=(await (await conversation(afterFirst)).json()).question;
 assert.match(second,/特に改善したい点をひとつお聞かせいただけますか？$/);
+// タップで答えると5問まで聞き、そのあと提案に進む。
+const tap=text=>({...user(text),tapped:true});
+const hearing=count=>[tap('AIを導入したい'),...Array.from({length:count},(_,i)=>[assistant('question','質問'+i),tap('選択肢'+i)]).flat()];
+const typeEnum=async messages=>{
+  let types;
+  const previous=globalThis.fetch;
+  globalThis.fetch=(url,init)=>{types=JSON.parse(init.body).text.format.schema.properties.type.enum;return previous(url,init);};
+  await conversation(messages);
+  globalThis.fetch=previous;
+  return types;
+};
+assert.deepEqual(await typeEnum(hearing(4)),['question','answer','decline']);
+assert.deepEqual(await typeEnum(hearing(5)),['proposal','answer','decline']);
+assert.deepEqual(await typeEnum([...hearing(1),assistant('question','q'),user('自由記入'),assistant('question','q2'),tap('a')]),['question','answer','decline']);
 
 const afterSecond=[...afterFirst,assistant('question',second),user('転記ミスを減らしたいです。')];
 globalThis.fetch=(url,init)=>{
-  assert.deepEqual(JSON.parse(init.body).text.format.schema.properties.type.enum,['question','proposal','answer','decline']);
+  assert.deepEqual(JSON.parse(init.body).text.format.schema.properties.type.enum,['proposal','answer','decline']);
   generated={type:'proposal',question:'',...emptyProposal,...proposal,
     cautions:'共有フォルダの権限とExcelの対応状況は［要確認］。'};
   return success(url,init);

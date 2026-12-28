@@ -72,10 +72,28 @@ const MAX_USER_MESSAGE=1200;
 const MAX_ASSISTANT_MESSAGE=1600;
 const OPENING_QUESTION='どんなことにお困りですか？';
 const FOLLOW_UP_QUESTIONS=[
-  'どの業務や作業についてのご相談でしょうか？',
-  '特に改善したい点をひとつお聞かせいただけますか？',
-  '実現できたら一番助かるのは、どのようなことでしょうか？'
+  {question:'どの業務や作業についてのご相談でしょうか？',choices:['書類・資料の作成','データの入力・集計','問い合わせ対応']},
+  {question:'特に改善したい点をひとつお聞かせいただけますか？',choices:['時間がかかる','ミスが起きる','担当者しか分からない']},
+  {question:'現在はおもに何を使って進めていますか？',choices:['Excelなど表計算','専用のシステム','紙やメール']},
+  {question:'その作業には、どなたが関わっていますか？',choices:['おもに一人','部署内の数名','複数の部署']},
+  {question:'どのような支援があると助かりますか？',choices:['進め方の相談','社員向けの研修','ツールの開発']}
 ];
+// ヒアリングは点数で打ち切る。選択肢のタップは2点、自由記入は5点。10点でそろう（タップのみ5問、記入のみ2問）。
+const HEARING_GOAL=10;
+const TAP_POINTS=2;
+const TYPED_POINTS=5;
+const MAX_HEARING_QUESTIONS=5;
+const DETAILED_OPENING=60;
+
+function hearingScore(messages){
+  let score=0;
+  messages.forEach((message,index)=>{
+    if(message.role!=='user'||messages[index+1]?.type==='answer')return;
+    if(messages[index-1]?.type==='question')score+=message.tapped===true?TAP_POINTS:TYPED_POINTS;
+    else if(message.tapped!==true&&message.text.length>=DETAILED_OPENING)score+=TYPED_POINTS;
+  });
+  return score;
+}
 const SITE_PAGES={
   about:{title:'経歴',url:'/#about'},
   skills:{title:'スキル',url:'/#skills'},
@@ -120,7 +138,7 @@ AI研修（半日〜1日）は1回10万〜50万円、自社業務を題材にし
 続けて金額が変わる要因を一つ添え、「当方のお見積りは内容を伺ったうえでご提示します。ご相談・お見積りは無料です。」で締めます。相場を劉政成の料金として案内しないでください。何の費用か分からない場合は、研修と伴走支援の相場を示します。表にない項目の金額は作らず、内容によるためご相談くださいと答えます。値引きや総額は約束しません。
 「詳しく」「他には」などの依頼には、過去の回答を繰り返さず、まだ示していない手順・具体例・注意点だけを返してください。
 応答の種類は次のとおり使い分けます。料金、対応の可否、劉政成の経歴・実績・スキル・サービス・個人開発についての質問と、提案後の「詳しく」などの追加質問はtypeをanswerとし、answerに250字以内の1段落で答え、pagesに関連するページを1〜2件入れます。経歴や実績は下の【サイト掲載情報】にある事実だけを使い、ない情報は作らず「サイトには掲載していませんので、直接ご相談ください。」と伝えます。本文にURLは書きません。
-業務の困りごとや導入の相談は、提案の前に簡易ヒアリングをします。typeをquestionとし、対象業務、現在のやり方や使っているツール、困っている点や目指す状態のうち、まだ分からないことを一度に1問だけ尋ねてください。2〜3問聞いたうえでproposalにします。質問にはchoicesに選択肢を2〜3個（各15字以内）入れます。「分からない」は画面側で追加するため入れないでください。すでに得た情報や回答を断られた内容は聞き直さず、個人情報や機密情報を求めないでください。
+業務の困りごとや導入の相談は、提案の前に簡易ヒアリングをします。typeをquestionとし、対象業務、現在のやり方や使っているツール、困っている点や目指す状態のうち、まだ分からないことを一度に1問だけ尋ねてください。回数はシステムが決めます。質問できる間は提案せず質問し、聞く観点は対象業務、現在のやり方・ツール、一番の困りごと、関わる人の範囲、希望する支援の順で、分かっているものは飛ばします。質問にはchoicesに、タップで答えられる具体的な選択肢を必ず3個（各15字以内）入れます。回数や時間などの数値は尋ねません。「分からない」は画面側で追加するため入れないでください。すでに得た情報や回答を断られた内容は聞き直さず、個人情報や機密情報を求めないでください。
 提案の本文は全体で250字程度、2〜3段落です。coreには結論（質問への答え、または最も勧める具体策）、solutionには進め方を書きます。firstStepは最初の一歩、cautionsは注意点、alternativeは別案で、必要がなければ空文字にします。各欄はプレーンテキストの1段落で、見出し、箇条書き、番号、記号によるラベルや区切り線を入れないでください。使うツールと操作は具体的に示し、相談者がすでに使うツールを優先し、標準機能で十分ならその旨を伝えてください。断定できない点は「ご確認が必要です」と記します。
 summaryはフォーム転記専用です。利用者の発言に明示された状況、使用ツール、件数、希望だけを短くまとめてください。解釈、仮説、課題の分析、AIが提案した施策やツール、発言にない情報は入れないでください。発言から要約できる事実がない場合は空文字です。提案時はtypeをproposalとし、questionとanswerを空文字、choicesとpagesを空配列にしてください。質問時はtypeをquestionとし、questionに文章を入れ、answer、summary、提案欄は空文字にしてください。回答時はtypeをanswerとし、answer以外の文章欄は空文字にしてください。decline以外のdeclineReasonはnoneです。
 ${SITE_FACTS}`;
@@ -207,8 +225,10 @@ async function consult(request,env){
   const askedQuestions=messages.slice(previousProposal+1).filter(message=>message.type==='question');
   const asks=askedQuestions.length;
   const followingUp=previousProposal>=0;
-  const canQuestion=!finish&&asks<(followingUp?2:3);
-  const canPropose=finish||followingUp||asks>=2;
+  const canQuestion=!finish&&(followingUp
+    ?asks<2
+    :asks<MAX_HEARING_QUESTIONS&&hearingScore(messages)<HEARING_GOAL);
+  const canPropose=finish||followingUp||!canQuestion;
   const types=[canQuestion&&'question',canPropose&&'proposal',!finish&&'answer','decline'].filter(Boolean);
   const fields=['question','answer','summary',...proposalFields];
   const properties={
@@ -292,8 +312,8 @@ async function consult(request,env){
     return responseJson(publicProposal(proposal,legacy));
   }
   if(canQuestion){
-    const next=FOLLOW_UP_QUESTIONS.slice(askedQuestions.length).find(text=>!asked.has(normalizeQuestion(text)));
-    if(next)return responseJson(questionResponse(next));
+    const next=FOLLOW_UP_QUESTIONS.slice(asks).find(item=>!asked.has(normalizeQuestion(item.question)));
+    if(next)return responseJson(questionResponse(next.question,next.choices));
   }
   console.warn('concierge_unusable_output',{type:'missing_proposal'});
   return responseJson({reason:'format'},503);
