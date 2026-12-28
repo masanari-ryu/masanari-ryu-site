@@ -472,7 +472,7 @@ export function createWorker(assets){
       }
       if(url.pathname==='/api/concierge'&&request.method==='POST'){
         try{return await consult(request,env)}catch(error){
-          console.error('concierge_request_failed',{type:error?.name==='TimeoutError'?'timeout':'internal',name:error?.name,detail:String(error?.message||'').replace(/(sk-|re_|Bearer )[^\s'"]+/g,'[secret]').slice(0,200)});
+          console.error('concierge_request_failed',{type:error?.name==='TimeoutError'?'timeout':'internal'});
           return responseJson({},503);
         }
       }
