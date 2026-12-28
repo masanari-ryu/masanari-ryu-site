@@ -28,6 +28,7 @@ const htmlFiles = [
   "en/services/n8n/index.html",
   "en/services/gas/index.html",
   "en/services/rag/index.html",
+  "pricing/index.html",
   "cases/index.html",
   "cases/manual-redesign/index.html",
   "cases/ai-chatbot/index.html",
