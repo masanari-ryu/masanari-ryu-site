@@ -20,7 +20,7 @@ CONFIG = {
         'lineColor': '#4f7686', 'clusterBkg': '#eef4f6', 'clusterBorder': '#d3e0e6', 'titleColor': '#0a2443',
         'edgeLabelBackground': '#ffffff',
     },
-    'themeCSS': '.node rect{stroke-width:1px;rx:3px;ry:3px} .flowchart-link{stroke-width:1.2px} .cluster-label text{font-weight:700} .node.key rect{fill:#1d6172!important;stroke:#1d6172!important} .node.key text,.node.key tspan{fill:#fff!important}',
+    'themeCSS': '.edgeLabel rect,.edgeLabel .background{opacity:1!important;fill:#fff!important} .node rect{stroke-width:1px;rx:3px;ry:3px} .flowchart-link{stroke-width:1.2px} .cluster-label text{font-weight:700} .node.key rect{fill:#1d6172!important;stroke:#1d6172!important} .node.key text,.node.key tspan{fill:#fff!important}',
 }
 
 with sync_playwright() as p:
