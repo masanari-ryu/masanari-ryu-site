@@ -672,9 +672,13 @@
   }
 
   function tuckOnScroll() {
-    // キーボードで操作している間は、フォーカスのあるボタンを消さない。
-    if (!tucked && !panel.open && !launcher.hidden && Math.abs(scrollY - shownAt) > 40 && !launcher.querySelector(':focus-visible')) setTucked(true);
-    else scheduleLauncher();
+    if (tucked || panel.open || launcher.hidden || Math.abs(scrollY - shownAt) <= 40) {
+      scheduleLauncher();
+      return;
+    }
+    const focused = launcher.contains(shadow.activeElement);
+    setTucked(true);
+    if (focused) peek.focus({ preventScroll: true });
   }
 
   launch.addEventListener('click', showChat);
