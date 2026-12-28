@@ -338,6 +338,37 @@ function contactProviderFailure(status,data){
   return contactFailure(reason,502,'delivery',{providerStatus:status,providerCode:code});
 }
 
+// 送信者への控え。他人のアドレスを入力される悪用に備え、同じ宛先は10分に1通、全体で1日50通まで。
+// 控えの失敗は受付の結果に影響させない。
+const CONTACT_COPY_DAILY_LIMIT=50;
+async function sendContactCopy(db,apiKey,now,{name,company,email,message},en){
+  const fail=reason=>{console.warn('contact_copy_skipped',{reason});return false};
+  try{
+    const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(email.toLowerCase()));
+    const key='copy:'+Array.from(new Uint8Array(digest),byte=>byte.toString(16).padStart(2,'0')).join('');
+    const allowed=await db.prepare('INSERT INTO bbs_rate_limits (fingerprint, last_post_at) VALUES (?, ?) ON CONFLICT(fingerprint) DO UPDATE SET last_post_at = excluded.last_post_at WHERE bbs_rate_limits.last_post_at <= ? RETURNING last_post_at').bind(key,now,now-600).first();
+    if(!allowed)return fail('recipient_rate');
+    const day='copy:'+new Date(now*1000).toISOString().slice(0,10);
+    const quota=await db.prepare('INSERT INTO concierge_daily_usage (day, requests) VALUES (?, 1) ON CONFLICT(day) DO UPDATE SET requests=concierge_daily_usage.requests+1 WHERE concierge_daily_usage.requests<? RETURNING requests').bind(day,CONTACT_COPY_DAILY_LIMIT).first();
+    if(!quota)return fail('daily_limit');
+    const details=en
+      ?`Name: ${name}\nCompany: ${company||'-'}\nEmail: ${email}\n\nMessage:\n${message}`
+      :`氏名: ${name}\n会社名: ${company||'未入力'}\nメールアドレス: ${email}\n\n相談内容:\n${message}`;
+    const text=en
+      ?`Thank you for your inquiry. The following message has been sent to Masanari Ryu.\n\n${details}\n\nIf you did not send this, please disregard this email.\n\nMasanari Ryu\nhttps://masanari-ryu.com/en/`
+      :`お問い合わせありがとうございます。以下の内容を劉政成へ送信しました。\n\n${details}\n\nお心当たりのない場合は、このメールを破棄してください。\n\n劉 政成\nhttps://masanari-ryu.com/`;
+    const response=await fetch('https://api.resend.com/emails',{
+      method:'POST',signal:AbortSignal.timeout(8000),redirect:'manual',
+      headers:{authorization:'Bearer '+apiKey,'content-type':'application/json'},
+      body:JSON.stringify({from:'劉 政成 <contact@send.masanari-ryu.com>',to:[email],reply_to:'contact@masanari-ryu.com',
+        subject:en?'Your inquiry has been sent':'【劉 政成】お問い合わせ内容の控え',text})
+    });
+    return response.ok||fail('provider_'+response.status);
+  }catch{
+    return fail('error');
+  }
+}
+
 async function sendContact(request,env){
   const origin=request.headers.get('origin');
   if(origin!==CANONICAL_ORIGIN&&origin!==new URL(request.url).origin)return contactFailure('origin',403);
@@ -365,7 +396,8 @@ async function sendContact(request,env){
   const result=await upstream.json().catch(()=>null);
   if(!upstream.ok)return contactProviderFailure(upstream.status,result);
   if(!result?.id)return contactFailure('provider_invalid_response',502,'delivery',{providerStatus:upstream.status});
-  return responseJson({ok:true},202);
+  const copy=await sendContactCopy(db,apiKey,now,{name,company,email,message},body?.lang==='en');
+  return responseJson({ok:true,copy},202);
 }
 
 async function createPost(request,env,ctx){

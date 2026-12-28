@@ -7,7 +7,8 @@ const env={RESEND_API_KEY:'test-key',DB:{prepare(){return {bind(){return {async 
 const originalFetch=globalThis.fetch;
 const originalWarn=console.warn;
 console.warn=(message,details)=>logs.push({message,details});
-globalThis.fetch=async (url,options)=>{sent={url,options};return Response.json({id:'test-id'},{status:200})};
+let mails=[];
+globalThis.fetch=async (url,options)=>{sent={url,options};mails.push(JSON.parse(options.body));return Response.json({id:'test-id'},{status:200})};
 const body={name:'担当者',company:'会社',email:'visitor@example.com',message:'相談内容'};
 const request=(b=body,origin='https://masanari-ryu.com')=>{
   const bodyText=JSON.stringify(b);
@@ -16,14 +17,30 @@ const request=(b=body,origin='https://masanari-ryu.com')=>{
 };
 let response=await worker.fetch(request(),env,{});
 assert.equal(response.status,202);
-const payload=JSON.parse(sent.options.body);
+assert.deepEqual(await response.json(),{ok:true,copy:true});
+assert.equal(mails.length,2);
+assert.deepEqual(mails[1].to,[body.email]);
+assert.equal(mails[1].reply_to,'contact@masanari-ryu.com');
+assert.match(mails[1].text,/相談内容/);
+const payload=mails[0];
 assert.deepEqual(payload.to,['contact@masanari-ryu.com']);
 assert.equal(payload.reply_to,body.email);
 assert.match(payload.text,/相談内容/);
 const longMessage='長'.repeat(4000);
 response=await worker.fetch(request({...body,message:longMessage}),env,{});
 assert.equal(response.status,202);
-assert.ok(JSON.parse(sent.options.body).text.endsWith(longMessage));
+assert.ok(mails.at(-2).text.endsWith(longMessage));
+assert.ok(mails.at(-1).text.includes(longMessage));
+// 控えが上限や障害で送れなくても、受付は成功する。
+const succeed=globalThis.fetch;
+let calls=0;
+globalThis.fetch=async()=>++calls===1?Response.json({id:'x'}):Response.json({},{status:429});
+response=await worker.fetch(request(),env,{});
+assert.equal(response.status,202);assert.deepEqual(await response.json(),{ok:true,copy:false});
+globalThis.fetch=succeed;
+let queries=0;mails=[];
+response=await worker.fetch(request(),{...env,DB:{prepare:()=>({bind:()=>({first:async()=>++queries===1?{}:null})})}},{});
+assert.deepEqual(await response.json(),{ok:true,copy:false});assert.equal(mails.length,1);
 response=await worker.fetch(request(body,'https://evil.example'),env,{});assert.equal(response.status,403);
 response=await worker.fetch(request({...body,email:'invalid'}),env,{});assert.equal(response.status,400);
 response=await worker.fetch(request(),{...env,RESEND_API_KEY:''},{});assert.equal(response.status,503);
