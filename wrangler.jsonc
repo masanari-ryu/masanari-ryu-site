@@ -9,6 +9,7 @@
     {
       "binding": "DB",
       "database_name": "masanari-ryu-site",
+      "database_id": "bae15ebf-6703-4621-9d72-534ad86934ea",
       "migrations_dir": "drizzle"
     }
   ]
