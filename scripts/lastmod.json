@@ -1,6 +1,6 @@
 {
   "/": {
-    "hash": "9c55c0b87bdc4699",
+    "hash": "f7d1588cd148ad89",
     "date": "2026-12-28"
   },
   "/lab": {
@@ -12,7 +12,7 @@
     "date": "2026-12-28"
   },
   "/services/claude-code-training": {
-    "hash": "3baae5ce2d2e62df",
+    "hash": "b7dfad5e89026168",
     "date": "2026-12-28"
   },
   "/pricing": {
@@ -20,35 +20,35 @@
     "date": "2026-12-28"
   },
   "/services/consulting": {
-    "hash": "95a4349dcc1be313",
+    "hash": "534cb8ced68a6090",
     "date": "2026-12-28"
   },
   "/services/bpr": {
-    "hash": "2c7e00a567055e0b",
+    "hash": "a14ba72528a4369e",
     "date": "2026-12-28"
   },
   "/services/poc": {
-    "hash": "52671c6109daec5c",
+    "hash": "9af953203bfcfcc1",
     "date": "2026-12-28"
   },
   "/services/training": {
-    "hash": "d39d21f77a71814b",
+    "hash": "fb2edd1687c70b4c",
     "date": "2026-12-28"
   },
   "/services/dify": {
-    "hash": "d900e48a4697d615",
+    "hash": "c697de9f316d875e",
     "date": "2026-12-28"
   },
   "/services/n8n": {
-    "hash": "56d816ae2ea5b61b",
+    "hash": "ea1fcd4f7c4c078e",
     "date": "2026-12-28"
   },
   "/services/gas": {
-    "hash": "68f2ba7dfbad7ad2",
+    "hash": "8e1a19e5fcce62eb",
     "date": "2026-12-28"
   },
   "/services/rag": {
-    "hash": "3635ee363dcd5bdf",
+    "hash": "cab6ef3f8db55028",
     "date": "2026-12-28"
   },
   "/cases/manual-redesign": {

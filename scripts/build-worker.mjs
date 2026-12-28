@@ -63,6 +63,7 @@ const staticFiles = [
   "og-main.png",
   "og-secret.png",
   "operator-photo.webp",
+  "profile-ryu.webp",
   "secret-kimchi.webp",
   "secret-banner-chat.webp",
   "secret-banner-toybox.webp",

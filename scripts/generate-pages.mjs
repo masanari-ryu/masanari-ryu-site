@@ -1202,7 +1202,7 @@ function projectsSection(lang) {
   const ja = lang === "ja";
   const mainProjects = [projects.manual, projects.chatbot, projects.enablement];
   return `<section class="section projects-section" id="projects"><div class="container">
-      <div class="section-heading light reveal"><p class="eyebrow">02 — PROJECTS</p><h2>${ja ? "業務をほどき、実装可能な形へ。" : "Make complex work<br>clear and actionable."}</h2><p>${ja ? "企業名を伏せて掲載している支援実績です。" : "Selected engagements are anonymized for confidentiality."}</p></div>
+      <div class="section-heading light reveal"><p class="eyebrow">02 — PROJECTS</p><h2>${ja ? phrases("業務をほどき、｜実装可能な｜形へ。") : "Make complex work<br>clear and actionable."}</h2><p>${ja ? "企業名を伏せて掲載している支援実績です。" : "Selected engagements are anonymized for confidentiality."}</p></div>
       <div class="project-list">
         ${mainProjects.map((project, index) => projectRow(project, lang, index + 1, true)).join("\n        ")}
       </div>
@@ -1234,9 +1234,9 @@ ${header(lang,path,pairPath)}<main id="main" class="service-page-main"><section 
 function trainingSection(lang) {
   const ja = lang === "ja";
   return `<section class="section training-section" id="training"><div class="container">
-      <div class="training-intro reveal"><p class="eyebrow">03 — TRAINING</p><h2>${ja ? "聞くだけで終わらない、実務型のAI研修。" : "Practical AI Training,<br>Not Just Lectures."}</h2><p>${ja ? "生成AIは、説明を聞くだけでは実際の仕事で使えるようにはなりません。業務ケースを想定したデータ、演習、デモ、ハンズオンを組み合わせ、受講者自身がAIを操作しながら学ぶ研修を重視しています。" : "Generative AI is best learned by using it. Programs combine business scenarios, demonstrations, exercises, hands-on practice and Q&A so participants can apply what they learn to real work."}</p></div>
+      <div class="training-intro reveal"><p class="eyebrow">03 — TRAINING</p><h2>${ja ? phrases("聞くだけで｜終わらない、｜実務型の｜AI研修。") : "Practical AI Training,<br>Not Just Lectures."}</h2><p>${ja ? "生成AIは、説明を聞くだけでは実際の仕事で使えるようにはなりません。業務ケースを想定したデータ、演習、デモ、ハンズオンを組み合わせ、受講者自身がAIを操作しながら学ぶ研修を重視しています。" : "Generative AI is best learned by using it. Programs combine business scenarios, demonstrations, exercises, hands-on practice and Q&A so participants can apply what they learn to real work."}</p></div>
       
-      <div class="training-layout"><div class="training-metrics reveal"><div class="metric"><strong>30<sup>名</sup></strong><span>${ja ? "約250名規模のITインフラ研修で<br>担当した受講者数（約）" : "Participants supported within a 250-person program (approximately)"}</span></div><div class="metric"><strong>90–98<sup>%</sup></strong><span>${ja ? "担当グループ満足度" : "Participant satisfaction"}</span></div><div class="metric"><strong>96<sup>%</sup></strong><span>${ja ? "Difyハンズオン満足度" : "Dify workshop satisfaction"}</span></div></div>
+      <div class="training-layout"><div class="training-metrics reveal"><div class="metric"><strong>${ja ? "約80" : "30"}<sup>名</sup></strong><span>${ja ? "大手シンクタンクのエンジニア向け<br>Claude Code研修（3日間・講師として参画）" : "Participants supported within a 250-person program (approximately)"}</span></div><div class="metric"><strong>90–98<sup>%</sup></strong><span>${ja ? "ITインフラ研修の担当グループ満足度" : "Participant satisfaction"}</span></div><div class="metric"><strong>96<sup>%</sup></strong><span>${ja ? "Difyハンズオン満足度" : "Dify workshop satisfaction"}</span></div></div>
         <div class="training-cases"><article class="training-case reveal"><span>01</span><h3>${ja ? "エンジニア向けAI駆動開発研修" : "AI-assisted development training"}</h3><p>${ja ? "大手シンクタンクのエンジニア約80名を対象とした3日間のClaude Code研修に講師として参画。AI駆動開発の基本操作、実装・テスト演習、技術的な質問対応を担当。" : "Participated as an instructor in a Claude Code program for approximately 80 engineers, supporting hands-on implementation, testing and technical questions."}</p></article>
           ${Object.entries(trainingCases).filter(([key]) => key !== "claudeTraining").map(([, item]) => item).map((item, index) => `<article class="training-case reveal"><span>0${index + 2}</span><h3>${item.title[lang]}</h3><p>${(item.topBody ?? item.body)[lang]}</p></article>`).join("\n          ")}
         </div>
@@ -1268,13 +1268,18 @@ function aboutSection(lang) {
     [ja ? "2025–現在" : "2025–Present", "AI / DX Consultant", ja ? "生成AI・DXコンサルティング、法人研修、BPR、業務改善、AI・業務自動化。" : "AI & DX consulting, corporate training, BPR, process improvement and intelligent automation."],
   ];
   return `<section class="section about-section" id="about"><div class="container">
-      <div class="about-grid"><div class="about-sticky reveal"><p class="eyebrow">04 — ABOUT</p><h2>${ja ? "業務と技術の間を<br>つなぐ。" : "Bridging Business<br>and Technology."}</h2><div class="signature"><strong>${ja ? "劉 政成" : "Masanari Ryu"}</strong><span>AI / DX Consultant<br>&amp; Corporate Trainer</span></div></div>
+      <div class="about-grid"><div class="about-sticky reveal"><p class="eyebrow">04 — ABOUT</p><h2>${ja ? phrases("業務と技術の｜間をつなぐ。") : "Bridging Business<br>and Technology."}</h2>${ja ? '<img class="about-photo" src="/profile-ryu.webp" width="640" height="630" loading="lazy" alt="劉 政成の顔写真">' : ""}<div class="signature"><strong>${ja ? "劉 政成" : "Masanari Ryu"}</strong><span>AI / DX Consultant<br>&amp; Corporate Trainer</span></div>${ja ? '<a class="about-secret" href="/secret">仕事以外の顔は、裏ページで →</a>' : ""}</div>
         <div class="about-body reveal">${paragraphs.map((paragraph) => `<p>${paragraph}</p>`).join("")}</div>
       </div>
       <details class="career-details"><summary>${ja ? "これまでの経歴を見る" : "View career history"}</summary><div class="timeline reveal">
         ${timeline.map(([time, title, body], index) => `<article${index === timeline.length - 1 ? ' class="current"' : ""}><time>${time}</time><div><h3>${title}</h3><p>${body}</p></div></article>`).join("\n        ")}
       </div></details>
     </div></section>`;
+}
+
+// 日本語の見出しを言葉の切れ目（｜）でだけ折り返す
+function phrases(text) {
+  return text.split("｜").map((part) => `<span class="phrase">${part}</span>`).join("");
 }
 
 function skillsSection(lang) {
@@ -1287,7 +1292,7 @@ function skillsSection(lang) {
     ["AI Development", "Claude Code · GitHub Copilot · Cursor"],
     ["Training / Content", "Training Design · Corporate Training · Hands-on Workshops · Demonstrations · Q&A · PowerPoint · Canva · e-Learning · Script Writing · Video Editing"],
   ];
-  return `<section class="section skills-section" id="skills"><div class="container"><div class="section-heading reveal"><p class="eyebrow">05 — SKILLS</p><h2>${ja ? "課題整理から実装、教育までを横断する。" : "A cross-functional toolkit<br>from analysis to adoption."}</h2></div><div class="skill-grid">
+  return `<section class="section skills-section" id="skills"><div class="container"><div class="section-heading reveal"><p class="eyebrow">05 — SKILLS</p><h2>${ja ? phrases("課題整理から｜実装、｜教育までを｜横断する。") : "A cross-functional toolkit<br>from analysis to adoption."}</h2></div><div class="skill-grid">
       ${skills.map(([title, body], index) => `<article class="skill-card reveal"><span>0${index + 1}</span><h3>${title}</h3><p>${body}</p></article>`).join("\n      ")}
     </div></div></section>`;
 }
@@ -1295,7 +1300,7 @@ function skillsSection(lang) {
 function contactSection(lang) {
   const ja = lang === "ja";
   return `<section class="contact-section" id="contact"><div class="container contact-grid">
-      <div class="contact-copy reveal"><p class="eyebrow">06 — CONTACT</p><h2>${ja ? "研修・AI活用・業務改善についてご相談ください。" : "Let's discuss your AI, DX or training project."}</h2><p>${ja ? "企業向けAI研修、生成AI・DX支援、業務改善、業務自動化、PoC開発、研修教材設計などのご相談を受け付けています。まだ具体的な要件が決まっていない段階でも構いません。" : "Available for corporate AI training, AI / DX consulting, business process transformation, automation, prototyping and training program development. Early-stage inquiries are welcome."}</p><div class="contact-note"><span aria-hidden="true">●</span><p><strong>${ja ? "対応領域" : "Available for"}</strong><br>Consulting / Implementation / Training</p></div></div>
+      <div class="contact-copy reveal"><p class="eyebrow">06 — CONTACT</p><h2>${ja ? phrases("研修・｜AI活用・｜業務改善に｜ついて｜ご相談｜ください。") : "Let's discuss your AI, DX or training project."}</h2><p>${ja ? "企業向けAI研修、生成AI・DX支援、業務改善、業務自動化、PoC開発、研修教材設計などのご相談を受け付けています。まだ具体的な要件が決まっていない段階でも構いません。" : "Available for corporate AI training, AI / DX consulting, business process transformation, automation, prototyping and training program development. Early-stage inquiries are welcome."}</p><div class="contact-note"><span aria-hidden="true">●</span><p><strong>${ja ? "対応領域" : "Available for"}</strong><br>Consulting / Implementation / Training</p></div></div>
       <form class="contact-form reveal" id="contact-form" novalidate><div class="field"><label for="name">${ja ? "氏名<span class=\"field-mark is-required\">必須</span>" : "Name"}</label><input id="name" name="name" type="text" autocomplete="name" required></div><div class="field"><label for="company">${ja ? "会社名<span class=\"field-mark\">任意</span>" : "Company"}</label><input id="company" name="company" type="text" autocomplete="organization"></div><div class="field"><label for="email">${ja ? "メールアドレス<span class=\"field-mark is-required\">必須</span>" : "Email"}</label><input id="email" name="email" type="email" autocomplete="email" required></div><div class="field"><label for="message">${ja ? "相談内容<span class=\"field-mark is-required\">必須</span>" : "Message"}</label><textarea id="message" name="message" rows="6" ${ja ? 'maxlength="8000" ' : ""}required></textarea></div><button class="button button-primary submit-button" type="submit">${ja ? "送信する" : "Send Message"}<b aria-hidden="true">↗</b></button>${ja ? '<p class="form-note">通常、数営業日以内を目安にご返信いたします。</p><p class="form-note">ご入力内容の取り扱いは、<a href="/privacy">プライバシーポリシー</a>をご確認ください。</p>' : ""}<p class="form-status" aria-live="polite"></p><p class="contact-direct">${ja ? "メールでも受け付けています：" : "Email us directly: "}<a href="mailto:contact@masanari-ryu.com">contact@masanari-ryu.com</a></p></form>
     </div></section>`;
 }
@@ -1318,17 +1323,22 @@ ${header(lang, path, pairPath)}
       <div class="container hero-grid">
         <div class="hero-copy reveal">
           <p class="eyebrow">BUSINESS × TECHNOLOGY × TRAINING</p>
-          <h1>${ja ? "複雑な業務を、構造化する。<br><em>AIを、実装可能な解決策に。</em>" : "Structure complex work.<br><em>Turn AI into practical solutions.</em>"}</h1>
+          <h1>${ja ? `複雑な業務を、構造化する。<br><em>${phrases("AIを、｜実装可能な｜解決策に。")}</em>` : "Structure complex work.<br><em>Turn AI into practical solutions.</em>"}</h1>
           <p class="hero-lead">${ja ? "業務の課題整理から、AI・システムの実装、研修による現場への定着まで。一つひとつの課題に合わせて伴走します。フリーランスの生成AI・DXコンサルタントとして、千葉・東京を中心に、全国オンラインで対応しています。" : "Generative AI and DX consulting, business process redesign, workflow automation, AI chatbot and RAG development, and hands-on corporate AI training. As a freelance consultant based near Chiba and Tokyo, I support organizations across Japan online."}</p>
           <div class="hero-actions"><a href="#services" class="button button-primary">${ja ? "サービスを見る" : "View Services"}<b aria-hidden="true">↘</b></a><a href="#contact" class="button button-secondary">${ja ? "お問い合わせ" : "Contact"}</a></div>
         </div>
         <figure class="hero-art"><img src="/portfolio-business.webp" width="1920" height="1080" alt="" aria-hidden="true"></figure>
+        ${ja ? `<dl class="hero-stats">
+          <div><dt>エンジニア向けClaude Code研修<br>（3日間・講師として参画）</dt><dd>約80<small>名</small></dd></div>
+          <div><dt>ITインフラ研修の<br>担当グループ満足度</dt><dd>90–98<small>%</small></dd></div>
+          <div><dt>内製化支援による<br>年間の外注費削減</dt><dd>約60<small>万円</small></dd></div>
+        </dl>` : ""}
       </div>
-      <div class="container hero-strip"><span>GENERATIVE AI</span><span>BPR</span><span>AUTOMATION</span><span>RAG</span><span>CORPORATE TRAINING</span></div>
+      ${ja ? "" : `<div class="container hero-strip"><span>GENERATIVE AI</span><span>BPR</span><span>AUTOMATION</span><span>RAG</span><span>CORPORATE TRAINING</span></div>`}
     </section>
 
     <section class="section" id="services"><div class="container">
-      <div class="section-heading reveal"><p class="eyebrow">01 — SERVICES</p><h2>${ja ? "構想だけで終わらせず、現場で使えるところまで。" : "From business needs to<br>solutions people can use."}</h2></div>
+      <div class="section-heading reveal"><p class="eyebrow">01 — SERVICES</p><h2>${ja ? phrases("構想だけで｜終わらせず、｜現場で｜使える｜ところまで。") : "From business needs to<br>solutions people can use."}</h2></div>
       <div class="service-grid">
         ${serviceCards(lang)}
       </div>
@@ -1487,7 +1497,7 @@ ${header(lang, page.path, pairPath)}
     </div></section>
     ${parentServiceSection(slug, lang)}
     ${faqSection(page, lang)}
-    <section class="service-contact"><div class="container service-contact-inner reveal"><div><p class="eyebrow">CONTACT</p><h2>${ja ? "研修・AI活用・業務改善についてご相談ください。" : "Let's discuss your AI, DX or training project."}</h2><p>${ja ? "まだ具体的な要件が決まっていない段階でも構いません。" : "Early-stage inquiries are welcome."}</p></div><a class="button button-primary" href="${home}#contact">${ja ? "お問い合わせへ" : "Contact"}<b aria-hidden="true">↗</b></a></div></section>
+    <section class="service-contact"><div class="container service-contact-inner reveal"><div><p class="eyebrow">CONTACT</p><h2>${ja ? phrases("研修・｜AI活用・｜業務改善に｜ついて｜ご相談｜ください。") : "Let's discuss your AI, DX or training project."}</h2><p>${ja ? "まだ具体的な要件が決まっていない段階でも構いません。" : "Early-stage inquiries are welcome."}</p></div><a class="button button-primary" href="${home}#contact">${ja ? "お問い合わせへ" : "Contact"}<b aria-hidden="true">↗</b></a></div></section>
   </main>
 ${footer(lang)}`;
 }

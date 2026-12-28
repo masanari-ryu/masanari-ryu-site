@@ -13,6 +13,7 @@
 | チャット、相談の転記、ランチャー | `dist/concierge.js`、`dist/concierge.css` |
 | オペレーター写真 | `dist/operator-photo.webp`（144px。元画像は `dist/operator-photo.png` で、配信しない） |
 | 裏ページ（`/secret`） | `dist/secret.html`、`dist/secret.css`、`dist/secret.js`（カウンター、掲示板、ハエたたき）、`dist/secret-games.js`（迷宮、レース）、`dist/secret-dialup.js`（開いたときの接続演出と音）、`dist/secret-*.webp` |
+| 劉政成の顔写真（日本語トップのABOUT） | `dist/profile-ryu.webp` |
 | 問い合わせフォームの送信と表示 | `dist/script.js` |
 | 日本語ページのMermaid図（コード、表示と操作） | `diagrams/*.mmd`、`dist/diagram.js`、`dist/diagram.css`。キャプションと代替テキストは `scripts/generate-pages.mjs` の `diagrams` |
 | サイトのページとフォームのHTML | `scripts/generate-pages.mjs` |
@@ -49,6 +50,8 @@ git diff --check
 - 前回の本番障害は `RESEND_API_KEY` の未設定で、HTTP 503 と `{"error":"unavailable"}` が返った。Sitesでシークレットを保存して、環境変数リビジョン7で再公開した。Chromeから短文とAIの相談要約・提案を含む4,000字の転記長文を送信し、両方のGmail受信と長文の全文を確認した。iPhone実機での再確認は未実施。
 
 - 裏ページは管理人の人柄を伝えるページ。「100の質問」の答えは劉本人の回答だけを載せる。2つのゲームと接続演出はオリジナルで、既存のゲームやOSの画面、名前、音源を写さない。接続演出の窓は、青を基調にした独自の配色。音は録音を使わず、モデムの通信手順にならって `modemSound` が計算する（約14秒）。接続演出は、音の自動再生が許されていれば自動で始まり、許されていなければ「接続する」で始まる。「次へ」「×」で飛ばし、「前へ」「キャンセル」で前のページ（なければ表のトップ）へ戻る。掲示板は「管理人」の名前とURLを拒否し、同じ送信元は30秒に1回・1日10回まで。書き込みの削除機能はない（D1で直接消す）。
+
+- 日本語トップの大見出しは `phrases()` の「｜」の位置でだけ折り返す。最初の画面の実績の数字は、本文にある実績と同じ値にそろえる。
 
 ## 本番設定と公開
 
