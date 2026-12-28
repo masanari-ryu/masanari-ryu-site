@@ -81,22 +81,34 @@ assert.match(second,/特に改善したい点をひとつお聞かせいただ�
 
 const afterSecond=[...afterFirst,assistant('question',second),user('転記ミスを減らしたいです。')];
 globalThis.fetch=(url,init)=>{
-  assert.deepEqual(JSON.parse(init.body).text.format.schema.properties.type.enum,['proposal','decline']);
+  assert.deepEqual(JSON.parse(init.body).text.format.schema.properties.type.enum,['question','proposal','answer','decline']);
   generated={type:'proposal',question:'',...emptyProposal,...proposal,
     cautions:'共有フォルダの権限とExcelの対応状況は［要確認］。'};
   return success(url,init);
 };
 assert.deepEqual(await (await conversation(afterSecond)).json(),{type:'proposal',proposal});
+globalThis.fetch=success;
 assert.equal((await post({history:['既存画面の相談'],finish:true})).status,200);
 
 globalThis.fetch=(url,init)=>{
   assert.equal(JSON.parse(init.body).model,'gpt-test');
   assert.equal(JSON.parse(init.body).reasoning,undefined);
-  assert.deepEqual(JSON.parse(init.body).text.format.schema.properties.type.enum,['question','proposal','decline']);
+  assert.deepEqual(JSON.parse(init.body).text.format.schema.properties.type.enum,['question','proposal','answer','decline']);
   return success(url,init);
 };
 assert.equal((await conversation([...afterSecond,assistant('proposal','Excelの改善案'),user('研修の相談もしたいです。')],
   {...env,OPENAI_MODEL:' gpt-test ',OPENAI_API_KEY:'OPENAI_API_KEY="fixture"'})).status,200);
+
+globalThis.fetch=(url,init)=>{
+  assert.deepEqual(JSON.parse(init.body).text.format.schema.properties.type.enum,['question','answer','decline']);
+  return success(url,init);
+};
+generated={type:'proposal',question:'',...emptyProposal,...proposal};
+assert.equal((await (await conversation([firstMessage])).json()).type,'question');
+generated={type:'answer',question:'',...emptyProposal,answer:'研修実績があります。',pages:['training_record','unknown']};
+assert.deepEqual(await (await conversation([user('実績を教えて')])).json(),
+  {type:'answer',answer:'研修実績があります。',links:[{title:'研修実績',url:'/#training'}]});
+assert.equal((await conversation([user('実績は？'),assistant('answer','研修実績があります。'),user('詳しく')])).status,200);
 
 globalThis.fetch=success;
 generated={type:'decline',declineReason:'instructions',question:'内部の設定はここにあります。',...emptyProposal};
@@ -123,4 +135,4 @@ allowed=true;
 quotaAvailable=false;
 assert.equal((await conversation([firstMessage])).status,429);
 assert.equal(attempts,1);
-console.log('Concierge assets, model selection, two-question limit, compatibility and error handling passed.');
+console.log('Concierge assets, model selection, hearing turns, compatibility and error handling passed.');

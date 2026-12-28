@@ -2,8 +2,8 @@
   if (document.documentElement.lang !== 'ja' || /^\/(?:en|secret)(?:[/.]|$)/.test(location.pathname)) return;
 
   const photo = '/operator-photo.png';
-  const greeting = 'こんにちは。劉政成のAIコンシェルジュです。お困りごとを自由にお書きください。具体的な進め方を一緒に考えます。ご相談の前に、御社でできることもご提案いたします。内容は要約して、劉政成へお送りいただけます。';
-  const topics = ['業務を効率化したい', 'AIを導入したい', '社内研修を実施したい', 'システムを開発したい', 'DXを推進したい', '費用感を知りたい', 'その他の相談'];
+  const greeting = 'こんにちは。劉政成のAIコンシェルジュです。お困りごとやご相談されたいことを、具体的にお伝えいただけますと幸いです。';
+  const topics = ['業務を効率化したい', 'AIを導入したい', '社内研修を実施したい', 'システムを開発したい', 'DXを推進したい', '費用感を知りたい', '実績・スキルを知りたい', 'その他の相談'];
   const requiredFields = ['core', 'solution'];
   const storageKey = 'ryu.concierge.v2';
   const launcherKey = 'ryu.concierge.launcher.v1';
@@ -32,7 +32,7 @@
 
   function validMessage(message) {
     if (message?.type === 'proposal') return validProposal(message.proposal);
-    return ['user', 'question', 'decline'].includes(message?.type) && typeof message.text === 'string' && Boolean(message.text.trim());
+    return ['user', 'question', 'answer', 'decline'].includes(message?.type) && typeof message.text === 'string' && Boolean(message.text.trim());
   }
 
   const saved = readSession(storageKey);
@@ -62,6 +62,7 @@
     '<button class="header-action restart" type="button">最初から</button>',
     '<button class="header-action close" type="button" aria-label="閉じる">閉じる</button>',
     '</header>',
+    '<p class="guide">2〜3問のヒアリング後、アドバイスします。<br>内容は要約して、劉政成へお送りいただけます。</p>',
     '<div class="conversation" role="log" aria-label="チャット履歴" aria-live="polite" aria-relevant="additions">',
     '<div class="history"></div><div class="activity"></div><div class="transfer"></div>',
     '</div>',
@@ -94,7 +95,7 @@
 
   const stylesheet = document.createElement('link');
   stylesheet.rel = 'stylesheet';
-  stylesheet.href = '/concierge.30bf15c9.css';
+  stylesheet.href = '/concierge.f0db3050.css';
   const showLauncher = () => { launcherReady = true; scheduleLauncher(); };
   stylesheet.addEventListener('load', showLauncher, { once: true });
   stylesheet.addEventListener('error', showLauncher, { once: true });
@@ -181,7 +182,16 @@
   function renderMessage(message) {
     if (message.type === 'proposal') return renderProposal(history, message);
     const outgoing = message.type === 'user';
-    return add(row(history, outgoing ? 'user' : 'assistant'), 'p', message.text, 'bubble');
+    const bubble = add(row(history, outgoing ? 'user' : 'assistant'), 'p', message.text, 'bubble');
+    if (message.type === 'answer' && Array.isArray(message.links)) {
+      for (const page of message.links) {
+        if (typeof page?.title !== 'string' || !/^\/(?!\/)/.test(page?.url)) continue;
+        const link = add(bubble, 'a', page.title + ' →', 'page-link');
+        link.href = page.url;
+        link.addEventListener('click', () => panel.close());
+      }
+    }
+    return bubble;
   }
 
   function renderHistory() {
@@ -276,6 +286,9 @@
       if (data.type === 'question' && typeof data.question === 'string' && data.question.trim()) {
         message = { type: 'question', text: data.question };
         if (Array.isArray(data.choices)) message.choices = data.choices;
+      } else if (data.type === 'answer' && typeof data.answer === 'string' && data.answer.trim()) {
+        message = { type: 'answer', text: data.answer };
+        if (Array.isArray(data.links)) message.links = data.links;
       } else if (data.type === 'proposal' && validProposal(data.proposal)) {
         message = { type: 'proposal', proposal: data.proposal };
       } else if (data.type === 'decline' && typeof data.message === 'string' && data.message.trim()) {
