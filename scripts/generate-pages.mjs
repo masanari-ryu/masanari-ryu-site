@@ -1951,7 +1951,7 @@ function privacyPage(lang) {
   ] : [
     ["Information collected", `${terms([
       ["Contact form", "Name, company (optional), email address and message"],
-      ["AI concierge (Japanese pages only)", "What you type or select, and the conversation up to that point"],
+      ["AI concierge", "What you type or select, and the conversation up to that point"],
       ["Usage limits and abuse prevention", "Records of IP address, browser type, email address and an anonymous identifier, converted into a form that cannot be turned back into the original values. Usage counts and times of submission"],
       ["Message board and game ranking (Japanese page only)", "The name, title, message and score you post (shown publicly on the page)"],
       ["Access to the site", "Communication and browsing records such as date and time, pages viewed, IP address, browser type and display speed"],
@@ -1966,7 +1966,7 @@ function privacyPage(lang) {
     ["Cookies and browser storage", `${terms([
       ["Cookie “ai_visitor”", "An anonymous identifier for counting daily use of the AI concierge. It expires after one day."],
       ["Cookie “nekko_counter_seen”", "Used on some pages to avoid counting the same visit twice. It expires after 30 minutes."],
-      ["Storage within the browser tab", "Keeps the AI concierge conversation, unfinished text and display state. It is cleared when you close the tab. The conversation can also be cleared with the “最初から” (Start over) button."],
+      ["Storage within the browser tab", "Keeps the AI concierge conversation, unfinished text and display state. It is cleared when you close the tab. The conversation can also be cleared with the “Start over” button."],
       ["Browser storage (local storage)", "Keeps your high score in the fly-swatting game inside your browser. There is no expiry, and it remains after you close the tab or browser. It is removed when you delete this site's data (cookies and site data) in your browser settings."],
     ])}<p>No cookies are set for advertising or behavioral tracking.</p>`],
     ["Retention and management", list(["Inquiry emails are kept for three years after the matter is closed and then deleted.", "AI concierge conversations are not stored in my database.", "Records kept for usage limits are deleted the next time the site is used on or after the following day.", "Communication with the site is encrypted.", "Names, email addresses and messages are kept out of the site's operation logs."])],
@@ -2091,8 +2091,8 @@ for (const [filename, contents] of outputs) {
 console.log(`Generated ${outputs.size} localized HTML and sitemap files.`);
 
 // AIコンシェルジュの「質問」で使うFAQ。ページと同じデータから作るので、ここに文面を書き写さない。
-const faqCategory = (key, label, slug) => {
-  const page = serviceRecord(slug).ja;
+const faqCategory = (key, label, slug, lang = "ja") => {
+  const page = serviceRecord(slug)[lang];
   return { key, label, links: [{ title: page.h1, url: page.path }], items: page.faqs.map(({ question, answer }) => ({ question, answer })) };
 };
 export const conciergeFaq = [
@@ -2108,5 +2108,21 @@ export const conciergeFaq = [
   {
     key: "pricing", label: "料金について", links: [{ title: pricingCopy.ja.h1, url: pricingCopy.ja.path }],
     items: pricingItems.map(([name, price, factor]) => ({ question: name, answer: `${price.replace(/<br>/g, "\n")}\n${pricingCopy.ja.factor}${factor}\n\n${pricingCopy.ja.lead}` })),
+  },
+];
+// 英語ページのコンシェルジュ用。並びは日本語とそろえる。
+export const conciergeFaqEn = [
+  faqCategory("consulting", "AI & DX Consulting", "consulting", "en"),
+  faqCategory("training", "Corporate AI & IT Training", "training", "en"),
+  faqCategory("bpr", "BPR & Process Improvement", "bpr", "en"),
+  faqCategory("poc", "AI & PoC Development", "poc", "en"),
+  faqCategory("dify", "Dify", "dify", "en"),
+  faqCategory("gas", "GAS & Google Workspace", "gas", "en"),
+  faqCategory("automation", "Business Automation", "n8n", "en"),
+  faqCategory("rag", "RAG Development", "rag", "en"),
+  faqCategory("claude_code", "Claude Code Training", "claude-code-training", "en"),
+  {
+    key: "pricing", label: "Pricing", links: [{ title: pricingCopy.en.h1, url: pricingCopy.en.path }],
+    items: pricingItemsEn.map(([name, price, factor]) => ({ question: name, answer: `${price.replace(/<br>/g, "\n")}\n${pricingCopy.en.factor}${factor}\n\n${pricingCopy.en.lead}` })),
   },
 ];

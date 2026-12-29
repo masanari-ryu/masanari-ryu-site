@@ -1,14 +1,23 @@
 (() => {
-  if (document.documentElement.lang !== 'ja' || /^\/(?:en|secret)(?:[/.]|$)/.test(location.pathname)) return;
+  if (/^\/secret(?:[/.]|$)/.test(location.pathname)) return;
+
+  // 画面の文言は t(日本語, 英語) で並べて書く。日本語を直したら英語も直す。
+  const english = document.documentElement.lang === 'en';
+  const t = (ja, en) => english ? en : ja;
 
   const photo = '/operator-photo.webp';
-  const greeting = 'こんにちは。劉政成のAIコンシェルジュです。ご希望の内容をお選びください。';
-  const topics = ['業務を効率化したい', 'AIを導入したい', '社内研修を実施したい', 'システムを開発したい', 'DXを推進したい', '費用感を知りたい', '実績・スキルを知りたい', 'その他の相談'];
+  const greeting = t('こんにちは。劉政成のAIコンシェルジュです。ご希望の内容をお選びください。', "Hello. I'm Masanari Ryu's AI concierge. How can I help you today?");
+  const topics = t(
+    ['業務を効率化したい', 'AIを導入したい', '社内研修を実施したい', 'システムを開発したい', 'DXを推進したい', '費用感を知りたい', '実績・スキルを知りたい', 'その他の相談'],
+    ['Make our work more efficient', 'Introduce AI', 'Run training for our staff', 'Develop a system', 'Move DX forward', 'Get an idea of costs', 'Learn about experience and skills', 'Something else'],
+  );
   // ビルド時に、サイトのページと同じFAQデータへ置き換える（scripts/build-worker.mjs）。
   const faqData = /*FAQ_DATA*/null;
-  const categories = faqData || [];
+  const faqDataEn = /*FAQ_DATA_EN*/null;
+  const categories = t(faqData, faqDataEn) || [];
   const requiredFields = ['core', 'solution'];
-  const storageKey = 'ryu.concierge.v2';
+  // 会話は言語ごとに分けて保持する。
+  const storageKey = t('ryu.concierge.v2', 'ryu.concierge.v2.en');
   const launcherKey = 'ryu.concierge.launcher.v2';
   const transferKey = 'ryu.contact.draft.v1';
   const inputLimit = 1200;
@@ -63,25 +72,25 @@
   shadow.innerHTML = [
     '<div class="launcher" hidden>',
     '<button class="launch" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="chat">',
-    '<img class="avatar launch-avatar" src="/operator-photo.webp" alt="" width="32" height="32"><span class="launch-label">ご相談はこちらへ</span></button>',
-    '<button class="launch-toggle launch-collapse" type="button" aria-label="右端にしまう">×</button>',
+    '<img class="avatar launch-avatar" src="/operator-photo.webp" alt="" width="32" height="32"><span class="launch-label">' + t('ご相談はこちらへ', 'Questions? Ask here') + '</span></button>',
+    '<button class="launch-toggle launch-collapse" type="button" aria-label="' + t('右端にしまう', 'Tuck away to the right edge') + '">×</button>',
     '</div>',
-    '<button class="peek" type="button" aria-label="AIコンシェルジュのボタンを表示する" hidden><span aria-hidden="true">‹</span></button>',
+    '<button class="peek" type="button" aria-label="' + t('AIコンシェルジュのボタンを表示する', 'Show the AI concierge button') + '" hidden><span aria-hidden="true">‹</span></button>',
     '<dialog class="chat" id="chat" aria-labelledby="chat-title">',
     '<header class="chat-header">',
     '<img class="avatar" src="/operator-photo.webp" alt="" width="40" height="40">',
-    '<div class="identity"><h2 id="chat-title" tabindex="-1">AIコンシェルジュ</h2><span>AIが自動で応答します</span></div>',
-    '<button class="header-action restart" type="button">最初から</button>',
-    '<button class="header-action close" type="button" aria-label="閉じる">閉じる</button>',
+    '<div class="identity"><h2 id="chat-title" tabindex="-1">' + t('AIコンシェルジュ', 'AI Concierge') + '</h2><span>' + t('AIが自動で応答します', 'Automated AI replies') + '</span></div>',
+    '<button class="header-action restart" type="button">' + t('最初から', 'Start over') + '</button>',
+    '<button class="header-action close" type="button" aria-label="' + t('閉じる', 'Close') + '">' + t('閉じる', 'Close') + '</button>',
     '</header>',
-    '<p class="guide">選択肢を選ぶか、自由にメッセージを入力してください。ご相談内容に合わせて、解決策をご提案します。<br>ご相談内容をAIが整理し、劉政成へ直接お問い合わせいただけます。</p>',
-    '<div class="conversation" role="log" aria-label="チャット履歴" aria-live="polite" aria-relevant="additions">',
+    '<p class="guide">' + t('選択肢を選ぶか、自由にメッセージを入力してください。ご相談内容に合わせて、解決策をご提案します。<br>ご相談内容をAIが整理し、劉政成へ直接お問い合わせいただけます。', 'Choose an option or type a message, and I will suggest a solution for your situation.<br>I can also organize what you tell me so you can send it directly to Masanari Ryu.') + '</p>',
+    '<div class="conversation" role="log" aria-label="' + t('チャット履歴', 'Chat history') + '" aria-live="polite" aria-relevant="additions">',
     '<div class="history"></div><div class="activity"></div><div class="transfer"></div>',
     '</div>',
     '<form class="composer">',
-    '<div class="input-shell"><textarea class="draft" id="concierge-message" rows="1" aria-label="メッセージを入力" placeholder="メッセージを入力してください" maxlength="1200"></textarea>',
-    '<button class="send" type="submit" aria-label="送信" disabled><span aria-hidden="true">↑</span></button></div>',
-    '<p class="privacy">入力内容はAIサービスに送信されます。個人情報・機密情報の入力はお控えください。<a href="/privacy">プライバシーポリシー</a></p>',
+    '<div class="input-shell"><textarea class="draft" id="concierge-message" rows="1" aria-label="' + t('メッセージを入力', 'Message') + '" placeholder="' + t('メッセージを入力してください', 'Type your message') + '" maxlength="1200"></textarea>',
+    '<button class="send" type="submit" aria-label="' + t('送信', 'Send') + '" disabled><span aria-hidden="true">↑</span></button></div>',
+    '<p class="privacy">' + t('入力内容はAIサービスに送信されます。個人情報・機密情報の入力はお控えください。<a href="/privacy">プライバシーポリシー</a>', 'What you type is sent to an AI service. Please do not enter personal or confidential information. <a href="/en/privacy">Privacy Policy</a>') + '</p>',
     '</form>',
     '</dialog>',
   ].join('');
@@ -141,10 +150,10 @@
   }
 
   function proposalParagraphs(proposal) {
-    const paragraphs = [proposal.core, proposal.solution, proposal.firstStep, [proposal.cautions, proposal.alternative].filter(Boolean).join('')];
+    const paragraphs = [proposal.core, proposal.solution, proposal.firstStep, [proposal.cautions, proposal.alternative].filter(Boolean).join(t('', ' '))];
     return paragraphs.map(text => text
       .replace(/[\[［【]?要確認[\]］】]?(?:です)?/g, 'ご確認が必要です')
-      .replace(/\s*\n+\s*/g, '')
+      .replace(/\s*\n+\s*/g, t('', ' '))
       .trim()).filter(Boolean);
   }
 
@@ -181,10 +190,10 @@
     const copy = add(card, 'div', '', 'proposal-copy');
     for (const paragraph of proposalParagraphs(proposal)) add(copy, 'p', paragraph);
     const actions = add(card, 'div', '', 'card-actions');
-    add(actions, 'p', '内容を確認・修正してから送信できます。');
-    button(actions, '劉政成に直接相談する', reviewConsultation, 'primary consult');
-    add(actions, 'span', 'ご相談・お見積もりは無料です', 'free');
-    const followup = add(actions, 'a', 'もう少しAIに相談する', 'text-link');
+    add(actions, 'p', t('内容を確認・修正してから送信できます。', 'You can review and edit the content before sending.'));
+    button(actions, t('劉政成に直接相談する', 'Contact Masanari directly'), reviewConsultation, 'primary consult');
+    add(actions, 'span', t('ご相談・お見積もりは無料です', 'Consultations and estimates are free'), 'free');
+    const followup = add(actions, 'a', t('もう少しAIに相談する', 'Keep talking with the AI'), 'text-link');
     followup.href = '#concierge-message';
     followup.addEventListener('click', event => { event.preventDefault(); draft.focus(); });
     return card;
@@ -216,7 +225,7 @@
   async function pause(ms) {
     const pending = new AbortController();
     request = pending;
-    renderActivity(null, '返事を用意しています');
+    renderActivity(null, t('返事を用意しています', 'Preparing a reply'));
     await wait(ms);
     if (request !== pending) return false;
     request = null;
@@ -299,40 +308,40 @@
       const controls = add(box, 'div', '', 'menu-nav');
       for (const [text, handler] of items) button(controls, text, handler, 'text-link');
     };
-    const toConsult = ['具体的な相談をする', () => openMenu('consult')];
+    const toConsult = [t('具体的な相談をする', 'Discuss a specific need'), () => openMenu('consult')];
     if (menu === 'start') {
-      const chips = group('ご希望の内容');
-      button(chips, 'サービスについて質問したい', () => openMenu('categories'), 'chip');
-      button(chips, '具体的な相談をしたい', () => openMenu('consult'), 'chip');
-      if (messages.length) nav(['戻る', closeMenu]);
+      const chips = group(t('ご希望の内容', 'What you would like to do'));
+      button(chips, t('サービスについて質問したい', 'Ask about services'), () => openMenu('categories'), 'chip');
+      button(chips, t('具体的な相談をしたい', 'Discuss a specific need'), () => openMenu('consult'), 'chip');
+      if (messages.length) nav([t('戻る', 'Back'), closeMenu]);
     } else if (menu === 'categories') {
-      say('ご質問の内容をお選びください。');
-      const chips = group('質問のカテゴリ');
+      say(t('ご質問の内容をお選びください。', 'What would you like to ask about?'));
+      const chips = group(t('質問のカテゴリ', 'Question categories'));
       for (const category of categories) button(chips, category.label, () => openMenu('faq:' + category.key), 'chip');
-      button(chips, 'その他の質問', () => openMenu('other'), 'chip');
-      nav(['戻る', messages.length ? closeMenu : () => openMenu('start')], toConsult);
+      button(chips, t('その他の質問', 'Other questions'), () => openMenu('other'), 'chip');
+      nav([t('戻る', 'Back'), messages.length ? closeMenu : () => openMenu('start')], toConsult);
     } else if (current) {
-      say(current.label.replace(/について$/, '') + 'について、知りたい項目をお選びください。自由に入力してもかまいません。');
-      const list = group(current.label.replace(/について$/, '') + 'についての質問', 'faq-list');
+      say(t(current.label.replace(/について$/, '') + 'について、知りたい項目をお選びください。自由に入力してもかまいません。', current.label + ': choose what you would like to know, or type your own question.'));
+      const list = group(t(current.label.replace(/について$/, '') + 'についての質問', 'Questions about ' + current.label), 'faq-list');
       for (const item of current.items) button(list, item.question, () => chooseFaq(current, item), 'chip faq');
-      nav(['戻る', () => openMenu('categories')], toConsult);
+      nav([t('戻る', 'Back'), () => openMenu('categories')], toConsult);
     } else if (menu === 'other') {
-      say('ご質問を入力欄にご記入ください。');
-      nav(['戻る', () => openMenu('categories')], toConsult);
+      say(t('ご質問を入力欄にご記入ください。', 'Please type your question in the box below.'));
+      nav([t('戻る', 'Back'), () => openMenu('categories')], toConsult);
     } else if (menu === 'consult') {
-      say('お困りのことをお気軽にお聞かせください。');
-      const chips = group('相談の例');
+      say(t('お困りのことをお気軽にお聞かせください。', 'What would you like help with? Feel free to describe it in your own words.'));
+      const chips = group(t('相談の例', 'Example topics'));
       for (const topic of topics) button(chips, topic, () => submit(topic, false), 'chip');
-      nav(['戻る', messages.length ? closeMenu : () => openMenu('start')]);
+      nav([t('戻る', 'Back'), messages.length ? closeMenu : () => openMenu('start')]);
     } else if (mode !== 'question') {
-      if (['question', 'answer'].includes(last.type)) nav(['サービスについて質問する', () => openMenu('categories')]);
+      if (['question', 'answer'].includes(last.type)) nav([t('サービスについて質問する', 'Ask about services'), () => openMenu('categories')]);
       else box.remove();
     } else {
-      const chips = group('次の操作');
+      const chips = group(t('次の操作', 'Next steps'));
       const asked = categories.find(category => category.key === last.faq);
-      if (asked) button(chips, '同じカテゴリの質問', () => openMenu('faq:' + asked.key), 'chip');
-      button(chips, '別の質問を見る', () => openMenu('categories'), 'chip');
-      button(chips, '具体的な相談をする', () => openMenu('consult'), 'chip consult-start');
+      if (asked) button(chips, t('同じカテゴリの質問', 'More in this category'), () => openMenu('faq:' + asked.key), 'chip');
+      button(chips, t('別の質問を見る', 'See other questions'), () => openMenu('categories'), 'chip');
+      button(chips, t('具体的な相談をする', 'Discuss a specific need'), () => openMenu('consult'), 'chip consult-start');
     }
   }
 
@@ -342,9 +351,9 @@
     const last = messages.at(-1);
     if (!last || ['user', 'proposal', 'decline'].includes(last.type)) return;
     const asked = messages.findLast(message => message.type === 'user')?.text;
-    if (!messages.some(message => message.type === 'proposal') && !/直接.{0,4}相談|劉.{0,8}相談/.test(asked)) return;
+    if (!messages.some(message => message.type === 'proposal') && !/直接.{0,4}相談|劉.{0,8}相談|\b(?:contact|talk|speak|consult|meet)\b.{0,24}\b(?:directly|masanari|ryu|him|person)\b/i.test(asked)) return;
     const box = add(history, 'div', '', 'consult-again');
-    button(box, '劉政成に直接相談する', reviewConsultation, 'primary consult');
+    button(box, t('劉政成に直接相談する', 'Contact Masanari directly'), reviewConsultation, 'primary consult');
   }
 
   function renderChoices() {
@@ -354,13 +363,13 @@
     const last = messages.at(-1);
     if (menu || last?.type !== 'question' || !Array.isArray(last.choices)) return;
     const chips = add(history, 'div', '', 'chips choices');
-    chips.setAttribute('aria-label', '回答の選択肢');
+    chips.setAttribute('aria-label', t('回答の選択肢', 'Answer choices'));
     for (const choice of last.choices) {
       if (typeof choice === 'string' && choice.trim()) button(chips, choice, () => submit(choice, false), 'chip');
     }
   }
 
-  function renderActivity(responseStart, label = 'AIが回答を作成しています') {
+  function renderActivity(responseStart, label = t('AIが回答を作成しています', 'The AI is preparing a reply')) {
     activity.replaceChildren();
     if (request) {
       const typing = add(row(activity, 'assistant'), 'div', '', 'bubble typing');
@@ -371,17 +380,17 @@
     } else if (problem) {
       const box = add(row(activity, 'assistant'), 'div', '', 'notice');
       const message = {
-        daily: '本日のAIへの問い合わせ回数の上限に達しました。よくあるご質問は引き続きご覧いただけます。ご相談は、お問い合わせフォームからお送りください。',
-        limit: '現在、利用回数が上限に達しています。時間をおいてお試しいただくか、フォームからご相談ください。',
-        interrupted: '直前の相談への回答を受け取れませんでした。入力した内容は履歴に残っています。',
-        failed: '現在、AIの回答を取得できません。入力した内容は履歴に残っています。',
+        daily: t('本日のAIへの問い合わせ回数の上限に達しました。よくあるご質問は引き続きご覧いただけます。ご相談は、お問い合わせフォームからお送りください。', "You have reached today's limit for AI replies. You can still read the frequently asked questions. For anything else, please use the contact form."),
+        limit: t('現在、利用回数が上限に達しています。時間をおいてお試しいただくか、フォームからご相談ください。', 'The service is busy right now. Please try again later or use the contact form.'),
+        interrupted: t('直前の相談への回答を受け取れませんでした。入力した内容は履歴に残っています。', 'The reply to your last message did not arrive. What you typed is still in the history.'),
+        failed: t('現在、AIの回答を取得できません。入力した内容は履歴に残っています。', 'The AI cannot reply right now. What you typed is still in the history.'),
       };
       add(box, 'p', message[problem]);
       const controls = add(box, 'div', '', 'inline-actions');
-      if (problem === 'daily') button(controls, 'お問い合わせフォームへ', reviewUnanswered, 'primary');
-      else button(controls, 'もう一度試す', requestAnswer, 'text-link');
-      if (problem === 'daily') button(controls, 'よくあるご質問を見る', () => openMenu('categories'), 'text-link');
-      else button(controls, 'お問い合わせフォームへ', reviewUnanswered, 'text-link');
+      if (problem === 'daily') button(controls, t('お問い合わせフォームへ', 'Go to the contact form'), reviewUnanswered, 'primary');
+      else button(controls, t('もう一度試す', 'Try again'), requestAnswer, 'text-link');
+      if (problem === 'daily') button(controls, t('よくあるご質問を見る', 'See frequently asked questions'), () => openMenu('categories'), 'text-link');
+      else button(controls, t('お問い合わせフォームへ', 'Go to the contact form'), reviewUnanswered, 'text-link');
     }
     syncComposer();
     if (responseStart) scrollToResponse(responseStart);
@@ -424,7 +433,7 @@
       const response = await fetch('/api/concierge', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ version: 2, ...(mode === 'question' ? { mode } : {}), messages: messages.slice(-contextLimit).map(toRequestMessage) }),
+        body: JSON.stringify({ version: 2, ...(english ? { lang: 'en' } : {}), ...(mode === 'question' ? { mode } : {}), messages: messages.slice(-contextLimit).map(toRequestMessage) }),
         signal: pending.signal,
       });
       await thought;
@@ -494,8 +503,8 @@
 
   // 会話が提案より先に進んでいたら、要約と提案の両方を最新の会話から作り直して転記する。
   function transferText(summary, proposal) {
-    const advice = proposal ? '\n\nAIの提案\n' + proposalParagraphs(proposal).join('\n\n') : '';
-    return '相談の要約\n' + summary + advice;
+    const advice = proposal ? t('\n\nAIの提案\n', '\n\nAI suggestion\n') + proposalParagraphs(proposal).join('\n\n') : '';
+    return t('相談の要約\n', 'Summary\n') + summary + advice;
   }
 
   // 見ただけのFAQは相談内容ではないので、要約や転記には含めない。
@@ -515,7 +524,7 @@
     if (messages.length < contextLimit) return messages.map(toRequestMessage);
     const recent = messages.slice(2 - contextLimit);
     const earlier = spoken(0, messages.length - recent.length);
-    const head = ('以前の発言（後の発言で変わった条件は後を優先）\n' + earlier.join('\n')).slice(0, inputLimit);
+    const head = (t('以前の発言（後の発言で変わった条件は後を優先）\n', 'Earlier messages (later messages take priority where conditions changed)\n') + earlier.join('\n')).slice(0, inputLimit);
     return [{ role: 'user', type: 'message', text: head }, ...recent.map(toRequestMessage)];
   }
 
@@ -534,9 +543,10 @@
     const timeout = setTimeout(() => pending.abort(), 42000);
     const body = JSON.stringify({
       version: 2,
+      ...(english ? { lang: 'en' } : {}),
       finish: true,
       messages: [...finalContext(),
-        { role: 'user', type: 'message', text: 'ここまでの会話を踏まえて、相談内容の要約と提案をまとめてください。' }],
+        { role: 'user', type: 'message', text: t('ここまでの会話を踏まえて、相談内容の要約と提案をまとめてください。', 'Based on the conversation so far, please put together a summary of my inquiry and a proposal.') }],
     });
     const post = () => fetch('/api/concierge', { method: 'POST', headers: { 'content-type': 'application/json' }, body, signal: pending.signal });
     let proposal;
@@ -564,47 +574,47 @@
       review(transferText(proposal.summary?.trim() || latestSummary(), proposal));
     } else {
       review(transferText(latestSummary()), daily
-        ? '本日のAIの利用回数が上限に達したため、要約のみを表示しています。変更前の条件が残っていないかご確認のうえ、このまま転記いただけます。'
-        : '最新の提案を作成できなかったため、要約のみを表示しています。変更前の条件が残っていないかご確認ください。もう一度ボタンを押すと作り直せます。');
+        ? t('本日のAIの利用回数が上限に達したため、要約のみを表示しています。変更前の条件が残っていないかご確認のうえ、このまま転記いただけます。', "Today's AI limit has been reached, so only a summary is shown. Please check that no outdated conditions remain. You can still copy it to the form.")
+        : t('最新の提案を作成できなかったため、要約のみを表示しています。変更前の条件が残っていないかご確認ください。もう一度ボタンを押すと作り直せます。', 'The latest proposal could not be created, so only a summary is shown. Please check that no outdated conditions remain. Press the button again to retry.'));
     }
   }
 
   function reviewUnanswered() {
-    review('相談内容\n' + spoken().slice(-5).join('\n\n'));
+    review(t('相談内容\n', 'Inquiry\n') + spoken().slice(-5).join('\n\n'));
   }
 
   function review(text, notice = '') {
     transfer.replaceChildren();
     const section = add(transfer, 'section', '', 'review');
-    const heading = add(section, 'h3', 'フォームへ転記する内容');
+    const heading = add(section, 'h3', t('フォームへ転記する内容', 'Text to copy to the form'));
     heading.tabIndex = -1;
     const box = add(section, 'textarea', '', 'review-text');
     box.maxLength = 8000;
     box.rows = 6;
     box.value = text;
-    box.setAttribute('aria-label', 'フォームへ転記する相談内容');
-    add(section, 'p', '内容を編集できます。転記後にフォームで送信してください。', 'review-note');
+    box.setAttribute('aria-label', t('フォームへ転記する相談内容', 'Inquiry text to copy to the form'));
+    add(section, 'p', t('内容を編集できます。転記後にフォームで送信してください。', 'You can edit this text. After copying, send it from the form.'), 'review-note');
     const label = add(section, 'label', '', 'consent');
     const agree = add(label, 'input');
     agree.type = 'checkbox';
-    label.append(' この内容をお問い合わせフォームに転記することに同意します。');
+    label.append(t(' この内容をお問い合わせフォームに転記することに同意します。', ' I agree to copy this text to the contact form.'));
     const alert = add(section, 'p', notice, 'review-alert');
     alert.setAttribute('role', 'status');
     const controls = add(section, 'div', '', 'inline-actions');
-    const apply = button(controls, '同意して転記する', () => {
+    const apply = button(controls, t('同意して転記する', 'Agree and copy'), () => {
       const value = box.value.trim();
       if (!agree.checked || !value) return;
       if (contactField) {
         if (!appendToContact(value)) {
-          alert.textContent = '入力済みの内容と合わせると上限を超えます。文章を短くしてください。';
+          alert.textContent = t('入力済みの内容と合わせると上限を超えます。文章を短くしてください。', 'Together with the text already in the form, this exceeds the limit. Please shorten it.');
           return;
         }
         transfer.replaceChildren();
         panel.close();
       } else if (saveSession(transferKey, { text: value, until: Date.now() + 120000 })) {
-        location.assign('/#contact');
+        location.assign(t('/#contact', '/en/#contact'));
       } else {
-        alert.textContent = '転記できませんでした。内容をコピーして、お問い合わせフォームの相談内容欄に貼り付けてください。';
+        alert.textContent = t('転記できませんでした。内容をコピーして、お問い合わせフォームの相談内容欄に貼り付けてください。', 'The text could not be copied. Please copy it yourself and paste it into the message box of the contact form.');
       }
     }, 'primary');
     apply.disabled = true;
@@ -614,7 +624,7 @@
       apply.disabled = true;
       alert.textContent = '';
     });
-    button(controls, 'チャットに戻る', () => { transfer.replaceChildren(); draft.focus(); }, 'text-link');
+    button(controls, t('チャットに戻る', 'Back to chat'), () => { transfer.replaceChildren(); draft.focus(); }, 'text-link');
     heading.focus({ preventScroll: true });
     scrollLatest();
   }
@@ -715,12 +725,12 @@
   const disarmRestart = () => {
     clearTimeout(restartTimer);
     restartTimer = 0;
-    restartButton.textContent = '最初から';
+    restartButton.textContent = t('最初から', 'Start over');
   };
   // 会話があるときは、もう一度押すまで消さない。
   restartButton.addEventListener('click', () => {
     if (messages.length && !restartTimer) {
-      restartButton.textContent = '消去する？';
+      restartButton.textContent = t('消去する？', 'Clear chat?');
       restartTimer = setTimeout(disarmRestart, 4000);
       return;
     }

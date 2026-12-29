@@ -6,11 +6,11 @@ let activePages=0;
 for(const path of await readdir('dist',{recursive:true})){
   if(!path.endsWith('.html'))continue;
   const html=await readFile('dist/'+path,'utf8');
-  const active=!/^(en\/|secret)/.test(path);
+  const active=!/^secret/.test(path);
   assert.equal(html.match(/src="\/concierge\.[a-f0-9]{8}\.js"/g)?.length||0,Number(active),path);
   activePages+=Number(active);
 }
-assert.equal(activePages,18);
+assert.equal(activePages,36);
 const origin='https://masanari-ryu.com';
 const url=origin+'/api/concierge';
 const photo=await worker.fetch(new Request(origin+'/operator-photo.webp'),{},{});
@@ -168,7 +168,36 @@ for(const category of conciergeFaq){
   const page=await readFile(`dist${category.links[0].url}/index.html`,'utf8');
   for(const {question,answer} of category.items)assert.ok(page.includes(`<h3>${question}</h3><p>${answer}</p>`),question);
 }
+const conciergeFaqEn=JSON.parse(built.match(/const faqDataEn = (\[.*\]);$/m)[1]);
+assert.deepEqual(conciergeFaqEn.map(category=>[category.key,category.items.length]),conciergeFaq.map(category=>[category.key,category.items.length]));
+assert.doesNotMatch(JSON.stringify(conciergeFaqEn),/undefined|[ぁ-んァ-ヶ一-龥]/);
+for(const category of conciergeFaqEn)assert.ok(category.links[0].url.startsWith('/en/'),category.key);
+// 画面の文言に、英訳のない日本語を残さない（t(日本語, 英語) で書く）。
+for(const line of (await readFile('dist/concierge.js','utf8')).split('\n')){
+  if(/[ぁ-んァ-ヶ一-龥]/.test(line)&&!/^\s*\/\/|\bt\(|要確認|\.test\(asked\)|^\s*\['業務を/.test(line))assert.fail('英訳のない文言: '+line.trim());
+}
 allowed=true;quotaAvailable=true;
+// 英語ページからは、英語の指示・FAQ・質問・リンクを使う。
+{
+  const ask=(messages,extra={})=>post({version:2,lang:'en',messages,...extra});
+  let instructions='';
+  const capture=(url,init)=>{instructions=JSON.parse(init.body).instructions;return success(url,init)};
+  globalThis.fetch=capture;
+  generated={type:'answer',question:'',...emptyProposal,answer:'Yes.\nIt is possible.',pages:['pricing','claude_code']};
+  assert.deepEqual(await (await ask([user('Is it possible?')],{mode:'question'})).json(),{type:'answer',answer:'Yes. It is possible.',links:[{title:'Pricing guide',url:'/en/pricing'},{title:'Claude Code Training',url:'/en/services/claude-code-training'}]});
+  assert.ok(instructions.includes(conciergeFaqEn[0].items[0].question));
+  assert.doesNotMatch(instructions,/[ぁ-んァ-ヶ一-龥]/);
+  generated={type:'question',question:'How many people are there?',choices:['a','b'],...emptyProposal};
+  const next=await (await ask([user('We want to use AI.')])).json();
+  assert.equal(next.question,'Which part of your work is this about?');
+  assert.equal(next.choices.at(-1),'Not sure');
+  assert.doesNotMatch(instructions,/[ぁ-んァ-ヶ一-龥]/);
+  generated={type:'proposal',question:'',...emptyProposal,core:'Use Power Query.',solution:'Load the files.'};
+  assert.equal((await (await ask([user('Please summarize.')],{finish:true})).json()).type,'proposal');
+  assert.doesNotMatch(instructions,/[ぁ-んァ-ヶ一-龥]/);
+  generated={type:'decline',declineReason:'off_topic',question:'',...emptyProposal};
+  assert.match((await (await ask([user('Who wins tonight?')])).json()).message,/^This desk handles/);
+}
 generated={type:'answer',question:'',...emptyProposal,answer:'可能です。',pages:['bpr']};
 for(const [mode,expected] of [['question',true],[undefined,false]]){
   let instructions='';
