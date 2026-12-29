@@ -37,7 +37,9 @@ with sync_playwright() as p:
             # 縦長はスマートフォンで文字が小さくならないよう、余白を詰める。
             tight = {'padding': 8, 'nodeSpacing': 12, 'diagramPadding': 4} if variant == 'tall' else {}
             dense = {'nodeSpacing': 8 if tight else 14, 'rankSpacing': 22 if tight else 18, 'padding': 8} if source.stem == 'bpr' else {}
-            page.evaluate('config => mermaid.initialize(config)', {**CONFIG, 'flowchart': {**CONFIG['flowchart'], **tight, **dense}})
+            # 英語は、閲覧環境で文字幅が変わって枠からはみ出さないよう Arial にする（Linuxでは同じ幅の Liberation Sans で描かれる）。
+            theme = {**CONFIG['themeVariables'], 'fontFamily': 'Arial,"Liberation Sans",Helvetica,sans-serif'} if prefix else CONFIG['themeVariables']
+            page.evaluate('config => mermaid.initialize(config)', {**CONFIG, 'themeVariables': theme, 'flowchart': {**CONFIG['flowchart'], **tight, **dense}})
             direction, inner = layouts.get(source.stem, layouts['default'])
             # 「%%wide:」「%%tall:」で始まる行は、その向きのときだけ使う。
             other = 'tall' if variant == 'wide' else 'wide'
