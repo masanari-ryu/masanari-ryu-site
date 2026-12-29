@@ -1,0 +1,12 @@
+flowchart LR
+  user(["`**User**
+Inquiry`"]) --> app
+  subgraph app["Self-managed chatbot"]
+    direction __SUB__
+    cls["Input classification"] --> route{"Conditional<br>routing"}
+    route --> rule["Rule-based response"]
+    route --> llm["AI response"]:::key
+    rule --> guide["`**Guidance**
+To the right destination`"]
+    llm --> guide
+  end

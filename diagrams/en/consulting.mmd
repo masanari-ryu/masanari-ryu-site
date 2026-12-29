@@ -1,0 +1,27 @@
+flowchart LR
+  subgraph s1["1. Understand the current state"]
+    direction __SUB__
+    a1["`**On-site interviews**
+Pain points and real tasks`"] --> a2["`**Workflow review**
+Steps, tools, people`"] --> a3["`**Prioritize**
+Impact vs. feasibility`"]
+  end
+  subgraph s2["2. Test small"]
+    direction __SUB__
+    b1["`**Test a limited scope**
+Start with one workflow`"]:::key --> b2{"Fits real<br>operations?"}
+    b2 -->|Yes| b3["`**Decide what to expand**
+Only what fits`"]:::key
+    b2 -->|No| b4["`**Revise the plan**
+Change target or method`"]
+    b4 -.->|retest| b1
+  end
+  subgraph s3["3. Roll out and take root"]
+    direction __SUB__
+    c0["`**Rollout and operations**
+Set access and steps`"] --> c1["`**Training and rules**
+Build into daily work`"] --> c2["`**Review usage**
+Fix why it goes unused`"] --> c3["`**Run in-house**
+Keep improving`"]:::key
+  end
+  s1 --> s2 -->|if it fits| s3

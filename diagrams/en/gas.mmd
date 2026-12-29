@@ -1,0 +1,17 @@
+flowchart LR
+  subgraph ws["All within Google Workspace (request handling example)"]
+    form["`**Google Forms**
+Receives requests`"] -->|auto-recorded| sheet[("`**Google Sheets**
+Request ledger`")]
+    sheet -->|on submit / every morning| gas["`**Google Apps Script**
+Transfer, totals, documents`"]:::key
+    gas --> sum["`**Summary sheet**
+By department and month`"]
+    gas --> drive["`**Google Drive**
+Documents saved as PDF`"]
+%%wide:    gas --> mail["`**Gmail**
+%%tall:    gas ----> mail["`**Gmail**
+Notifies the person in charge`"]
+  end
+  mail --> b(["`**Person in charge**
+Reviews the request`"])

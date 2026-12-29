@@ -1,0 +1,32 @@
+flowchart LR
+  subgraph before["Before (order handling example)"]
+    direction __SUB__
+    mail["Email"] --> xa["`**Person A's sheet**
+orders_latest.xlsx`"]
+    tel["Phone"] --> paper["Paper notes"]
+    fax["FAX"] --> xb["`**Person B's sheet**
+orders_latest(2).xlsx`"]
+    paper -->|copied| xa
+    paper -->|copied| xb
+    xa <-.->|Which is latest?| xb
+    xa -->|typed in| sys["`**Core system**
+Some double entries`"]
+    xb -->|typed in| sys
+    sys --> check["`**Checked by eye**
+Depends on one person`"]
+    check -.->|returned| xa
+    check -.->|asked again| tel
+  end
+  subgraph after["After"]
+    direction __SUB__
+    b1["`**One entry point**
+Shared form`"]:::key --> b2[("`**Order ledger**
+Entered once`")]:::key --> b3["`**Automatic checks**
+Amount, part no., duplicates`"]:::key --> b4{"Any<br>exception?"}
+    b4 -->|Yes| b6["`**Staff decide**
+Criteria documented`"]
+    b4 -->|No| b5["`**Auto-registration**
+To the core system`"]:::key
+    b6 --> b5
+  end
+  before ~~~ after

@@ -1,0 +1,21 @@
+flowchart LR
+  subgraph make["Build a prototype"]
+    direction __SUB__
+    a["`**Define test items**
+Set pass criteria first`"] --> b["`**Narrow the scope**
+One team, one document type`"] --> c["`**Build the minimum**
+Something you can try`"]:::key --> d["`**Test with real questions**
+Accuracy and sources`"]
+  end
+  subgraph judge["Decide"]
+    direction __SUB__
+    e{"Meets the<br>criteria?"} -->|Yes| f["`**Move to rollout**
+Expand the scope`"]:::key
+    e -->|No| i{"Fixable?"}
+    i -->|Yes| g["`**Fix the cause**
+Documents or settings`"]
+    g -.->|retest| e
+    i -->|No| h["`**Stop**
+Decide early`"]
+  end
+  make --> judge

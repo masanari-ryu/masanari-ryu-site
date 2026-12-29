@@ -191,7 +191,7 @@ const pages = {
       topics: [
         "Generative AI Use (ChatGPT / Claude / Gemini / Microsoft 365 Copilot)",
         "Dify Hands-on Workshops",
-        "Claude Code / AI Coding",
+        { text: "Claude Code / AI Coding", href: "/en/services/claude-code-training" },
         "Workflow Automation with n8n and Make",
         "Google Workspace / Google Apps Script",
         "AI Literacy & Prompt Design",
@@ -268,15 +268,46 @@ const pages = {
       title: "Dify Implementation Support & Corporate Training | Generative AI Apps | Masanari Ryu",
       h1: "Dify Implementation Support & Training",
       description: "Support for designing and building Dify chatbots, workflows and RAG applications, together with corporate hands-on training. In an existing Dify workshop, alternative access procedures and account setup guidance helped every participant complete the exercise.",
+      intro: [
+        "Dify is a tool for building generative AI applications with almost no code. Chatbots, AI workflows and RAG systems that refer to internal documents can all be assembled on screen.",
+        "Trying the tool is not the difficult part. The real question is which of your workflows it should support, and how. If it is never connected to actual work, it goes unused no matter how well people learn the interface.",
+        "I start by listening to how your teams work, then cover everything from deciding what to build with Dify to implementation and internal rollout.",
+      ],
       tags: ["Dify", "Chatbot", "Workflow", "RAG"],
       related: ["difyTraining", "hqTraining", "enablement"],
       topicEyebrow: "SCOPE",
       topicHeading: "What I Support",
       topics: [
-        "Dify chatbot design and implementation",
-        "Workflow design based on actual operations",
-        "RAG applications using internal documents",
-        "Corporate Dify hands-on training",
+        {
+          title: "Business interviews and use-case selection",
+          description: "We separate the work Dify should handle from the decisions people should keep. Work that does not suit AI is not forced onto it.",
+        },
+        {
+          title: "Chatbot and AI workflow development",
+          description: "I build flows for inquiries, internal FAQs and routine work, combining rule-based branching and AI to balance accuracy and cost.",
+        },
+        {
+          title: "Internal knowledge access with RAG",
+          description: "Your internal documents are loaded so that the system can answer while showing its sources.",
+        },
+        {
+          title: "Hands-on Dify training",
+          description: "Participants learn by operating the tool themselves. Every session includes hands-on time, not only lectures and demonstrations.",
+        },
+      ],
+      faqs: [
+        {
+          question: "Can employees who have never used Dify attend?",
+          answer: "Yes. No prior knowledge is required. Alternative procedures are prepared because some participants may run into trouble during setup. The goal is for everyone to complete the exercises.",
+        },
+        {
+          question: "Can we keep running what you build in Dify ourselves?",
+          answer: "That is the premise of the design. If a system is simply handed over, it stops being useful as soon as a change is needed. I document the intent behind the structure and, where needed, train the people who will run it.",
+        },
+        {
+          question: "How is this different from using ChatGPT or Claude directly?",
+          answer: "When everyone types their own instructions into a general-purpose chat, results vary from person to person. Standardizing the steps in Dify helps reduce that variation.",
+        },
       ],
     },
   },
@@ -339,15 +370,50 @@ const pages = {
       title: "Agent Tool Implementation & Business Automation | Masanari Ryu",
       h1: "Agent Tool Implementation & Business Automation",
       description: "Design and implementation of workflows using agent tools, connecting generative AI to existing business processes. Routine tasks such as data transfer and notifications, along with back-office work, are organized into workflows teams can operate in practice.",
+      intro: [
+        "I use agent tools to connect multiple services and business processes and automate the work between them.",
+        "Whether automation pays off depends less on the tool than on <strong>deciding what not to automate</strong>. If a process is automated before its steps are settled, it breaks every time an exception appears.",
+        "We first map the process, separate routine work from everything else, and then decide how far automation should go.",
+      ],
       tags: ["Agent Tools", "Workflow Automation", "Generative AI"],
       related: ["operations", "aiDx"],
       topicEyebrow: "SCOPE",
       topicHeading: "What I Support",
       topics: [
-        "Workflow design and implementation using agent tools",
-        "Connections between generative AI, SaaS tools and existing work",
-        "Automation of routine and back-office operations",
-        "Error handling and operating procedures for ongoing use",
+        {
+          title: "Process mapping and automation scope",
+          description: "We write down how the work runs today and separate the repetitive parts from the parts that need judgment.",
+        },
+        {
+          title: "Workflow development with agent tools",
+          description: "The build covers connections between services, data handoffs and how errors are handled.",
+        },
+        {
+          title: "Connecting generative AI",
+          description: "LLM APIs add classification, summarization and drafting to the workflow. Not everything is left to AI: whatever rules can handle is handled by rules.",
+        },
+        {
+          title: "Automation of back-office and routine work",
+          description: "We begin with tasks that occur every day and follow the same steps, such as data transfer, aggregation, notifications and document filing.",
+        },
+        {
+          title: "Review after launch",
+          description: "Some things only become clear once a workflow is running. I adjust the parts that turn out differently from what we expected.",
+        },
+      ],
+      faqs: [
+        {
+          question: "We don't know which work to automate first. Can you help?",
+          answer: "That is where we start. The first candidates are tasks that happen every day, follow fixed steps and leave little room for judgment. We identify them through interviews.",
+        },
+        {
+          question: "We already run this in Excel or spreadsheets. Do we have to rebuild everything?",
+          answer: "No. We can keep your current operation and automate only the manual parts, such as data transfer and aggregation.",
+        },
+        {
+          question: "Can we maintain it ourselves afterward?",
+          answer: "It is built to be handed over. The structure is documented so it can be followed, and I can explain the operation to the people in charge if needed.",
+        },
       ],
     },
   },
@@ -405,15 +471,45 @@ const pages = {
       title: "Google Apps Script & Google Workspace Automation | Masanari Ryu",
       h1: "Google Apps Script & Google Workspace Automation",
       description: "Design and implementation of automated data transfer, document processing and spreadsheet integration with Google Apps Script (GAS). Corporate GAS training is also available to help teams improve operations and build in-house capability within their existing Google Workspace environment.",
+      intro: [
+        "In organizations that use Google Workspace, a great deal of time goes into copying, aggregating and sending notifications between Sheets, Forms, Gmail and Drive. Google Apps Script (GAS) is well suited to filling those gaps.",
+        "Its advantage is that <strong>you do not have to add another tool</strong>. Everything stays inside the environment you already use, which keeps both the barrier to adoption and the effort of explaining it internally low.",
+      ],
       tags: ["Google Apps Script", "Google Workspace", "Spreadsheet", "Automation"],
       related: ["enablement"],
       topicEyebrow: "SCOPE",
       topicHeading: "What I Support",
       topics: [
-        "Automated data transfer between spreadsheets",
-        "Efficient document generation, organization and notifications",
-        "Connections between Google Workspace services",
-        "Corporate Google Apps Script training",
+        {
+          title: "Automated data transfer, aggregation and document creation",
+          description: "Manual work across multiple sheets and forms is reduced.",
+        },
+        {
+          title: "Connecting Google Forms, Sheets, Gmail and Drive",
+          description: "Requests, aggregation and notifications become one continuous flow.",
+        },
+        {
+          title: "Corporate GAS and Google Workspace training",
+          description: "Training is practical and based on real work. It is not a course in copying sample code.",
+        },
+        {
+          title: "Building in-house capability",
+          description: "The scripts are left in a state your own staff can read and modify. The goal is that you no longer have to keep relying on outside help.",
+        },
+      ],
+      faqs: [
+        {
+          question: "Can employees who cannot program maintain the scripts?",
+          answer: "Handing over everything is not realistic, but we can make it clear what to change and what it affects. The scripts are built so that small changes, such as editing settings, can be made in-house.",
+        },
+        {
+          question: "How small a project can we start with?",
+          answer: "A single task is fine. Starting where the effect is easy to confirm, such as a transfer task that takes 15 minutes every day, makes the change more likely to stick.",
+        },
+        {
+          question: "Can we request only training, or only development?",
+          answer: "Either is possible. In many cases, training is combined with the stage where the finished system is handed over to your team.",
+        },
       ],
     },
   },
@@ -476,15 +572,50 @@ const pages = {
       title: "RAG Development, Internal Knowledge Search & FAQ Chatbots | Masanari Ryu",
       h1: "RAG Development & Internal Knowledge Search",
       description: "RAG systems for internal documents, knowledge search and employee FAQ responses. A PoC tests real questions, answer quality and source evidence so business fit can be evaluated before the document scope is expanded.",
+      intro: [
+        "RAG (retrieval-augmented generation) searches your internal documents and has AI answer based on what it finds. General-purpose AI can answer even when it does not know; referring it to internal documents as evidence is a way to improve accuracy.",
+        "Policies, business manuals, past inquiries, meeting minutes: the aim is that information you have accumulated but cannot find comes back when you ask for it.",
+        "RAG does not work just because it is installed, however. <strong>If the source documents are not in order, accuracy will not improve.</strong> This is why projects often begin with redesigning business manuals.",
+      ],
       tags: ["RAG", "Internal Search", "FAQ Chatbot", "PoC"],
       related: ["chatbot"],
       topicEyebrow: "SCOPE",
       topicHeading: "What I Support",
       topics: [
-        "Document preparation and search-scope design",
-        "RAG-based internal knowledge search",
-        "Internal FAQ responses with verifiable sources",
-        "PoC evaluation of answer quality and business fit",
+        {
+          title: "RAG over internal documents",
+          description: "The design covers which documents to include, how to load them and how answers show their sources.",
+        },
+        {
+          title: "Automating internal FAQs and inquiries",
+          description: "We start with the help desks that receive the same questions again and again.",
+        },
+        {
+          title: "Integration into AI chatbots",
+          description: "Whatever branching can handle is answered by rules, and only questions that need judgment are passed to AI.",
+        },
+        {
+          title: "PoC to test business fit",
+          description: "Before full development, you get something you can actually try and judge. Finding out that it does not fit is also valuable.",
+        },
+        {
+          title: "Organizing and structuring source documents",
+          description: "Where needed, this is handled as a redesign of your business manuals.",
+        },
+      ],
+      faqs: [
+        {
+          question: "Can we start even if our internal documents are not organized?",
+          answer: "Yes, but accuracy depends on the state of the documents. We first build a prototype with a narrow scope and find out what needs to be put in order for practical use. Organizing the documents can also be part of the project.",
+        },
+        {
+          question: "How soon can we try it?",
+          answer: "It depends on the scope. If we limit it to one department and one type of document rather than the whole company, you can have something to try in a short time. Starting small and then deciding helps limit rework.",
+        },
+        {
+          question: "Can you handle documents that contain confidential information?",
+          answer: "Please talk to me from the stage of deciding how they should be handled. The structure changes according to which information may be passed where, your internal policies and your contracts. It is fine if your requirements are not settled yet.",
+        },
       ],
     },
   },
@@ -596,6 +727,21 @@ const standaloneServices = {
       ],
       topParentLink: true,
     },
+    en: {
+      path: "/en/services/claude-code-training",
+      title: "Corporate Claude Code Training | AI Coding Workshops | Masanari Ryu",
+      h1: "Corporate Claude Code Training",
+      description: "Hands-on corporate training in AI coding with Claude Code. Content is adjusted for engineers and non-engineers, and sessions are held online or on-site after confirming your internal environment and usage rules.",
+      introHeading: "What is Claude Code training?",
+      intro: ["Claude Code is an AI coding tool that runs in the terminal. You give instructions in natural language as it investigates code, makes changes and runs tests.", "The training covers the basic way of working: having Claude Code read an existing codebase, examining its structure and behavior, and then making the necessary changes and tests.", "It is a hands-on format. Participants operate the tool themselves and learn by checking the results, rather than only listening to explanations."],
+      tags: ["Claude Code", "AI Coding", "Hands-on", "Corporate Training"],
+      related: ["claudeTraining", "infraTraining"],
+      topicEyebrow: "TRAINING MENU",
+      topicHeading: "Example Topics & Curriculum",
+      topics: [{"title": "Who it is for", "items": ["Companies with in-house engineers who want to improve development efficiency", "Departments where non-engineers want to automate routine work", "IT departments considering a company-wide rollout of AI coding"]}, {"title": "What participants will be able to do", "items": ["Investigate and modify existing code using natural language", "Turn repetitive work into scripts", "Review AI output and decide whether to adopt it", "Use the tool safely within company rules"]}, {"title": "Example topics", "description": "Topics are adjusted to the department, participants' experience, available environment and the work they want to do afterward.", "items": ["Basic operation of Claude Code and how to give instructions", "Investigating the structure and behavior of an existing codebase", "Making small modifications and running tests", "Creating scripts that automate repetitive work", "Reviewing generated code and deciding whether to adopt it"]}, {"title": "Example curriculum", "description": "The curriculum is designed around the participants' work and prior knowledge.", "items": ["Lecture: what Claude Code can and cannot do, and points to watch", "Demonstration: investigating, modifying and testing existing code", "Hands-on: basic operations, step by step", "Exercise: practice with material close to real work", "Q&A: questions about operation and internal use"]}, {"title": "Hands-on format", "description": "Lectures, instructor demonstrations, participants' own hands-on work, exercises and Q&A are combined, so that participants deepen their understanding by operating the tool rather than only listening."}, {"title": "Adjusting for engineers and non-engineers", "description": "For engineers, the focus is on investigating, modifying and testing existing code. For non-engineers, it is on automating routine work. Material and pace are set separately, and supplementary setup instructions are prepared for non-engineers. The program design draws on a Dify workshop in which alternative procedures and account guidance helped every participant complete the exercise."}, {"title": "Internal environment and security", "description": "Before designing the training, we confirm the available tools, network restrictions, how far code may leave the company, account preparation and internal usage rules. Exercise code and the way the session is run are adjusted accordingly."}, {"title": "Online or on-site", "description": "Both are available. Online sessions combine screen sharing with hands-on work, and questions are handled while checking participants' progress. Tool access and account preparation are also confirmed in advance."}, {"title": "About the instructor", "description": "As a generative AI / DX consultant and corporate trainer, I design training from both the advisory and the implementation side.", "items": ["Works with Claude Code, GitHub Copilot and Cursor as AI development tools", "Development experience with Python, JavaScript, Java, FastAPI and more", "Able to implement solutions directly, not only propose them", "Supported around 30 learners in an IT infrastructure program for approximately 250 participants, with 90–98% satisfaction in the groups supported"]}],
+      faqs: [{"question": "Can people with no programming experience attend?", "answer": "Yes. For non-engineers, supplementary setup instructions are prepared, and the session moves from terminology to demonstrations to step-by-step exercises. The material and pace are also adjusted to their experience."}, {"question": "Can we use our own code in the exercises?", "answer": "We first confirm how far your code may leave the company and what your internal rules allow. If using it is difficult, fictional exercise code is used instead."}, {"question": "Can the training be delivered online?", "answer": "Yes. Screen sharing is combined with hands-on work, and questions are handled while checking participants' progress. Tool access and account preparation are also confirmed in advance."}, {"question": "Can we also discuss internal rollout after the training?", "answer": "Yes. We confirm the departments, environment, internal rules and the work people should be able to do after the training, then organize the curriculum and rollout approach."}],
+      topParentLink: true,
+    },
   },
 };
 
@@ -687,9 +833,10 @@ const projects = {
 
 const trainingCases = {
   claudeTraining: {
-    title: { ja: "大手シンクタンク向けClaude Code研修" },
+    title: { ja: "大手シンクタンク向けClaude Code研修", en: "Claude Code Training for a Major Think Tank" },
     body: {
       ja: "大手シンクタンクのエンジニア約80名を対象とした3日間の研修に講師として参画。AI駆動開発の基本操作、実装・テスト演習、技術的な質問対応を担当。",
+      en: "Participated as an instructor in a 3-day program for approximately 80 engineers at a major think tank, covering the basics of AI-driven development, implementation and testing exercises, and technical Q&A.",
     },
   },
   infraTraining: {
@@ -700,7 +847,7 @@ const trainingCases = {
     },
     topBody: {
       ja: "受講者約250名規模。6グループ・約30名を担当し、オンラインで巡回しながら質問対応と議論支援を実施。",
-      en: "A program for approximately 250 participants. Supported six groups of around 30 participants through online facilitation, Q&A and discussion support.",
+      en: "A program for approximately 250 participants. Supported six groups totaling around 30 participants through online facilitation, Q&A and discussion support.",
     },
   },
   difyTraining: {
@@ -789,7 +936,7 @@ const caseStudies = {
       overview: "Built a chatbot combining rule-based branching and AI. The system was moved from a monthly SaaS model to in-house operation.",
       challenge: "The project needed a way to classify inquiries, guide users to the appropriate path and support operation within the organization.",
       scope: "Designed and implemented input classification, conditional routing, AI responses and user guidance, then migrated the system to a self-managed architecture.",
-      technologies: ["Python", "Vercel", "Google Sheets", "LLM API"],
+      technologies: ["Python", "Vercel", "Google Sheets", "Google Apps Script (GAS)", "LLM API", "LINE integration", "Dify (early PoC)", "RAG", "Markdown"],
       result: "Replaced the SaaS setup with a self-managed system centered on a $5 monthly server cost plus API usage. It handled over 30 inquiries per day and recorded an approximately 40% conversion rate.",
     },
   },
@@ -836,8 +983,8 @@ const caseStudies = {
       path: "/en/cases/corporate-training",
       title: "Case Study | Enterprise IT Infrastructure Training | Masanari Ryu",
       h1: "Enterprise IT Infrastructure Training",
-      description: "A case study on an IT infrastructure program for approximately 250 participants, supporting six groups of around 30 people through online Q&A and discussion facilitation.",
-      overview: "An enterprise IT infrastructure program for approximately 250 participants. Responsible for six groups of around 30 participants.",
+      description: "A case study on an IT infrastructure program for approximately 250 participants, supporting six groups totaling around 30 people through online Q&A and discussion facilitation.",
+      overview: "An enterprise IT infrastructure program for approximately 250 participants. Responsible for six groups totaling around 30 participants.",
       challenge: "The online program required close monitoring of participant progress together with timely Q&A and support for group discussions.",
       scope: "Moved between assigned online groups to answer questions and facilitate discussion.",
       technologies: ["IT Infrastructure", "Online Training", "Facilitation", "Q&A"],
@@ -883,7 +1030,7 @@ function topStructuredData(lang) {
           : ["Generative AI", "DX Consulting", "Business Process Redesign", "Workflow Automation", "AI Solution Development", "RAG", "Corporate AI Training"],
         owns: { "@id": "https://chocotto.chat/#app" },
         sameAs: [
-          ja ? "https://github.com/masanari-ryu" : "https://github.com/masanaritanaka",
+          "https://github.com/masanari-ryu",
           "https://www.linkedin.com/in/%E6%94%BF%E6%88%90-%E5%8A%89-b2b375365",
           "https://note.com/ryuj1126",
           "https://www.lancers.jp/profile/RyuMasanari",
@@ -1070,7 +1217,7 @@ function header(lang, path, pairPath) {
 function footer(lang) {
   const ja = lang === "ja";
   const home = localizedPath(lang);
-  return `  <footer class="site-footer"><div class="container footer-inner"><a href="${home}" class="brand footer-brand"><span class="brand-copy"><strong>${ja ? "劉 政成" : "Masanari Ryu"}</strong><small>AI / DX CONSULTANT</small></span></a><p>© 2026 Masanari Ryu</p>${ja ? '<a href="/privacy" class="footer-privacy">プライバシーポリシー</a>' : ""}<a href="#top" class="footer-top">${ja ? "トップへ" : "Back to top"} ↑</a></div></footer>
+  return `  <footer class="site-footer"><div class="container footer-inner"><a href="${home}" class="brand footer-brand"><span class="brand-copy"><strong>${ja ? "劉 政成" : "Masanari Ryu"}</strong><small>AI / DX CONSULTANT</small></span></a><p>© 2026 Masanari Ryu</p><a href="${privacyPolicy[lang].path}" class="footer-privacy">${ja ? "プライバシーポリシー" : "Privacy Policy"}</a><a href="#top" class="footer-top">${ja ? "トップへ" : "Back to top"} ↑</a></div></footer>
   <button class="back-to-top" type="button" aria-label="Back to top">↑</button>
   <script src="/script.js"></script>
 </body>
@@ -1118,9 +1265,21 @@ const diagrams = {
   "ai-chatbot": { caption: "この事例の処理構成（概念図）", alt: "利用者の問い合わせを分類し、条件分岐によって条件に応じた応答とAIによる応答を使い分け、適切な導線へ案内することを示す概念図" },
   "internal-enablement": { caption: "この事例の自動化と内製化（概念図）", alt: "データ転記を Google Apps Script で自動化して作業工数とヒューマンエラーを減らし、Dify・ChatGPT によるAI原稿制作と Canva によるニュースレター制作を内製化したことを示す概念図" },
 };
+const diagramsEn = {
+  "consulting": { caption: "How an engagement proceeds (concept diagram)", alt: "Interviews, workflow review and prioritization establish the current state, followed by a test with a limited scope. If it fits real operations, the project moves to rollout and operational design; if not, the plan is revised and tested again. Training, rules and usage reviews then lead to in-house operation" },
+  "bpr": { caption: "Before and after improvement (concept diagram)", alt: "Before: orders by email, phone and fax are scattered across personal spreadsheets and paper, with copying, manual entry, returns and repeated questions. After: orders arrive through one shared form, are entered once in an order ledger and checked automatically for amount, part number and duplicates; staff decide only on exceptions before registration in the core system" },
+  "poc": { caption: "How a PoC proceeds and is judged (concept diagram)", alt: "Define test items and pass criteria, narrow the scope, build a minimal prototype and check accuracy and sources with real questions. If the criteria are met, move to rollout; if not, decide whether to fix and retest or to stop" },
+  "n8n": { caption: "Dividing work between rules, AI and people (concept diagram)", alt: "Among requests arriving by email or form, work with fixed steps is handled by rules. Of the rest, what AI can handle is classified, summarized or drafted by AI and checked by a person, while exceptions are decided by people. Everything ends by being recorded" },
+  "gas": { caption: "Data flow in Google Workspace (concept diagram)", alt: "Requests received in Google Forms are recorded in Google Sheets, and Google Apps Script handles data transfer, aggregation and document creation, leading to updated summary sheets, documents saved in Drive and Gmail notifications to the person in charge" },
+  "rag": { caption: "Basic structure of RAG (concept diagram)", alt: "Preparation: relevant internal documents are selected, split by heading and turned into a search index. In use: passages related to an employee's question are retrieved; if there is evidence, generative AI answers and shows its source, and if not, the question goes to a person and the documents are updated" },
+  "manual-redesign": { caption: "Redesign work in this case (concept diagram)", alt: "Covering workflows, approval processes and related materials across departments, the work included organizing requirement differences, aligning stakeholders and creating mockups and structural proposals, then redesigning the information hierarchy and navigation from the user's perspective into a structure for the enterprise-wide manual" },
+  "ai-chatbot": { caption: "How this chatbot processes inquiries (concept diagram)", alt: "User inquiries are classified, and conditional routing selects between rule-based responses and AI responses before guiding users to the appropriate path" },
+  "internal-enablement": { caption: "Automation and in-house production in this case (concept diagram)", alt: "Data transfer was automated with Google Apps Script to reduce manual effort and human error, and AI-assisted drafting with Dify and ChatGPT and newsletter production with Canva were brought in-house" },
+};
 const diagramFiles = new Map();
-for (const name of Object.keys(diagrams)) {
-  const source = await readFile(resolve(import.meta.dirname, "..", "diagrams", `${name}.mmd`), "utf8");
+// 英語版の図は diagrams/en/ から作り、ファイル名は diagram-en-<名前> にする。
+for (const [name, file] of Object.keys(diagrams).flatMap((key) => [[key, `${key}.mmd`], [`en-${key}`, `en/${key}.mmd`]])) {
+  const source = await readFile(resolve(import.meta.dirname, "..", "diagrams", file), "utf8");
   const digest = createHash("sha256").update(source).digest("hex").slice(0, 12);
   for (const variant of ["wide", "tall"]) {
     const filename = `diagram-${name}-${variant}.svg`;
@@ -1132,13 +1291,15 @@ for (const name of Object.keys(diagrams)) {
   }
 }
 
-function diagramFigure(name) {
-  const { caption, alt } = diagrams[name];
-  const wide = diagramFiles.get(`${name}-wide`);
-  const tall = diagramFiles.get(`${name}-tall`);
+function diagramFigure(name, lang) {
+  const ja = lang === "ja";
+  const { caption, alt } = (ja ? diagrams : diagramsEn)[name];
+  const key = ja ? name : `en-${name}`;
+  const wide = diagramFiles.get(`${key}-wide`);
+  const tall = diagramFiles.get(`${key}-tall`);
   return `<link rel="stylesheet" href="/diagram.css"><figure class="diagram">
       <div class="diagram-stage" role="group" aria-label="${caption}"><picture><source media="(max-width: 899px)" srcset="${tall.src}" width="${tall.width}" height="${tall.height}"><img src="${wide.src}" width="${wide.width}" height="${wide.height}" alt="${alt}" loading="lazy" decoding="async" draggable="false"></picture></div>
-      <div class="diagram-bar"><figcaption>${caption}</figcaption><div class="diagram-controls" role="group" aria-label="図の表示操作" hidden><button type="button" data-zoom="out" aria-label="縮小">−</button><button type="button" data-zoom="in" aria-label="拡大">＋</button><button type="button" data-zoom="reset">全体表示</button></div></div>
+      <div class="diagram-bar"><figcaption>${caption}</figcaption><div class="diagram-controls" role="group" aria-label="${ja ? "図の表示操作" : "Diagram controls"}" hidden><button type="button" data-zoom="out" aria-label="${ja ? "縮小" : "Zoom out"}">−</button><button type="button" data-zoom="in" aria-label="${ja ? "拡大" : "Zoom in"}">＋</button><button type="button" data-zoom="reset">${ja ? "全体表示" : "Fit"}</button></div></div>
     </figure><script src="/diagram.js" defer></script>`;
 }
 
@@ -1217,17 +1378,18 @@ function labPage(lang) {
   const path = ja ? "/lab" : "/en/lab";
   const pairPath = ja ? "/en/lab" : "/lab";
   const title = ja ? "個人開発 | 劉 政成" : "Independent Projects | Masanari Ryu";
-  const h = ja ? "h3" : "h4";
-  const headingStyle = ja ? ` style="font-size:19px;margin:27px 0 10px"` : "";
-  const repo = (name) => ja ? `<a href="https://github.com/masanari-ryu/${name}" target="_blank" rel="noopener noreferrer" style="margin-right:16px">GitHub ↗</a>` : "";
-  const shots = ja ? `<div style="display:flex;gap:10px;margin-top:20px">${[["chat", "ちょこっとチャットのトーク画面"], ["settings", "ちょこっとチャットのプロフィール設定画面"]].map(([name, alt]) => `<img src="/lab-chocotto-${name}.png" alt="${alt}" width="460" height="900" loading="lazy" style="width:calc(50% - 5px);max-width:150px;height:auto;border-radius:8px">`).join("")}</div>` : "";
-  const structured = ja ? { "@context": "https://schema.org", "@type": "CollectionPage", name: title, description: "個人で制作したアプリやゲームをご紹介します。", url: `${origin}${path}`, inLanguage: lang } : topStructuredData(lang);
-  return `${head({lang,path,pairPath,title,description:ja ? "個人で制作したアプリやゲームをご紹介します。" : "Independent applications and games.",structuredData:structured})}
+  const description = ja ? "個人で制作したアプリやゲームをご紹介します。" : "Independent applications and games.";
+  const h = "h3";
+  const headingStyle = ` style="font-size:19px;margin:27px 0 10px"`;
+  const repo = (name) => `<a href="https://github.com/masanari-ryu/${name}" target="_blank" rel="noopener noreferrer" style="margin-right:16px">GitHub ↗</a>`;
+  const shots = `<div style="display:flex;gap:10px;margin-top:20px">${[["chat", ja ? "ちょこっとチャットのトーク画面" : "Chocotto Chat conversation screen"], ["settings", ja ? "ちょこっとチャットのプロフィール設定画面" : "Chocotto Chat profile settings screen"]].map(([name, alt]) => `<img src="/lab-chocotto-${name}.png" alt="${alt}" width="460" height="900" loading="lazy" style="width:calc(50% - 5px);max-width:150px;height:auto;border-radius:8px">`).join("")}</div>`;
+  const structured = { "@context": "https://schema.org", "@type": "CollectionPage", name: title, description, url: `${origin}${path}`, inLanguage: lang };
+  return `${head({lang,path,pairPath,title,description,structuredData:structured})}
 ${header(lang,path,pairPath)}<main id="main" class="service-page-main"><section class="section projects-section"><div class="container"><div class="section-heading light"><p class="eyebrow">LAB / PERSONAL PROJECTS</p><h1>${ja ? "個人開発" : "Independent Projects"}</h1></div>
-      <div class="public-projects reveal"><div class="public-intro"><p class="eyebrow">PUBLIC PROJECTS</p>${ja ? `<h2 style="font-size:26px;margin:0">公開可能な個人開発</h2>` : "<h3>Independent Projects</h3>"}</div>
+      <div class="public-projects reveal"><div class="public-intro"><p class="eyebrow">PUBLIC PROJECTS</p><h2 style="font-size:26px;margin:0">${ja ? "公開可能な個人開発" : "Apps and games you can see today"}</h2></div>
         <article><span class="mini-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><${h}${headingStyle}>${projects.transcription.title[lang]}</${h}><p>${projects.transcription.body[lang]}</p>${repo("transcription-app")}</article>
         <article><span class="mini-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h6"/></svg></span><${h}${headingStyle}>${projects.chocotto.title[lang]}</${h}><p>${projects.chocotto.body[lang]}</p><a href="https://chocotto.chat/" target="_blank" rel="noopener noreferrer">${ja ? "ちょこっとチャット" : "Chocotto Chat"} ↗</a>${shots}</article>
-        <article><img src="https://masanari-ryu.github.io/toybox-adventure/assets/toybox-adventure-logo.png" alt="${projects.toybox.title[lang]}" width="1836" height="856" loading="lazy" style="display:block;width:220px;max-width:100%;height:auto;margin-bottom:16px"><${h}${headingStyle}>${projects.toybox.title[lang]}</${h}><p>${projects.toybox.body[lang]}</p><a href="${projects.toybox.url}" target="_blank" rel="noopener noreferrer">${ja ? "特設ページ" : "Project website"} ↗</a><a href="${projects.toybox.playUrl}" target="_blank" rel="noopener noreferrer" style="margin-left:16px">${ja ? "ゲームで遊ぶ" : "Play game"} ↗</a>${ja ? `<a href="https://github.com/masanari-ryu/toybox-adventure" target="_blank" rel="noopener noreferrer" style="margin-left:16px">GitHub ↗</a>` : ""}</article>
+        <article><img src="https://masanari-ryu.github.io/toybox-adventure/assets/toybox-adventure-logo.png" alt="${projects.toybox.title[lang]}" width="1836" height="856" loading="lazy" style="display:block;width:220px;max-width:100%;height:auto;margin-bottom:16px"><${h}${headingStyle}>${projects.toybox.title[lang]}</${h}><p>${projects.toybox.body[lang]}</p><a href="${projects.toybox.url}" target="_blank" rel="noopener noreferrer">${ja ? "特設ページ" : "Project website"} ↗</a><a href="${projects.toybox.playUrl}" target="_blank" rel="noopener noreferrer" style="margin-left:16px">${ja ? "ゲームで遊ぶ" : "Play game"} ↗</a><a href="https://github.com/masanari-ryu/toybox-adventure" target="_blank" rel="noopener noreferrer" style="margin-left:16px">GitHub ↗</a></article>
       </div></div></section></main>${footer(lang)}`;
 }
 
@@ -1236,7 +1398,7 @@ function trainingSection(lang) {
   return `<section class="section training-section" id="training"><div class="container">
       <div class="training-intro reveal"><p class="eyebrow">03 — TRAINING</p><h2>${ja ? phrases("聞くだけで｜終わらない、｜実務型の｜AI研修。") : "Practical AI Training,<br>Not Just Lectures."}</h2><p>${ja ? "生成AIは、説明を聞くだけでは実際の仕事で使えるようにはなりません。業務ケースを想定したデータ、演習、デモ、ハンズオンを組み合わせ、受講者自身がAIを操作しながら学ぶ研修を重視しています。" : "Generative AI is best learned by using it. Programs combine business scenarios, demonstrations, exercises, hands-on practice and Q&A so participants can apply what they learn to real work."}</p></div>
       
-      <div class="training-layout"><div class="training-metrics reveal"><div class="metric"><strong>${ja ? "約80" : "30"}<sup>名</sup></strong><span>${ja ? "大手シンクタンクのエンジニア向け<br>Claude Code研修（3日間・講師として参画）" : "Participants supported within a 250-person program (approximately)"}</span></div><div class="metric"><strong>90–98<sup>%</sup></strong><span>${ja ? "ITインフラ研修の担当グループ満足度" : "Participant satisfaction"}</span></div><div class="metric"><strong>96<sup>%</sup></strong><span>${ja ? "Difyハンズオン満足度" : "Dify workshop satisfaction"}</span></div></div>
+      <div class="training-layout"><div class="training-metrics reveal"><div class="metric"><strong>${ja ? "約80<sup>名</sup>" : "~80"}</strong><span>${ja ? "大手シンクタンクのエンジニア向け<br>Claude Code研修（3日間・講師として参画）" : "Engineers in a 3-day Claude Code program<br>(participated as an instructor)"}</span></div><div class="metric"><strong>90–98<sup>%</sup></strong><span>${ja ? "ITインフラ研修の担当グループ満足度" : "Satisfaction in my groups, IT infrastructure training"}</span></div><div class="metric"><strong>96<sup>%</sup></strong><span>${ja ? "Difyハンズオン満足度" : "Dify workshop satisfaction"}</span></div></div>
         <div class="training-cases"><article class="training-case reveal"><span>01</span><h3>${ja ? "エンジニア向けAI駆動開発研修" : "AI-assisted development training"}</h3><p>${ja ? "大手シンクタンクのエンジニア約80名を対象とした3日間のClaude Code研修に講師として参画。AI駆動開発の基本操作、実装・テスト演習、技術的な質問対応を担当。" : "Participated as an instructor in a Claude Code program for approximately 80 engineers, supporting hands-on implementation, testing and technical questions."}</p></article>
           ${Object.entries(trainingCases).filter(([key]) => key !== "claudeTraining").map(([, item]) => item).map((item, index) => `<article class="training-case reveal"><span>0${index + 2}</span><h3>${item.title[lang]}</h3><p>${(item.topBody ?? item.body)[lang]}</p></article>`).join("\n          ")}
         </div>
@@ -1268,7 +1430,7 @@ function aboutSection(lang) {
     [ja ? "2025–現在" : "2025–Present", "AI / DX Consultant", ja ? "生成AI・DXコンサルティング、法人研修、BPR、業務改善、AI・業務自動化。" : "AI & DX consulting, corporate training, BPR, process improvement and intelligent automation."],
   ];
   return `<section class="section about-section" id="about"><div class="container">
-      <div class="about-grid"><div class="about-sticky reveal"><p class="eyebrow">04 — ABOUT</p><h2>${ja ? phrases("業務と技術の｜間をつなぐ。") : "Bridging Business<br>and Technology."}</h2>${ja ? '<img class="about-photo" src="/profile-ryu.webp" width="640" height="630" loading="lazy" alt="劉 政成の顔写真">' : ""}<div class="signature"><strong>${ja ? "劉 政成" : "Masanari Ryu"}</strong><span>AI / DX Consultant<br>&amp; Corporate Trainer</span></div></div>
+      <div class="about-grid"><div class="about-sticky reveal"><p class="eyebrow">04 — ABOUT</p><h2>${ja ? phrases("業務と技術の｜間をつなぐ。") : "Bridging Business and Technology."}</h2><img class="about-photo" src="/profile-ryu.webp" width="640" height="630" loading="lazy" alt="${ja ? "劉 政成の顔写真" : "Portrait of Masanari Ryu"}"><div class="signature"><strong>${ja ? "劉 政成" : "Masanari Ryu"}</strong><span>AI / DX Consultant<br>&amp; Corporate Trainer</span></div></div>
         <div class="about-body reveal">${paragraphs.map((paragraph) => `<p>${paragraph}</p>`).join("")}</div>
       </div>
       <details class="career-details"><summary>${ja ? "これまでの経歴を見る" : "View career history"}</summary><div class="timeline reveal">
@@ -1286,7 +1448,7 @@ function skillsSection(lang) {
   const ja = lang === "ja";
   const skills = [
     ["Generative AI / LLM", "ChatGPT · Claude · Gemini · Microsoft 365 Copilot · Claude API · LLM API · RAG · AI Agent"],
-    ["AI Workflow / Automation", "エージェントツール · Google Apps Script · AI + Rule-based Workflow"],
+    ["AI Workflow / Automation", `${ja ? "エージェントツール" : "Agent Tools"} · Google Apps Script · AI + Rule-based Workflow`],
     ["Development", "Python · JavaScript · Java · HTML · CSS · API Integration · FastAPI · WebSocket · Asynchronous Processing"],
     ["Cloud / Infrastructure", "AWS · EC2 · S3 · Lambda · API Gateway · Amazon Bedrock · Google Cloud · Cloud Run · Cloud Functions · Vercel"],
     ["AI Development", "Claude Code · GitHub Copilot · Cursor"],
@@ -1301,7 +1463,7 @@ function contactSection(lang) {
   const ja = lang === "ja";
   return `<section class="contact-section" id="contact"><div class="container contact-grid">
       <div class="contact-copy reveal"><p class="eyebrow">06 — CONTACT</p><h2>${ja ? phrases("研修・｜AI活用・｜業務改善に｜ついて｜ご相談｜ください。") : "Let's discuss your AI, DX or training project."}</h2><p>${ja ? "企業向けAI研修、生成AI・DX支援、業務改善、業務自動化、PoC開発、研修教材設計などのご相談を受け付けています。まだ具体的な要件が決まっていない段階でも構いません。" : "Available for corporate AI training, AI / DX consulting, business process transformation, automation, prototyping and training program development. Early-stage inquiries are welcome."}</p><div class="contact-note"><span aria-hidden="true">●</span><p><strong>${ja ? "対応領域" : "Available for"}</strong><br>Consulting / Implementation / Training</p></div></div>
-      <form class="contact-form reveal" id="contact-form" novalidate><div class="field"><label for="name">${ja ? "氏名<span class=\"field-mark is-required\">必須</span>" : "Name"}</label><input id="name" name="name" type="text" autocomplete="name" required></div><div class="field"><label for="company">${ja ? "会社名<span class=\"field-mark\">任意</span>" : "Company"}</label><input id="company" name="company" type="text" autocomplete="organization"></div><div class="field"><label for="email">${ja ? "メールアドレス<span class=\"field-mark is-required\">必須</span>" : "Email"}</label><input id="email" name="email" type="email" autocomplete="email" required></div><div class="field"><label for="message">${ja ? "相談内容<span class=\"field-mark is-required\">必須</span>" : "Message"}</label><textarea id="message" name="message" rows="6" ${ja ? 'maxlength="8000" ' : ""}required></textarea></div><button class="button button-primary submit-button" type="submit">${ja ? "送信する" : "Send Message"}<b aria-hidden="true">↗</b></button>${ja ? '<p class="form-note">通常、数営業日以内を目安にご返信いたします。</p><p class="form-note">ご入力内容の取り扱いは、<a href="/privacy">プライバシーポリシー</a>をご確認ください。</p>' : ""}<p class="form-status" aria-live="polite"></p><p class="contact-direct">${ja ? "メールでも受け付けています：" : "Email us directly: "}<a href="mailto:contact@masanari-ryu.com">contact@masanari-ryu.com</a></p></form>
+      <form class="contact-form reveal" id="contact-form" novalidate><div class="field"><label for="name">${ja ? "氏名<span class=\"field-mark is-required\">必須</span>" : "Name<span class=\"field-mark is-required\">Required</span>"}</label><input id="name" name="name" type="text" autocomplete="name" required></div><div class="field"><label for="company">${ja ? "会社名<span class=\"field-mark\">任意</span>" : "Company<span class=\"field-mark\">Optional</span>"}</label><input id="company" name="company" type="text" autocomplete="organization"></div><div class="field"><label for="email">${ja ? "メールアドレス<span class=\"field-mark is-required\">必須</span>" : "Email<span class=\"field-mark is-required\">Required</span>"}</label><input id="email" name="email" type="email" autocomplete="email" required></div><div class="field"><label for="message">${ja ? "相談内容<span class=\"field-mark is-required\">必須</span>" : "Message<span class=\"field-mark is-required\">Required</span>"}</label><textarea id="message" name="message" rows="6" maxlength="8000" required></textarea></div><button class="button button-primary submit-button" type="submit">${ja ? "送信する" : "Send Message"}<b aria-hidden="true">↗</b></button>${ja ? '<p class="form-note">通常、数営業日以内を目安にご返信いたします。</p><p class="form-note">ご入力内容の取り扱いは、<a href="/privacy">プライバシーポリシー</a>をご確認ください。</p>' : '<p class="form-note">I usually reply within a few business days.</p><p class="form-note">See the <a href="/en/privacy">Privacy Policy</a> for how your information is handled.</p>'}<p class="form-status" aria-live="polite"></p><p class="contact-direct">${ja ? "メールでも受け付けています：" : "Email us directly: "}<a href="mailto:contact@masanari-ryu.com">contact@masanari-ryu.com</a></p></form>
     </div></section>`;
 }
 
@@ -1328,13 +1490,18 @@ ${header(lang, path, pairPath)}
           <div class="hero-actions"><a href="#services" class="button button-primary">${ja ? "サービスを見る" : "View Services"}<b aria-hidden="true">↘</b></a><a href="#contact" class="button button-secondary">${ja ? "お問い合わせ" : "Contact"}</a></div>
         </div>
         <figure class="hero-art"><img src="/portfolio-business.webp" width="1920" height="1080" alt="" aria-hidden="true"></figure>
-        ${ja ? `<dl class="hero-stats">
-          <div><dt>エンジニア向けClaude Code研修<br>（3日間・講師として参画）</dt><dd>約80<small>名</small></dd></div>
-          <div><dt>ITインフラ研修の<br>担当グループ満足度</dt><dd>90–98<small>%</small></dd></div>
-          <div><dt>内製化支援による<br>年間の外注費削減</dt><dd>約60<small>万円</small></dd></div>
-        </dl>` : ""}
+        <dl class="hero-stats">
+          ${(ja ? [
+            ["エンジニア向けClaude Code研修<br>（3日間・講師として参画）", "約80<small>名</small>"],
+            ["ITインフラ研修の<br>担当グループ満足度", "90–98<small>%</small>"],
+            ["内製化支援による<br>年間の外注費削減", "約60<small>万円</small>"],
+          ] : [
+            ["Engineers in a 3-day Claude Code program<br>(participated as an instructor)", "~80"],
+            ["Satisfaction in my groups,<br>IT infrastructure training", "90–98<small>%</small>"],
+            ["Annual outsourcing cost saved<br>through in-house enablement", "~¥600K"],
+          ]).map(([label, value]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`).join("\n          ")}
+        </dl>
       </div>
-      ${ja ? "" : `<div class="container hero-strip"><span>GENERATIVE AI</span><span>BPR</span><span>AUTOMATION</span><span>RAG</span><span>CORPORATE TRAINING</span></div>`}
     </section>
 
     <section class="section" id="services"><div class="container">
@@ -1395,6 +1562,7 @@ const serviceCaseLinkLabels = {
     rag: { chatbot: "How the chatbot handled more than 30 inquiries per day" },
     training: { infraTraining: "IT infrastructure training for approximately 250 participants" },
     dify: { enablement: "How Dify was used in an AI-assisted drafting workflow" },
+    "claude-code-training": { infraTraining: "IT infrastructure training for approximately 250 participants" },
   },
 };
 
@@ -1486,7 +1654,7 @@ ${header(lang, page.path, pairPath)}
         <div class="service-detail-copy reveal"><p class="eyebrow">SERVICE ${record.number}</p><h1>${page.h1}</h1>${intro}<div class="card-tags">${page.tags.map((tag) => `<span>${tag}</span>`).join("")}</div>${topParentLink}</div>
       </div>
     </section>
-    <div class="service-image-band"><div class="container">${ja && diagrams[slug] ? diagramFigure(slug) : visualFigure(visualKind, lang, "service-page-visual")}</div></div>
+    <div class="service-image-band"><div class="container">${diagrams[slug] ? diagramFigure(slug, lang) : visualFigure(visualKind, lang, "service-page-visual")}</div></div>
     ${topics}
     ${specializedServicesSection(slug, lang)}
     <section class="section related-section"><div class="container">
@@ -1663,7 +1831,7 @@ ${header(lang, page.path, pairPath)}
     </section>
     <section class="section case-detail-section"><div class="container case-detail-grid">
       ${sections.map(([heading, body]) => `<article class="case-detail-block reveal"><h2>${heading}</h2>${heading === (ja ? "使用技術" : "Technologies") ? body : `<p>${body}</p>`}</article>`).join("\n      ")}
-    </div>${ja && diagrams[slug] ? `<div class="container">${diagramFigure(slug)}</div>` : ""}</section>
+    </div>${diagrams[slug] ? `<div class="container">${diagramFigure(slug, lang)}</div>` : ""}</section>
     ${caseRelatedServicesSection(slug, lang)}
   </main>
 ${footer(lang)}`;
@@ -1731,18 +1899,30 @@ ${footer(lang)}`;
 
 // 日本語版だけのページ。外部サービス、Cookie、保存期間などの実装を変えたら、ここも直す。
 const privacyPolicy = {
-  path: "/privacy",
-  title: "プライバシーポリシー｜劉 政成",
-  description: "劉 政成のサイトで取得する情報、利用目的、AIサービスなど外部サービスへの送信、Cookie、保存期間、開示などのご請求窓口についてのご案内です。",
-  established: "2026年12月28日",
+  ja: {
+    path: "/privacy",
+    title: "プライバシーポリシー｜劉 政成",
+    description: "劉 政成のサイトで取得する情報、利用目的、AIサービスなど外部サービスへの送信、Cookie、保存期間、開示などのご請求窓口についてのご案内です。",
+    h1: "プライバシーポリシー",
+    lead: `劉 政成（以下「当方」）が、本サイト（${origin}/）で取得する個人情報などの取り扱いについてご案内します。`,
+  },
+  en: {
+    path: "/en/privacy",
+    title: "Privacy Policy | Masanari Ryu",
+    description: "What information this site collects, how it is used, which external services receive it, cookies, retention periods and how to make a request about your personal information.",
+    h1: "Privacy Policy",
+    lead: `This page explains how Masanari Ryu ("I") handles personal and other information collected on this site (${origin}/). It is a translation of the <a href="/privacy">Japanese version</a>. If the two differ, the Japanese version applies.`,
+  },
 };
 
-function privacyPage() {
-  const { path, title, description, established } = privacyPolicy;
+function privacyPage(lang) {
+  const ja = lang === "ja";
+  const { path, title, description, h1, lead } = privacyPolicy[lang];
+  const pairPath = privacyPolicy[ja ? "en" : "ja"].path;
   const list = (items) => `<ul class="policy-items">${items.map((item) => `<li>${item}</li>`).join("")}</ul>`;
   const terms = (rows) => `<dl class="policy-terms">${rows.map(([term, body]) => `<div><dt>${term}</dt><dd>${body}</dd></div>`).join("")}</dl>`;
   const mail = '<a href="mailto:contact@masanari-ryu.com">contact@masanari-ryu.com</a>';
-  const sections = [
+  const sections = ja ? [
     ["取得する情報", `${terms([
       ["お問い合わせフォーム", "氏名、会社名（任意）、メールアドレス、相談内容"],
       ["AIコンシェルジュ", "入力または選択した内容と、それまでの会話"],
@@ -1767,27 +1947,53 @@ function privacyPage() {
     ["第三者への提供", "<p>法令に基づく場合を除き、ご本人の同意なく個人情報を第三者に提供しません。「外部サービスの利用」に記載した事業者には、サイトの運営に必要な範囲で情報の取り扱いを任せています。</p>"],
     ["開示、訂正、削除などのご請求", "<p>ご自身の個人情報について、開示、訂正、利用停止、削除などをご希望の場合は、下記の窓口へご連絡ください。ご本人であることを確認のうえ、法令に従って対応します。</p>"],
     ["事業者とお問い合わせ窓口", terms([["事業者名", "劉 政成"], ["所在地", "千葉県千葉市（詳細な住所は、ご請求に応じて遅滞なく開示します）"], ["メール", mail]])],
-    ["改定", `<p>内容を変更した場合は、このページでお知らせします。</p><p>制定日：${established}</p>`],
+    ["改定", `<p>内容を変更した場合は、このページでお知らせします。</p><p>制定日：2026年12月28日</p>`],
+  ] : [
+    ["Information collected", `${terms([
+      ["Contact form", "Name, company (optional), email address and message"],
+      ["AI concierge (Japanese pages only)", "What you type or select, and the conversation up to that point"],
+      ["Usage limits and abuse prevention", "Records of IP address, browser type, email address and an anonymous identifier, converted into a form that cannot be turned back into the original values. Usage counts and times of submission"],
+      ["Message board and game ranking (Japanese page only)", "The name, title, message and score you post (shown publicly on the page)"],
+      ["Access to the site", "Communication and browsing records such as date and time, pages viewed, IP address, browser type and display speed"],
+    ])}<p>Please do not enter personal or confidential information in the AI concierge.</p>`],
+    ["How it is used", list(["To answer inquiries, handle consultations and estimates, and contact you when necessary", "To send you a copy of what you submitted", "To provide AI concierge answers, summarize consultations and propose solutions", "To publish message board posts and game rankings", "To prevent repeated submissions, nuisance and abuse", "To investigate failures, understand usage and maintain the site"])],
+    ["External services", `<p>This site uses services from the following providers. All of them are based outside Japan, and information may be processed or stored in the United States or elsewhere outside Japan.</p>${terms([
+      ["OpenAI (API)", "Receives what you enter and the conversation history in order to produce AI concierge answers and summaries. Requests are sent with response storage turned off, and data sharing for training is disabled. OpenAI may keep data for up to 30 days, in principle, to monitor for abuse."],
+      ["Resend", "Receives what you enter in the contact form in order to send the inquiry email and your copy. The content of sent emails is stored in the United States for 30 days."],
+      ["Cloudflare", "Used to deliver the site, forward inquiry emails, record usage counts, keep operation logs and analyze access (Cloudflare Web Analytics). Operation logs are kept for up to 7 days. The access analysis does not use cookies."],
+      ["Google (Gmail)", "Used to receive and store inquiry emails."],
+    ])}<p>If you only select a frequently asked question and view its answer, that content is not sent to OpenAI.</p>`],
+    ["Cookies and browser storage", `${terms([
+      ["Cookie “ai_visitor”", "An anonymous identifier for counting daily use of the AI concierge. It expires after one day."],
+      ["Cookie “nekko_counter_seen”", "Used on some pages to avoid counting the same visit twice. It expires after 30 minutes."],
+      ["Storage within the browser tab", "Keeps the AI concierge conversation, unfinished text and display state. It is cleared when you close the tab. The conversation can also be cleared with the “最初から” (Start over) button."],
+      ["Browser storage (local storage)", "Keeps your high score in the fly-swatting game inside your browser. There is no expiry, and it remains after you close the tab or browser. It is removed when you delete this site's data (cookies and site data) in your browser settings."],
+    ])}<p>No cookies are set for advertising or behavioral tracking.</p>`],
+    ["Retention and management", list(["Inquiry emails are kept for three years after the matter is closed and then deleted.", "AI concierge conversations are not stored in my database.", "Records kept for usage limits are deleted the next time the site is used on or after the following day.", "Communication with the site is encrypted.", "Names, email addresses and messages are kept out of the site's operation logs."])],
+    ["Disclosure to third parties", "<p>Personal information is not provided to third parties without your consent, except where required by law. The providers listed under “External services” handle information only as far as needed to run the site.</p>"],
+    ["Requests for access, correction or deletion", "<p>If you would like your personal information to be disclosed, corrected, no longer used or deleted, please contact me at the address below. After confirming your identity, I will respond in accordance with the law.</p>"],
+    ["Operator and contact", terms([["Operator", "Masanari Ryu"], ["Location", "Chiba City, Chiba, Japan (the full address is disclosed without delay on request)"], ["Email", mail]])],
+    ["Changes", `<p>Any changes will be announced on this page.</p><p>Established: December 28, 2026</p>`],
   ];
-  const structuredData = { "@context": "https://schema.org", "@type": "WebPage", name: title, description, url: `${origin}${path}`, inLanguage: "ja" };
-  return `${head({ lang: "ja", path, pairPath: "/en/", title, description, structuredData, omitHreflang: true })}
-${header("ja", path, "/en/")}
+  const structuredData = { "@context": "https://schema.org", "@type": "WebPage", name: title, description, url: `${origin}${path}`, inLanguage: lang };
+  return `${head({ lang, path, pairPath, title, description, structuredData })}
+${header(lang, path, pairPath)}
   <main id="main" class="service-page-main case-page-main">
     <section class="service-detail-hero case-index-hero">
       <div class="service-detail-bg" aria-hidden="true"></div>
       <div class="container">
-        <nav class="breadcrumb" aria-label="パンくず"><ol><li><a href="/">トップ</a></li><li aria-current="page">プライバシーポリシー</li></ol></nav>
-        <div class="service-detail-copy reveal"><p class="eyebrow">PRIVACY POLICY</p><h1>プライバシーポリシー</h1><p>劉 政成（以下「当方」）が、本サイト（${origin}/）で取得する個人情報などの取り扱いについてご案内します。</p></div>
+        <nav class="breadcrumb" aria-label="${ja ? "パンくず" : "Breadcrumb"}"><ol><li><a href="${localizedPath(lang)}">${ja ? "トップ" : "Home"}</a></li><li aria-current="page">${h1}</li></ol></nav>
+        <div class="service-detail-copy reveal"><p class="eyebrow">PRIVACY POLICY</p><h1>${h1}</h1><p>${lead}</p></div>
       </div>
     </section>
     <section class="section case-detail-section"><div class="container case-detail-grid">
       ${sections.map(([heading, body]) => `<article class="case-detail-block"><h2>${heading}</h2><div class="policy-body">${body}</div></article>`).join("\n      ")}
     </div></section>
   </main>
-${footer("ja")}`;
+${footer(lang)}`;
 }
 
-// 日本語ページの更新日は、タイトル・説明文・本文が変わった日にする。記録は scripts/lastmod.json。
+// ページの更新日は、タイトル・説明文・本文が変わった日にする。記録は scripts/lastmod.json。
 const lastmodFile = resolve(import.meta.dirname, "lastmod.json");
 const lastmod = JSON.parse(await readFile(lastmodFile, "utf8"));
 const pageHash = (html) => createHash("sha256").update([/<title>[\s\S]*?<\/title>/, /<meta name="description"[^>]*>/, /<main[\s\S]*<\/main>/].map((pattern) => html.match(pattern)?.[0] ?? "").join("").replace(/\s+/g, " ")).digest("hex").slice(0, 16);
@@ -1796,7 +2002,7 @@ async function updateLastmod(pages) {
   const today = new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Tokyo" }).format(new Date());
   let changed = false;
   for (const [filename, html] of pages) {
-    if (!filename.endsWith(".html") || filename.startsWith("en/")) continue;
+    if (!filename.endsWith(".html")) continue;
     const path = `/${filename.replace(/(^|\/)index\.html$/, "")}`;
     const hash = pageHash(html);
     if (lastmod[path]?.hash === hash) continue;
@@ -1819,11 +2025,13 @@ function sitemap() {
     ["/services/n8n", "/en/services/n8n", "0.8"],
     ["/services/gas", "/en/services/gas", "0.8"],
     ["/services/rag", "/en/services/rag", "0.8"],
+    ["/services/claude-code-training", "/en/services/claude-code-training", "0.8"],
     ["/cases", "/en/cases", "0.8"],
     ["/cases/manual-redesign", "/en/cases/manual-redesign", "0.7"],
     ["/cases/ai-chatbot", "/en/cases/ai-chatbot", "0.7"],
     ["/cases/internal-enablement", "/en/cases/internal-enablement", "0.7"],
     ["/cases/corporate-training", "/en/cases/corporate-training", "0.7"],
+    ["/privacy", "/en/privacy", "0.3"],
   ];
   const urls = entries.flatMap(([jaPath, enPath, priority]) => [
     [jaPath, jaPath, enPath, priority],
@@ -1839,22 +2047,9 @@ function sitemap() {
     <changefreq>monthly</changefreq>
     <priority>${priority}</priority>
   </url>`).join("\n");
-  const claudeCodePath = standaloneServices["claude-code-training"].ja.path;
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${pairedEntries}
-  <url>
-    <loc>${origin}${claudeCodePath}</loc>
-    <lastmod>${dateOf(claudeCodePath)}</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>${origin}${privacyPolicy.path}</loc>
-    <lastmod>${dateOf(privacyPolicy.path)}</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
-  </url>
 </urlset>
 `;
 }
@@ -1868,7 +2063,9 @@ const outputs = new Map([
   ["en/cases/index.html", caseIndexPage("en")],
   ["services/claude-code-training/index.html", servicePage("claude-code-training", "ja")],
   ["pricing/index.html", pricingPage("ja")],
-  ["privacy/index.html", privacyPage()],
+  ["privacy/index.html", privacyPage("ja")],
+  ["en/privacy/index.html", privacyPage("en")],
+  ["en/services/claude-code-training/index.html", servicePage("claude-code-training", "en")],
   ["en/pricing/index.html", pricingPage("en")],
 ]);
 

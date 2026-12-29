@@ -29,8 +29,8 @@
   <meta name="twitter:description" content="RAG systems for internal documents, knowledge search and employee FAQ responses. A PoC tests real questions, answer quality and source evidence so business fit can be evaluated before the document scope is expanded.">
   <meta name="twitter:image" content="https://masanari-ryu.com/og-main.png">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a2443'/%3E%3Cpath d='M15 18h10l7 12 7-12h10L36 39v9h-8v-9z' fill='%234fa8f5'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="/styles.75e09ddd.css">
-  <link rel="stylesheet" href="/image-styles.29ac2dec.css">
+  <link rel="stylesheet" href="/styles.f4fcfe7f.css">
+  <link rel="stylesheet" href="/image-styles.c05ddb1c.css">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -99,11 +99,14 @@
       <div class="service-detail-bg" aria-hidden="true"></div>
       <div class="container">
         <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/en/">Home</a></li><li><a href="/en/#services">Services</a></li><li><a href="/en/services/poc">AI Solutions & PoC Development</a></li><li aria-current="page">RAG Development & Internal Knowledge Search</li></ol></nav>
-        <div class="service-detail-copy reveal"><p class="eyebrow">SERVICE 08</p><h1>RAG Development & Internal Knowledge Search</h1><p>RAG systems for internal documents, knowledge search and employee FAQ responses. A PoC tests real questions, answer quality and source evidence so business fit can be evaluated before the document scope is expanded.</p><div class="card-tags"><span>RAG</span><span>Internal Search</span><span>FAQ Chatbot</span><span>PoC</span></div></div>
+        <div class="service-detail-copy reveal"><p class="eyebrow">SERVICE 08</p><h1>RAG Development & Internal Knowledge Search</h1><div class="service-intro"><p>RAG (retrieval-augmented generation) searches your internal documents and has AI answer based on what it finds. General-purpose AI can answer even when it does not know; referring it to internal documents as evidence is a way to improve accuracy.</p><p>Policies, business manuals, past inquiries, meeting minutes: the aim is that information you have accumulated but cannot find comes back when you ask for it.</p><p>RAG does not work just because it is installed, however. <strong>If the source documents are not in order, accuracy will not improve.</strong> This is why projects often begin with redesigning business manuals.</p></div><div class="card-tags"><span>RAG</span><span>Internal Search</span><span>FAQ Chatbot</span><span>PoC</span></div></div>
       </div>
     </section>
-    <div class="service-image-band"><div class="container"><figure class="section-visual service-page-visual reveal"><img src="/portfolio-business.webp" width="1672" height="941" loading="lazy" decoding="async" alt="Business analysis workspace with laptop and charts"></figure></div></div>
-    <section class="section service-topics"><div class="container"><div class="detail-heading reveal"><p class="eyebrow">SCOPE</p><h2>What I Support</h2></div><ul class="topic-list"><li class="reveal">Document preparation and search-scope design</li><li class="reveal">RAG-based internal knowledge search</li><li class="reveal">Internal FAQ responses with verifiable sources</li><li class="reveal">PoC evaluation of answer quality and business fit</li></ul></div></section>
+    <div class="service-image-band"><div class="container"><link rel="stylesheet" href="/diagram.997e1a2d.css"><figure class="diagram">
+      <div class="diagram-stage" role="group" aria-label="Basic structure of RAG (concept diagram)"><picture><source media="(max-width: 899px)" srcset="/diagram-en-rag-tall.svg?v=2f2da51a" width="460" height="1229"><img src="/diagram-en-rag-wide.svg?v=202d16f1" width="1382" height="473" alt="Preparation: relevant internal documents are selected, split by heading and turned into a search index. In use: passages related to an employee's question are retrieved; if there is evidence, generative AI answers and shows its source, and if not, the question goes to a person and the documents are updated" loading="lazy" decoding="async" draggable="false"></picture></div>
+      <div class="diagram-bar"><figcaption>Basic structure of RAG (concept diagram)</figcaption><div class="diagram-controls" role="group" aria-label="Diagram controls" hidden><button type="button" data-zoom="out" aria-label="Zoom out">−</button><button type="button" data-zoom="in" aria-label="Zoom in">＋</button><button type="button" data-zoom="reset">Fit</button></div></div>
+    </figure><script src="/diagram.cef08e04.js" defer></script></div></div>
+    <section class="section service-topics"><div class="container"><div class="detail-heading reveal"><p class="eyebrow">SCOPE</p><h2>What I Support</h2></div><ul class="topic-list"><li class="reveal topic-detail"><h3>RAG over internal documents</h3><p>The design covers which documents to include, how to load them and how answers show their sources.</p></li><li class="reveal topic-detail"><h3>Automating internal FAQs and inquiries</h3><p>We start with the help desks that receive the same questions again and again.</p></li><li class="reveal topic-detail"><h3>Integration into AI chatbots</h3><p>Whatever branching can handle is answered by rules, and only questions that need judgment are passed to AI.</p></li><li class="reveal topic-detail"><h3>PoC to test business fit</h3><p>Before full development, you get something you can actually try and judge. Finding out that it does not fit is also valuable.</p></li><li class="reveal topic-detail"><h3>Organizing and structuring source documents</h3><p>Where needed, this is handled as a redesign of your business manuals.</p></li></ul></div></section>
 
     <section class="section related-section"><div class="container">
       <div class="detail-heading reveal"><p class="eyebrow">RELATED PROJECTS</p><h2>Related Work</h2></div>
@@ -112,10 +115,17 @@
       </div>
     </div></section>
     <section class="case-related-service service-parent-section"><div class="container"><div class="case-related-card reveal"><div><p class="eyebrow">PARENT SERVICE</p><h2>Parent Service</h2><h3>AI Solutions & PoC Development</h3><p>We prototype RAG-based internal knowledge search and FAQ responses, then test AI-agent automation and no-code or low-code operation where appropriate. Teams can use the prototype to validate business fit before full-scale development.</p></div><a class="button button-primary" href="/en/services/poc">View parent service<b aria-hidden="true">→</b></a></div></div></section>
-
+    <section class="section faq-section"><div class="container">
+      <div class="detail-heading reveal"><p class="eyebrow">FAQ</p><h2>Frequently Asked Questions</h2></div>
+      <div class="faq-list">
+        <article class="faq-item reveal"><h3>Can we start even if our internal documents are not organized?</h3><p>Yes, but accuracy depends on the state of the documents. We first build a prototype with a narrow scope and find out what needs to be put in order for practical use. Organizing the documents can also be part of the project.</p></article>
+        <article class="faq-item reveal"><h3>How soon can we try it?</h3><p>It depends on the scope. If we limit it to one department and one type of document rather than the whole company, you can have something to try in a short time. Starting small and then deciding helps limit rework.</p></article>
+        <article class="faq-item reveal"><h3>Can you handle documents that contain confidential information?</h3><p>Please talk to me from the stage of deciding how they should be handled. The structure changes according to which information may be passed where, your internal policies and your contracts. It is fine if your requirements are not settled yet.</p></article>
+      </div>
+    </div></section>
     <section class="service-contact"><div class="container service-contact-inner reveal"><div><p class="eyebrow">CONTACT</p><h2>Let's discuss your AI, DX or training project.</h2><p>Early-stage inquiries are welcome.</p></div><a class="button button-primary" href="/en/#contact">Contact<b aria-hidden="true">↗</b></a></div></section>
   </main>
-  <footer class="site-footer"><div class="container footer-inner"><a href="/en/" class="brand footer-brand"><span class="brand-copy"><strong>Masanari Ryu</strong><small>AI / DX CONSULTANT</small></span></a><p>© 2026 Masanari Ryu</p><a href="#top" class="footer-top">Back to top ↑</a></div></footer>
+  <footer class="site-footer"><div class="container footer-inner"><a href="/en/" class="brand footer-brand"><span class="brand-copy"><strong>Masanari Ryu</strong><small>AI / DX CONSULTANT</small></span></a><p>© 2026 Masanari Ryu</p><a href="/en/privacy" class="footer-privacy">Privacy Policy</a><a href="#top" class="footer-top">Back to top ↑</a></div></footer>
   <button class="back-to-top" type="button" aria-label="Back to top">↑</button>
   <script src="/script.74f5ad1d.js"></script>
 </body>

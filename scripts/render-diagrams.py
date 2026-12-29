@@ -1,4 +1,4 @@
-# diagrams/*.mmd から dist/diagram-<名前>-{wide,tall}.svg を生成する。図を直したときだけ実行する。
+# diagrams/*.mmd から dist/diagram-<名前>-{wide,tall}.svg を、diagrams/en/*.mmd から dist/diagram-en-<名前>-{wide,tall}.svg を生成する。図を直したときだけ実行する。
 # 準備: npm i --no-save mermaid@11 && pip install playwright && playwright install chromium
 # 実行: python3 scripts/render-diagrams.py [mermaid.min.js のパス]
 import hashlib, pathlib, re, sys
@@ -29,7 +29,8 @@ with sync_playwright() as p:
     page = browser.new_page()
     page.set_content('<html lang="ja"><body></body></html>')
     page.add_script_tag(path=library)
-    for source in sorted((root / 'diagrams').glob('*.mmd')):
+    for source in sorted((root / 'diagrams').glob('**/*.mmd')):
+        prefix = 'en-' if source.parent.name == 'en' else ''
         code = source.read_text(encoding='utf-8')
         digest = hashlib.sha256(code.encode()).hexdigest()[:12]
         for variant, layouts in LAYOUTS.items():
@@ -51,6 +52,6 @@ with sync_playwright() as p:
               el.setAttribute('width', Math.ceil(w)); el.setAttribute('height', Math.ceil(h)); el.removeAttribute('style');
               return new XMLSerializer().serializeToString(el);
             }''', text)
-            (root / f'dist/diagram-{source.stem}-{variant}.svg').write_text(f'<!-- source:{digest} -->\n{svg}\n', encoding='utf-8')
-            print(source.stem, variant, re.search(r'viewBox="([^"]+)"', svg).group(1))
+            (root / f'dist/diagram-{prefix}{source.stem}-{variant}.svg').write_text(f'<!-- source:{digest} -->\n{svg}\n', encoding='utf-8')
+            print(prefix + source.stem, variant, re.search(r'viewBox="([^"]+)"', svg).group(1))
     browser.close()

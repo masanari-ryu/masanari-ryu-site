@@ -171,10 +171,18 @@ const routeSpecs = [
     path: "/services/claude-code-training",
     lang: "ja",
     pair: null,
-    hreflang: false,
+    pair: "/en/services/claude-code-training",
     title: "法人向けClaude Code研修｜AIコーディング・開発効率化研修 | 劉 政成",
     h1: "法人向けClaude Code研修",
     description: "Claude Codeを使ったAIコーディングの法人向けハンズオン研修です。エンジニア・非エンジニアそれぞれの業務に合わせて内容を調整し、社内環境や利用ルールを確認したうえでオンライン・対面で実施します。",
+  },
+  {
+    path: "/en/services/claude-code-training",
+    lang: "en",
+    h1: "Corporate Claude Code Training",
+    pair: "/services/claude-code-training",
+    title: "Corporate Claude Code Training | AI Coding Workshops | Masanari Ryu",
+    description: "Hands-on corporate training in AI coding with Claude Code. Content is adjusted for engineers and non-engineers, and sessions are held online or on-site after confirming your internal environment and usage rules.",
   },
   {
     path: "/en/",
@@ -326,7 +334,7 @@ const routeSpecs = [
     pair: "/cases/corporate-training",
     title: "Case Study | Enterprise IT Infrastructure Training | Masanari Ryu",
     h1: "Enterprise IT Infrastructure Training",
-    description: "A case study on an IT infrastructure program for approximately 250 participants, supporting six groups of around 30 people through online Q&A and discussion facilitation.",
+    description: "A case study on an IT infrastructure program for approximately 250 participants, supporting six groups totaling around 30 people through online Q&A and discussion facilitation.",
   },
 ];
 
@@ -578,10 +586,8 @@ for (const [path, questions] of Object.entries(faqQuestions)) {
   assert.doesNotMatch(html, /FAQPage/, `${path} must not include FAQPage structured data`);
 }
 assert.match(rootHtml, /src="\/portfolio-business\.webp"/);
-assert.match(htmlByPath.get("/en/services/consulting"), /src="\/portfolio-business\.webp"/);
-assert.match(htmlByPath.get("/en/services/bpr"), /src="\/portfolio-business\.webp"/);
-for (const path of ["consulting", "bpr", "poc", "n8n", "gas", "rag"].map((name) => `/services/${name}`).concat(["manual-redesign", "ai-chatbot", "internal-enablement"].map((name) => `/cases/${name}`))) {
-  const name = path.split("/").pop();
+for (const path of ["", "/en"].flatMap((prefix) => ["consulting", "bpr", "poc", "n8n", "gas", "rag"].map((name) => `${prefix}/services/${name}`).concat(["manual-redesign", "ai-chatbot", "internal-enablement"].map((name) => `${prefix}/cases/${name}`)))) {
+  const name = (path.startsWith("/en") ? "en-" : "") + path.split("/").pop();
   const html = htmlByPath.get(path);
   assert.match(html, /<figure class="diagram">/, path);
   for (const variant of ["wide", "tall"]) {
@@ -592,8 +598,9 @@ for (const path of ["consulting", "bpr", "poc", "n8n", "gas", "rag"].map((name) 
     assert.match(response.headers.get("content-type"), /^image\/svg\+xml/, url);
   }
 }
-for (const [path, html] of htmlByPath) if (path.startsWith("/en")) assert.doesNotMatch(html, /diagram/, path);
-assert.match(htmlByPath.get("/en/services/poc"), /src="\/portfolio-business\.webp"/);
+for (const [path, html] of htmlByPath) assert.doesNotMatch(html, />undefined<|undefined"/, path);
+// 英語ページに日本語を残さない（言語切り替えのリンク先などのURLは対象外）
+for (const [path, html] of htmlByPath) if (path.startsWith("/en")) assert.doesNotMatch(html, /[ぁ-んァ-ヶ一-龥]/, path);
 assert.match(htmlByPath.get("/services/training"), /src="\/portfolio-business\.webp"/);
 assert.match(rootHtml, /href="\/cases"/);
 assert.match(englishRoot, /href="\/en\/cases"/);
@@ -659,7 +666,7 @@ assert.match(htmlByPath.get("/services/training"), /href="\/services\/dify"/);
 assert.match(htmlByPath.get("/services/training"), /href="\/services\/gas"/);
 assert.match(htmlByPath.get("/services/training"), /<span class="result-index">03<\/span>[\s\S]*?href="\/services\/claude-code-training"/);
 assertLinkText(htmlByPath.get("/services/training"), "/services/claude-code-training", "Claude Code / AIコーディング", "training topic link");
-assert.doesNotMatch(htmlByPath.get("/en/services/training"), /claude-code-training/);
+assertLinkText(htmlByPath.get("/en/services/training"), "/en/services/claude-code-training", "Claude Code / AI Coding", "English training topic link");
 assert.match(htmlByPath.get("/services/poc"), /href="\/services\/n8n"/);
 assert.match(htmlByPath.get("/services/poc"), /href="\/services\/rag"/);
 assert.match(htmlByPath.get("/services/dify"), /href="\/services\/training"/);
@@ -691,18 +698,17 @@ assert.equal(englishRootRedirect.headers.get("location"), `${origin}/en/`);
 const caseSlashRedirect = await worker.fetch(new Request(`${origin}/cases/ai-chatbot/`), env, ctx);
 assert.equal(caseSlashRedirect.status, 301);
 assert.equal(caseSlashRedirect.headers.get("location"), `${origin}/cases/ai-chatbot`);
-const missingEnglishClaudeTraining = await worker.fetch(new Request(`${origin}/en/services/claude-code-training`), env, ctx);
-assert.equal(missingEnglishClaudeTraining.status, 404);
+const englishPrivacy = await (await worker.fetch(new Request(`${origin}/en/privacy`), env, ctx)).text();
+assert.match(englishPrivacy, /<h1>Privacy Policy<\/h1>/);
+assert.match(englishPrivacy, /hreflang="ja" href="https:\/\/masanari-ryu\.com\/privacy"/);
+assert.match(englishRoot, /href="\/en\/privacy"/);
 
 const sitemapResponse = await worker.fetch(new Request(`${origin}/sitemap.xml`), env, ctx);
 assert.equal(sitemapResponse.status, 200);
 const sitemap = await sitemapResponse.text();
-assert.equal((sitemap.match(/<loc>/g) ?? []).length, 34);
+assert.equal((sitemap.match(/<loc>/g) ?? []).length, 36);
 assert.doesNotMatch(sitemap, /<loc>[^<]*\/secret<\/loc>/);
-assert.equal((sitemap.match(/hreflang="x-default"/g) ?? []).length, 32);
-const claudeSitemapEntry = sitemap.match(/<url>\s*<loc>https:\/\/masanari-ryu\.com\/services\/claude-code-training<\/loc>[\s\S]*?<\/url>/)?.[0] ?? "";
-assert.ok(claudeSitemapEntry, "Claude Code training sitemap entry");
-assert.doesNotMatch(claudeSitemapEntry, /hreflang=/);
+assert.equal((sitemap.match(/hreflang="x-default"/g) ?? []).length, 36);
 
 const oldHost = await worker.fetch(new Request("https://ryu.masanari75.workers.dev/secret?from=old"), env, ctx);
 assert.equal(oldHost.status, 301);

@@ -45,7 +45,7 @@
   },
   "/services/gas": {
     "hash": "8e1a19e5fcce62eb",
-    "date": "2026-12-28"
+    "date": "2026-12-29"
   },
   "/services/rag": {
     "hash": "cab6ef3f8db55028",
@@ -57,7 +57,7 @@
   },
   "/cases/ai-chatbot": {
     "hash": "2c2dd81fbcc9071b",
-    "date": "2026-12-28"
+    "date": "2026-12-29"
   },
   "/cases/internal-enablement": {
     "hash": "af6d90ee1db44eec",
@@ -70,5 +70,77 @@
   "/privacy": {
     "hash": "72ddd491761c304e",
     "date": "2026-12-28"
+  },
+  "/en/lab": {
+    "hash": "40ed7e36cdbd22f1",
+    "date": "2026-12-29"
+  },
+  "/en": {
+    "hash": "da7d50f30dd162e3",
+    "date": "2026-12-29"
+  },
+  "/en/cases": {
+    "hash": "a21231a817a1c831",
+    "date": "2026-12-29"
+  },
+  "/en/privacy": {
+    "hash": "b9ab73a9bda066f9",
+    "date": "2026-12-29"
+  },
+  "/en/services/claude-code-training": {
+    "hash": "1dbfa0cc2a55cca9",
+    "date": "2026-12-29"
+  },
+  "/en/pricing": {
+    "hash": "ceab807cd4ef1edb",
+    "date": "2026-12-29"
+  },
+  "/en/services/consulting": {
+    "hash": "965a6a312ffe6077",
+    "date": "2026-12-29"
+  },
+  "/en/services/bpr": {
+    "hash": "9d3aa9f01b577768",
+    "date": "2026-12-29"
+  },
+  "/en/services/poc": {
+    "hash": "3373ed32c8dbd01d",
+    "date": "2026-12-29"
+  },
+  "/en/services/training": {
+    "hash": "b2f89533d3f81565",
+    "date": "2026-12-29"
+  },
+  "/en/services/dify": {
+    "hash": "e4ad09c16fe8ab75",
+    "date": "2026-12-29"
+  },
+  "/en/services/n8n": {
+    "hash": "2029541c3f08dc43",
+    "date": "2026-12-29"
+  },
+  "/en/services/gas": {
+    "hash": "0d266853dbc06392",
+    "date": "2026-12-29"
+  },
+  "/en/services/rag": {
+    "hash": "351205252b7b0d66",
+    "date": "2026-12-29"
+  },
+  "/en/cases/manual-redesign": {
+    "hash": "55335f18cd19c88d",
+    "date": "2026-12-29"
+  },
+  "/en/cases/ai-chatbot": {
+    "hash": "6b028d972d002e4b",
+    "date": "2026-12-29"
+  },
+  "/en/cases/internal-enablement": {
+    "hash": "e60b792a4a592889",
+    "date": "2026-12-29"
+  },
+  "/en/cases/corporate-training": {
+    "hash": "54a683e60284c2c2",
+    "date": "2026-12-29"
   }
 }

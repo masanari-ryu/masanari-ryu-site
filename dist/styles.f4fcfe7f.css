@@ -45,7 +45,7 @@
 
 .price{font-size:clamp(1.5rem,3vw,2.1rem)!important;font-weight:700;color:var(--navy)!important;margin-bottom:8px!important}
 
-/* 日本語トップ：実績の数字、見出しの折り返し、顔写真 */
+/* トップ：実績の数字、見出しの折り返し、顔写真 */
 .phrase{display:inline-block}
 .hero-stats{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);margin:0;padding-top:20px;border-top:1px solid rgba(10,36,67,.13)}
 .hero-stats div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:8px;padding:0 24px;border-left:1px solid rgba(10,36,67,.13)}
@@ -53,10 +53,10 @@
 .hero-stats dt{color:var(--muted);font-size:13px;line-height:1.6}
 .hero-stats dd{margin:0;color:var(--blue);font-family:Georgia,serif;font-size:clamp(2rem,3vw,2.75rem);line-height:1}
 .hero-stats small{margin-left:2px;font-size:.45em}
-html[lang="ja"] .hero-grid{min-height:calc(100vh - 78px);align-content:center;gap:36px 4vw;padding-block:44px 32px}
+html[lang] .hero-grid{min-height:calc(100vh - 78px);align-content:center;gap:36px 4vw;padding-block:44px 32px}
 .about-photo{display:block;width:min(100%,260px);height:auto;margin:32px 0 24px}
 @media(max-width:680px){
-html[lang="ja"] .hero-grid{min-height:0;gap:26px;padding-block:44px 48px}
+html[lang] .hero-grid{min-height:0;gap:26px;padding-block:44px 48px}
 .hero-stats{order:1;grid-template-columns:1fr;padding-top:0}
 .hero-art{order:2}
 .hero-stats div,.hero-stats div:first-child{display:grid;grid-template-columns:7.4rem 1fr;align-items:center;gap:12px;padding:12px 0;border-left:0;border-bottom:1px solid rgba(10,36,67,.13)}

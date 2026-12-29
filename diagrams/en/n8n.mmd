@@ -1,0 +1,15 @@
+flowchart LR
+  a["`**Request arrives**
+Email or form`"] --> c{"Fixed<br>steps?"}
+  c -->|Yes| r["`**Handled by rules**
+Transfer, totals, notices`"]
+  c -->|No| d{"Can AI<br>handle it?"}
+  d -->|Yes| ai["`**Handled by AI**
+Classify, summarize, draft`"]:::key --> k["`**Checked by a person**
+Edit and approve`"]
+  d -->|No| h["`**Decided by a person**
+Handles exceptions`"]
+  r --> out["`**Recorded and done**
+Logged and notified`"]
+  k --> out
+  h --> out

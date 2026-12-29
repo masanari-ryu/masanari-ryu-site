@@ -13,17 +13,17 @@
 | チャット、相談の転記、ランチャー | `dist/concierge.js`、`dist/concierge.css` |
 | オペレーター写真 | `dist/operator-photo.webp`（144px。元画像は `dist/operator-photo.png` で、配信しない） |
 | 裏ページ（`/secret`） | `dist/secret.html`、`dist/secret.css`、`dist/secret.js`（カウンター、掲示板、ハエたたき）、`dist/secret-games.js`（迷宮、レース）、`dist/secret-dialup.js`（開いたときの接続演出と音）、`dist/secret-*.webp` |
-| 劉政成の顔写真（日本語トップのABOUT） | `dist/profile-ryu.webp` |
+| 劉政成の顔写真（日英トップのABOUT） | `dist/profile-ryu.webp` |
 | 問い合わせフォームの送信と表示 | `dist/script.js` |
-| 日本語ページのMermaid図（コード、表示と操作） | `diagrams/*.mmd`、`dist/diagram.js`、`dist/diagram.css`。キャプションと代替テキストは `scripts/generate-pages.mjs` の `diagrams` |
+| Mermaid図（コード、表示と操作） | 日本語は `diagrams/*.mmd`、英語は `diagrams/en/*.mmd`、`dist/diagram.js`、`dist/diagram.css`。キャプションと代替テキストは `scripts/generate-pages.mjs` の `diagrams` と `diagramsEn` |
 | サイトのページとフォームのHTML | `scripts/generate-pages.mjs` |
-| 日本語ページのサイトマップ更新日 | `scripts/lastmod.json`（本文などが変わるとビルドが更新する。生成物と一緒にコミット） |
+| サイトマップの更新日（日英） | `scripts/lastmod.json`（本文などが変わるとビルドが更新する。生成物と一緒にコミット） |
 | `/api/concierge` のプロンプト・構造化出力と `/api/contact` のメール送信 | `worker/runtime.js` |
 | D1の設定とマイグレーション | `.openai/hosting.json`、`db/schema.ts`、`drizzle/` |
 
 `dist/` には編集元と生成物が混在する。表にあるハッシュなしのJS・CSSを編集し、生成HTML、ハッシュ付きのJS・CSS、`dist/server/index.js` は `npm run build` で再生成する。ビルド後は生成物を含む差分を確認する。
 
-図は実行時にMermaidを読み込まず、事前に生成した `dist/diagram-*-{wide,tall}.svg` を表示する。`.mmd` を直したら `python3 scripts/render-diagrams.py` で再生成してコミットする（準備は同ファイルの冒頭。SVGが古いとビルドが失敗する）。1つの `.mmd` から横長（PC）と縦長（幅899px以下）の2種類を作る。`%%wide:` `%%tall:` で始まる行は片方だけに使う。図は等倍（枠の幅いっぱい）で表示し、縮小もできる。「全体表示」は一画面に収まる大きさにする。事例の図は掲載内容にある工程だけで描く。図を増やすときは `scripts/build-worker.mjs` の `staticFiles` にも名前を足す。
+図は実行時にMermaidを読み込まず、事前に生成した `dist/diagram-*-{wide,tall}.svg`（英語は `dist/diagram-en-*`）を表示する。日本語の図を直したら英語の図も合わせる。`.mmd` を直したら `python3 scripts/render-diagrams.py` で再生成してコミットする（準備は同ファイルの冒頭。SVGが古いとビルドが失敗する）。1つの `.mmd` から横長（PC）と縦長（幅899px以下）の2種類を作る。`%%wide:` `%%tall:` で始まる行は片方だけに使う。図は等倍（枠の幅いっぱい）で表示し、縮小もできる。「全体表示」は一画面に収まる大きさにする。事例の図は掲載内容にある工程だけで描く。図を増やすときは `scripts/build-worker.mjs` の `staticFiles` にも名前を足す。
 
 ## ローカルで確認する
 
@@ -51,6 +51,7 @@ git diff --check
 
 - 裏ページは管理人の人柄を伝えるページ。入口は右上の3本線メニューの「SECRET PAGE」だけにする。「100の質問」の答えは劉本人の回答だけを載せる。迷宮は、ねこを助けてから出口の階段を上がると、草原の一枚絵で終わる。2つのゲームと接続演出はオリジナルで、既存のゲームやOSの画面、名前、音源を写さない。接続演出の窓は、青を基調にした独自の配色。音は録音を使わず、モデムの通信手順にならって `modemSound` が計算する（約14秒）。接続演出は、音の自動再生が許されていれば自動で始まり、許されていなければ「接続する」で始まる。「次へ」で飛ばし、「前へ」「×」「キャンセル」とEscキーで前のページ（なければ表のトップ）へ戻る。掲示板は「管理人」の名前とURLを拒否し、同じ送信元は30秒に1回・1日10回まで。書き込みの削除機能はない（D1で直接消す）。
 
+- 英語ページは日本語ページと同じ構成にそろえてあり、日本語の内容を変えたら英語も直す。AIコンシェルジュと裏ページは日本語だけ。英語ページに日本語が残るとテストが失敗する。
 - 日本語トップの大見出しは `phrases()` の「｜」の位置でだけ折り返す。最初の画面の実績の数字は、本文にある実績と同じ値にそろえる。
 
 ## 本番設定と公開
@@ -58,5 +59,5 @@ git diff --check
 - 設定は `wrangler.jsonc`。ビルドは `npm run build`、Deploy command は `npx wrangler d1 migrations apply DB --remote && npx wrangler deploy`（ダッシュボード側の設定）。
 - `OPENAI_API_KEY` と `RESEND_API_KEY` は Cloudflare のシークレットに登録する。リポジトリやチャットに書かない。`OPENAI_MODEL` は `gpt-6.2-sol`。
 - カウンターとランキングは `drizzle/0003_import_sites_data.sql` で引き継いだ。掲示板は初期投稿のみだったため移行していない。
-- プライバシーポリシー（`/privacy`、日本語のみ）は `scripts/generate-pages.mjs` の `privacyPage`。外部サービス、Cookie、保存期間、送信内容を変えたら記載も直す。Resend は無料プラン（保存30日）、Workers は無料プラン（動作記録は最長7日）、OpenAI の入出力共有はオフ、Cloudflare Web Analytics は有効であることを、2026-12-28 に管理画面で確認した。
+- プライバシーポリシー（`/privacy` と英訳の `/en/privacy`。相違があれば日本語版を優先）は `scripts/generate-pages.mjs` の `privacyPage`。外部サービス、Cookie、保存期間、送信内容を変えたら記載も直す。Resend は無料プラン（保存30日）、Workers は無料プラン（動作記録は最長7日）、OpenAI の入出力共有はオフ、Cloudflare Web Analytics は有効であることを、2026-12-28 に管理画面で確認した。
 - 料金は `scripts/generate-pages.mjs` の `pricingItems`（日本語）と `pricingItemsEn`（英語）、`worker/runtime.js` の指示文の3か所をそろえる。「当方の料金」は、AI研修（半日〜1日。半日でも同じ）の税別10万円〜と、小規模チャットボット・試作の税別5万円〜。ほかは一般的な相場の目安。

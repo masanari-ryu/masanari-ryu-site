@@ -1,0 +1,23 @@
+flowchart LR
+  subgraph prep["Preparation: make internal documents searchable"]
+    direction __SUB__
+    docs["`**Internal documents**
+Policies, manuals
+Past inquiries, minutes`"] --> pick["`**Select documents**
+Remove old and duplicate`"] --> split["`**Split by heading**
+Add title and version`"] --> index[("`**Search index**
+Text, source, access rights`")]
+  end
+  subgraph ask["In use: answer questions"]
+    direction __SUB__
+    q["`**Employee's question**
+“What is the travel limit?”`"] --> search["`**Search related passages**
+Only permitted documents`"] --> found{"Evidence<br>found?"}
+    found -->|Yes| ai["`**Generative AI answers**
+Based on the documents`"]:::key --> ans["`**Show answer and source**
+e.g. travel policy`"]
+    found -->|No| person["`**Hand to a person**
+No guessing`"] -.-> fix["`**Update documents**
+Answerable next time`"]
+  end
+  prep -->|uses the search index| ask

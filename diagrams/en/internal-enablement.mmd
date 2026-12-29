@@ -1,0 +1,14 @@
+flowchart LR
+  subgraph data["Automated data transfer"]
+    direction __SUB__
+    a1["Data transfer"] --> a2["`**Automated**
+Google Apps Script`"]:::key --> a3["Less manual effort<br>and human error"]
+  end
+  subgraph news["Production brought in-house"]
+    direction __SUB__
+    b1["`**AI-assisted drafting**
+Dify, ChatGPT`"]:::key --> b2["`**Newsletter production**
+Canva`"]:::key --> b3["`**In-house**
+Previously outsourced work`"]
+  end
+  data ~~~ news
