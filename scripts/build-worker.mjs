@@ -65,6 +65,7 @@ const staticFiles = [
   "operator-photo.webp",
   "profile-ryu.webp",
   "secret-kimchi.webp",
+  "secret-cd-wagon.webp",
   "secret-banner-chat.webp",
   "secret-banner-toybox.webp",
   ...["consulting", "bpr", "poc", "n8n", "gas", "rag", "manual-redesign", "ai-chatbot", "internal-enablement"].flatMap((name) => [`diagram-${name}-wide.svg`, `diagram-${name}-tall.svg`]),
