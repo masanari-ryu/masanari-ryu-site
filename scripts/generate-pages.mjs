@@ -153,17 +153,16 @@ const pages = {
     number: "02",
     ja: {
       path: "/services/training",
-      title: "法人向け生成AI研修・Difyハンズオン | 劉 政成",
+      title: "法人向け生成AI研修・ハンズオン研修 | 劉 政成",
       h1: "法人向けAI・IT研修",
       description: "企業研修・社内研修・セミナー形式に対応し、人材育成の一環としてDX人材を育てる実務型カリキュラムを設計します。約250名規模のITインフラ研修では約30名を担当。担当グループで満足度90〜98%を記録しており、Google Apps Script、Google Workspace、Claude Codeはいずれも対応テーマです。",
       tags: ["Training Design", "Hands-on", "Enablement"],
-      related: ["claudeTraining", "difyTraining", "hqTraining", "smeTraining", "infraTraining"],
+      related: ["claudeTraining", "infraTraining", "hqTraining", "smeTraining", "difyTraining"],
       topics: [
         "生成AI活用（ChatGPT / Claude / Gemini / Microsoft 365 Copilot）",
-        "Dify ハンズオン",
         { text: "Claude Code / AIコーディング", href: "/services/claude-code-training" },
-        "n8n・Make による業務自動化",
         "Google Workspace / Google Apps Script",
+        "ノーコードツールによるAIアプリ作成・業務自動化（n8n / Make / Difyなど）",
         "AIリテラシー・プロンプト設計",
       ],
       faqs: [
@@ -183,17 +182,16 @@ const pages = {
     },
     en: {
       path: "/en/services/training",
-      title: "Corporate Generative AI Training & Dify Hands-on | Masanari Ryu",
+      title: "Corporate Generative AI Training & Hands-on Workshops | Masanari Ryu",
       h1: "Corporate AI & IT Training",
       description: "Programs are available as corporate training, internal training or seminars, with practical curricula designed to develop people who can apply DX at work. In an IT infrastructure program for approximately 250 participants, supported around 30 learners, with 90–98% satisfaction in groups supported; Google Apps Script, Google Workspace and Claude Code are available training topics.",
       tags: ["Training Design", "Hands-on", "Enablement"],
-      related: ["infraTraining", "difyTraining", "hqTraining", "smeTraining"],
+      related: ["claudeTraining", "infraTraining", "hqTraining", "smeTraining", "difyTraining"],
       topics: [
         "Generative AI Use (ChatGPT / Claude / Gemini / Microsoft 365 Copilot)",
-        "Dify Hands-on Workshops",
         { text: "Claude Code / AI Coding", href: "/en/services/claude-code-training" },
-        "Workflow Automation with n8n and Make",
         "Google Workspace / Google Apps Script",
+        "AI Apps & Workflow Automation with No-code Tools (n8n, Make, Dify and others)",
         "AI Literacy & Prompt Design",
       ],
       faqs: [
@@ -211,7 +209,7 @@ const pages = {
         },
       ],
     },
-    children: ["dify", "gas", "claude-code-training"],
+    children: ["claude-code-training", "gas", "dify"],
   },
   dify: {
     number: "05",
@@ -686,7 +684,7 @@ const standaloneServices = {
         },
         {
           title: "エンジニア向け・非エンジニア向けの調整",
-          description: "エンジニア向けには既存コードの調査・改修・テストを中心に、非エンジニア向けには定型作業の自動化を中心に、題材と進行速度を分けます。非エンジニア向けには環境構築の補助手順も用意します。Difyハンズオンで代替手順やアカウント作成方法を案内し、受講者全員が演習を最後まで完了できるよう支援した経験を、進行設計に活かします。",
+          description: "エンジニア向けには既存コードの調査・改修・テストを中心に、非エンジニア向けには定型作業の自動化を中心に、題材と進行速度を分けます。非エンジニア向けには環境構築の補助手順も用意します。AIアプリ作成のハンズオン研修で代替手順やアカウント作成方法を案内し、受講者全員が演習を最後まで完了できるよう支援した経験を、進行設計に活かします。",
         },
         {
           title: "社内環境・セキュリティを考慮した実施",
@@ -738,7 +736,7 @@ const standaloneServices = {
       related: ["claudeTraining", "infraTraining"],
       topicEyebrow: "TRAINING MENU",
       topicHeading: "Example Topics & Curriculum",
-      topics: [{"title": "Who it is for", "items": ["Companies with in-house engineers who want to improve development efficiency", "Departments where non-engineers want to automate routine work", "IT departments considering a company-wide rollout of AI coding"]}, {"title": "What participants will be able to do", "items": ["Investigate and modify existing code using natural language", "Turn repetitive work into scripts", "Review AI output and decide whether to adopt it", "Use the tool safely within company rules"]}, {"title": "Example topics", "description": "Topics are adjusted to the department, participants' experience, available environment and the work they want to do afterward.", "items": ["Basic operation of Claude Code and how to give instructions", "Investigating the structure and behavior of an existing codebase", "Making small modifications and running tests", "Creating scripts that automate repetitive work", "Reviewing generated code and deciding whether to adopt it"]}, {"title": "Example curriculum", "description": "The curriculum is designed around the participants' work and prior knowledge.", "items": ["Lecture: what Claude Code can and cannot do, and points to watch", "Demonstration: investigating, modifying and testing existing code", "Hands-on: basic operations, step by step", "Exercise: practice with material close to real work", "Q&A: questions about operation and internal use"]}, {"title": "Hands-on format", "description": "Lectures, instructor demonstrations, participants' own hands-on work, exercises and Q&A are combined, so that participants deepen their understanding by operating the tool rather than only listening."}, {"title": "Adjusting for engineers and non-engineers", "description": "For engineers, the focus is on investigating, modifying and testing existing code. For non-engineers, it is on automating routine work. Material and pace are set separately, and supplementary setup instructions are prepared for non-engineers. The program design draws on a Dify workshop in which alternative procedures and account guidance helped every participant complete the exercise."}, {"title": "Internal environment and security", "description": "Before designing the training, we confirm the available tools, network restrictions, how far code may leave the company, account preparation and internal usage rules. Exercise code and the way the session is run are adjusted accordingly."}, {"title": "Online or on-site", "description": "Both are available. Online sessions combine screen sharing with hands-on work, and questions are handled while checking participants' progress. Tool access and account preparation are also confirmed in advance."}, {"title": "About the instructor", "description": "As a generative AI / DX consultant and corporate trainer, I design training from both the advisory and the implementation side.", "items": ["Works with Claude Code, GitHub Copilot and Cursor as AI development tools", "Development experience with Python, JavaScript, Java, FastAPI and more", "Able to implement solutions directly, not only propose them", "Supported around 30 learners in an IT infrastructure program for approximately 250 participants, with 90–98% satisfaction in the groups supported"]}],
+      topics: [{"title": "Who it is for", "items": ["Companies with in-house engineers who want to improve development efficiency", "Departments where non-engineers want to automate routine work", "IT departments considering a company-wide rollout of AI coding"]}, {"title": "What participants will be able to do", "items": ["Investigate and modify existing code using natural language", "Turn repetitive work into scripts", "Review AI output and decide whether to adopt it", "Use the tool safely within company rules"]}, {"title": "Example topics", "description": "Topics are adjusted to the department, participants' experience, available environment and the work they want to do afterward.", "items": ["Basic operation of Claude Code and how to give instructions", "Investigating the structure and behavior of an existing codebase", "Making small modifications and running tests", "Creating scripts that automate repetitive work", "Reviewing generated code and deciding whether to adopt it"]}, {"title": "Example curriculum", "description": "The curriculum is designed around the participants' work and prior knowledge.", "items": ["Lecture: what Claude Code can and cannot do, and points to watch", "Demonstration: investigating, modifying and testing existing code", "Hands-on: basic operations, step by step", "Exercise: practice with material close to real work", "Q&A: questions about operation and internal use"]}, {"title": "Hands-on format", "description": "Lectures, instructor demonstrations, participants' own hands-on work, exercises and Q&A are combined, so that participants deepen their understanding by operating the tool rather than only listening."}, {"title": "Adjusting for engineers and non-engineers", "description": "For engineers, the focus is on investigating, modifying and testing existing code. For non-engineers, it is on automating routine work. Material and pace are set separately, and supplementary setup instructions are prepared for non-engineers. The program design draws on an AI app workshop in which alternative procedures and account guidance helped every participant complete the exercise."}, {"title": "Internal environment and security", "description": "Before designing the training, we confirm the available tools, network restrictions, how far code may leave the company, account preparation and internal usage rules. Exercise code and the way the session is run are adjusted accordingly."}, {"title": "Online or on-site", "description": "Both are available. Online sessions combine screen sharing with hands-on work, and questions are handled while checking participants' progress. Tool access and account preparation are also confirmed in advance."}, {"title": "About the instructor", "description": "As a generative AI / DX consultant and corporate trainer, I design training from both the advisory and the implementation side.", "items": ["Works with Claude Code, GitHub Copilot and Cursor as AI development tools", "Development experience with Python, JavaScript, Java, FastAPI and more", "Able to implement solutions directly, not only propose them", "Supported around 30 learners in an IT infrastructure program for approximately 250 participants, with 90–98% satisfaction in the groups supported"]}],
       faqs: [{"question": "Can people with no programming experience attend?", "answer": "Yes. For non-engineers, supplementary setup instructions are prepared, and the session moves from terminology to demonstrations to step-by-step exercises. The material and pace are also adjusted to their experience."}, {"question": "Can we use our own code in the exercises?", "answer": "We first confirm how far your code may leave the company and what your internal rules allow. If using it is difficult, fictional exercise code is used instead."}, {"question": "Can the training be delivered online?", "answer": "Yes. Screen sharing is combined with hands-on work, and questions are handled while checking participants' progress. Tool access and account preparation are also confirmed in advance."}, {"question": "Can we also discuss internal rollout after the training?", "answer": "Yes. We confirm the departments, environment, internal rules and the work people should be able to do after the training, then organize the curriculum and rollout approach."}],
       topParentLink: true,
     },
@@ -851,17 +849,17 @@ const trainingCases = {
     },
   },
   difyTraining: {
-    title: { ja: "AI研修・Difyハンズオン", en: "AI Training & Dify Workshop" },
+    title: { ja: "AIアプリ作成のハンズオン研修", en: "Hands-on AI App Workshop" },
     body: {
       ja: "環境アクセスのトラブルに対し、代替手順やアカウント作成方法を案内し、受講者全員が演習を最後まで完了できるよう支援。",
-      en: "Supported a hands-on Dify program, resolving access issues with alternative procedures and account guidance so every participant completed the exercise.",
+      en: "Supported a hands-on program on building AI apps, resolving access issues with alternative procedures and account guidance so every participant completed the exercise.",
     },
   },
   hqTraining: {
     title: { ja: "本部運営社員向けAI活用研修", en: "AI Enablement for Headquarters Teams" },
     body: {
-      ja: "AI動向、情報収集、Gemini、実践ワーク、Difyワークショップを業務活用の観点から解説。",
-      en: "Covered AI trends, research workflows, Gemini, practical exercises and a Dify workshop from a business-use perspective.",
+      ja: "AI動向、情報収集、Gemini、実践ワーク、AIアプリ作成のワークショップを業務活用の観点から解説。",
+      en: "Covered AI trends, research workflows, Gemini, practical exercises and an AI app workshop from a business-use perspective.",
     },
   },
   smeTraining: {
@@ -942,7 +940,7 @@ const caseStudies = {
   },
   "internal-enablement": {
     serviceSlug: "bpr",
-    additionalServiceSlugs: ["gas", "dify"],
+    additionalServiceSlugs: ["gas"],
     ja: {
       path: "/cases/internal-enablement",
       title: "事例｜業務改善・内製化支援 | 劉 政成",
@@ -1331,7 +1329,7 @@ function serviceCards(lang) {
       slug: "training",
       icon: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12h36v22H6zM18 40h12M24 34v6M14 19h20M14 24h12M14 29h16"/></svg>',
       text: ja
-        ? "生成AI、Dify、AIコーディング、ITなどの実務型研修。講義、デモ、ハンズオン、演習、Q&Aを組み合わせ、操作しながら学べる場を設計します。"
+        ? "生成AI、AIコーディング、業務自動化、ITなどの実務型研修。講義、デモ、ハンズオン、演習、Q&Aを組み合わせ、操作しながら学べる場を設計します。"
         : "Practical training on generative AI, workflows, AI-assisted development and IT, combining explanation, demos, hands-on exercises and Q&A.",
     },
   ];
@@ -1346,7 +1344,7 @@ function triad(lang) {
   const ja = lang === "ja";
   const data = [
     ["Business", ja ? "業務ヒアリング、課題整理、BPR、業務構造化、標準化、ステークホルダー調整。" : "Business interviews, problem definition, BPR, process structuring, standardization and stakeholder alignment."],
-    ["Technology", ja ? "Python、GAS、Dify、n8n、LLM API、RAGによるPoC・自動化・AI活用ロジックの実装。" : "Prototyping and implementation with Python, GAS, Dify, n8n, LLM APIs and RAG."],
+    ["Technology", ja ? "Python、GAS、n8n、Dify、LLM API、RAGによるPoC・自動化・AI活用ロジックの実装。" : "Prototyping and implementation with Python, GAS, n8n, Dify, LLM APIs and RAG."],
     ["Training", ja ? "研修設計、教材作成、登壇、ハンズオン、Q&Aを通じ、利用者が実際に使える状態まで支援。" : "Training design, materials, facilitation, hands-on practice and Q&A to support real-world adoption."],
   ];
   return `<section class="section triad-section"><div class="container"><div class="section-heading compact reveal"><p class="eyebrow">ONE CONTINUOUS APPROACH</p><h2>Consulting × Implementation × Training</h2></div><div class="triad-grid">
@@ -1398,7 +1396,7 @@ function trainingSection(lang) {
   return `<section class="section training-section" id="training"><div class="container">
       <div class="training-intro reveal"><p class="eyebrow">03 — TRAINING</p><h2>${ja ? phrases("聞くだけで｜終わらない、｜実務型の｜AI研修。") : "Practical AI Training,<br>Not Just Lectures."}</h2><p>${ja ? "生成AIは、説明を聞くだけでは実際の仕事で使えるようにはなりません。業務ケースを想定したデータ、演習、デモ、ハンズオンを組み合わせ、受講者自身がAIを操作しながら学ぶ研修を重視しています。" : "Generative AI is best learned by using it. Programs combine business scenarios, demonstrations, exercises, hands-on practice and Q&A so participants can apply what they learn to real work."}</p></div>
       
-      <div class="training-layout"><div class="training-metrics reveal"><div class="metric"><strong>${ja ? "約80<sup>名</sup>" : "~80"}</strong><span>${ja ? "大手シンクタンクのエンジニア向け<br>Claude Code研修（3日間・講師として参画）" : "Engineers in a 3-day Claude Code program<br>(participated as an instructor)"}</span></div><div class="metric"><strong>90–98<sup>%</sup></strong><span>${ja ? "ITインフラ研修の担当グループ満足度" : "Satisfaction in my groups, IT infrastructure training"}</span></div><div class="metric"><strong>96<sup>%</sup></strong><span>${ja ? "Difyハンズオン満足度" : "Dify workshop satisfaction"}</span></div></div>
+      <div class="training-layout"><div class="training-metrics reveal"><div class="metric"><strong>${ja ? "約80<sup>名</sup>" : "~80"}</strong><span>${ja ? "大手シンクタンクのエンジニア向け<br>Claude Code研修（3日間・講師として参画）" : "Engineers in a 3-day Claude Code program<br>(participated as an instructor)"}</span></div><div class="metric"><strong>90–98<sup>%</sup></strong><span>${ja ? "ITインフラ研修の担当グループ満足度" : "Satisfaction in my groups, IT infrastructure training"}</span></div><div class="metric"><strong>96<sup>%</sup></strong><span>${ja ? "AIアプリ作成ハンズオンの満足度" : "Hands-on AI app workshop satisfaction"}</span></div></div>
         <div class="training-cases"><article class="training-case reveal"><span>01</span><h3>${ja ? "エンジニア向けAI駆動開発研修" : "AI-assisted development training"}</h3><p>${ja ? "大手シンクタンクのエンジニア約80名を対象とした3日間のClaude Code研修に講師として参画。AI駆動開発の基本操作、実装・テスト演習、技術的な質問対応を担当。" : "Participated as an instructor in a Claude Code program for approximately 80 engineers, supporting hands-on implementation, testing and technical questions."}</p></article>
           ${Object.entries(trainingCases).filter(([key]) => key !== "claudeTraining").map(([, item]) => item).map((item, index) => `<article class="training-case reveal"><span>0${index + 2}</span><h3>${item.title[lang]}</h3><p>${(item.topBody ?? item.body)[lang]}</p></article>`).join("\n          ")}
         </div>
@@ -1687,7 +1685,6 @@ const caseServiceLinkLabels = {
     "internal-enablement": {
       bpr: "BPR・業務改善・自動化のサービス",
       gas: "Google Apps Script・Google Workspace 業務効率化",
-      dify: "Dify導入支援・Dify研修",
     },
     "ai-chatbot": {
       poc: "AIソリューション・PoC開発のサービス",
@@ -1700,7 +1697,6 @@ const caseServiceLinkLabels = {
     "internal-enablement": {
       bpr: "BPR, Process Improvement & Automation Services",
       gas: "Google Apps Script & Google Workspace Automation",
-      dify: "Dify Implementation Support & Training",
     },
     "ai-chatbot": {
       poc: "AI Solutions & PoC Development Services",
@@ -2100,11 +2096,11 @@ export const conciergeFaq = [
   faqCategory("training", "法人向けAI・IT研修", "training"),
   faqCategory("bpr", "BPR・業務改善", "bpr"),
   faqCategory("poc", "AI・PoC開発", "poc"),
-  faqCategory("dify", "Dify", "dify"),
   faqCategory("gas", "GAS・Google Workspace", "gas"),
   faqCategory("automation", "業務自動化", "n8n"),
   faqCategory("rag", "RAG開発", "rag"),
   faqCategory("claude_code", "Claude Code研修", "claude-code-training"),
+  faqCategory("dify", "Dify", "dify"),
   {
     key: "pricing", label: "料金について", links: [{ title: pricingCopy.ja.h1, url: pricingCopy.ja.path }],
     items: pricingItems.map(([name, price, factor]) => ({ question: name, answer: `${price.replace(/<br>/g, "\n")}\n${pricingCopy.ja.factor}${factor}\n\n${pricingCopy.ja.lead}` })),
@@ -2116,11 +2112,11 @@ export const conciergeFaqEn = [
   faqCategory("training", "Corporate AI & IT Training", "training", "en"),
   faqCategory("bpr", "BPR & Process Improvement", "bpr", "en"),
   faqCategory("poc", "AI & PoC Development", "poc", "en"),
-  faqCategory("dify", "Dify", "dify", "en"),
   faqCategory("gas", "GAS & Google Workspace", "gas", "en"),
   faqCategory("automation", "Business Automation", "n8n", "en"),
   faqCategory("rag", "RAG Development", "rag", "en"),
   faqCategory("claude_code", "Claude Code Training", "claude-code-training", "en"),
+  faqCategory("dify", "Dify", "dify", "en"),
   {
     key: "pricing", label: "Pricing", links: [{ title: pricingCopy.en.h1, url: pricingCopy.en.path }],
     items: pricingItemsEn.map(([name, price, factor]) => ({ question: name, answer: `${price.replace(/<br>/g, "\n")}\n${pricingCopy.en.factor}${factor}\n\n${pricingCopy.en.lead}` })),

@@ -1,7 +1,7 @@
 {
   "/": {
-    "hash": "b4a7f046a9e4f989",
-    "date": "2026-12-28"
+    "hash": "f654851ea5395271",
+    "date": "2026-12-29"
   },
   "/lab": {
     "hash": "86e9f5c934e2bba4",
@@ -12,8 +12,8 @@
     "date": "2026-12-28"
   },
   "/services/claude-code-training": {
-    "hash": "b7dfad5e89026168",
-    "date": "2026-12-28"
+    "hash": "0f81da7eeb71cc39",
+    "date": "2026-12-29"
   },
   "/pricing": {
     "hash": "1931c7a71729723d",
@@ -32,12 +32,12 @@
     "date": "2026-12-28"
   },
   "/services/training": {
-    "hash": "fb2edd1687c70b4c",
-    "date": "2026-12-28"
+    "hash": "c54917e0793e23a1",
+    "date": "2026-12-29"
   },
   "/services/dify": {
-    "hash": "c697de9f316d875e",
-    "date": "2026-12-28"
+    "hash": "74b8b078256067ad",
+    "date": "2026-12-29"
   },
   "/services/n8n": {
     "hash": "ea1fcd4f7c4c078e",
@@ -60,8 +60,8 @@
     "date": "2026-12-29"
   },
   "/cases/internal-enablement": {
-    "hash": "af6d90ee1db44eec",
-    "date": "2026-12-28"
+    "hash": "1b398be20804282c",
+    "date": "2026-12-29"
   },
   "/cases/corporate-training": {
     "hash": "a25eabdd82f6520e",
@@ -76,7 +76,7 @@
     "date": "2026-12-29"
   },
   "/en": {
-    "hash": "da7d50f30dd162e3",
+    "hash": "dbcf8f815618404f",
     "date": "2026-12-29"
   },
   "/en/cases": {
@@ -88,7 +88,7 @@
     "date": "2026-12-29"
   },
   "/en/services/claude-code-training": {
-    "hash": "1dbfa0cc2a55cca9",
+    "hash": "3184955675f6ab92",
     "date": "2026-12-29"
   },
   "/en/pricing": {
@@ -108,11 +108,11 @@
     "date": "2026-12-29"
   },
   "/en/services/training": {
-    "hash": "b2f89533d3f81565",
+    "hash": "419237f2e8fa8145",
     "date": "2026-12-29"
   },
   "/en/services/dify": {
-    "hash": "e4ad09c16fe8ab75",
+    "hash": "8807dd2bb2e2e77f",
     "date": "2026-12-29"
   },
   "/en/services/n8n": {
@@ -136,7 +136,7 @@
     "date": "2026-12-29"
   },
   "/en/cases/internal-enablement": {
-    "hash": "3a567d8108a0d19d",
+    "hash": "dba722554ac27132",
     "date": "2026-12-29"
   },
   "/en/cases/corporate-training": {

@@ -131,7 +131,7 @@ const routeSpecs = [
     path: "/services/training",
     lang: "ja",
     pair: "/en/services/training",
-    title: "法人向け生成AI研修・Difyハンズオン | 劉 政成",
+    title: "法人向け生成AI研修・ハンズオン研修 | 劉 政成",
     h1: "法人向けAI・IT研修",
     description: "企業研修・社内研修・セミナー形式に対応し、人材育成の一環としてDX人材を育てる実務型カリキュラムを設計します。約250名規模のITインフラ研修では約30名を担当。担当グループで満足度90〜98%を記録しており、Google Apps Script、Google Workspace、Claude Codeはいずれも対応テーマです。",
   },
@@ -220,7 +220,7 @@ const routeSpecs = [
     path: "/en/services/training",
     lang: "en",
     pair: "/services/training",
-    title: "Corporate Generative AI Training & Dify Hands-on | Masanari Ryu",
+    title: "Corporate Generative AI Training & Hands-on Workshops | Masanari Ryu",
     h1: "Corporate AI & IT Training",
     description: "Programs are available as corporate training, internal training or seminars, with practical curricula designed to develop people who can apply DX at work. In an IT infrastructure program for approximately 250 participants, supported around 30 learners, with 90–98% satisfaction in groups supported; Google Apps Script, Google Workspace and Claude Code are available training topics.",
   },
@@ -635,14 +635,12 @@ const caseServiceLinks = [
   ["/cases/manual-redesign", "/services/bpr", "BPR・業務改善・自動化のサービス"],
   ["/cases/internal-enablement", "/services/bpr", "BPR・業務改善・自動化のサービス"],
   ["/cases/internal-enablement", "/services/gas", "Google Apps Script・Google Workspace 業務効率化"],
-  ["/cases/internal-enablement", "/services/dify", "Dify導入支援・Dify研修"],
   ["/cases/ai-chatbot", "/services/poc", "AIソリューション・PoC開発のサービス"],
   ["/cases/ai-chatbot", "/services/rag", "RAG開発・社内ナレッジ検索"],
   ["/cases/corporate-training", "/services/training", "法人向けAI・IT研修のサービス"],
   ["/en/cases/manual-redesign", "/en/services/bpr", "BPR, Process Improvement & Automation Services"],
   ["/en/cases/internal-enablement", "/en/services/bpr", "BPR, Process Improvement & Automation Services"],
   ["/en/cases/internal-enablement", "/en/services/gas", "Google Apps Script & Google Workspace Automation"],
-  ["/en/cases/internal-enablement", "/en/services/dify", "Dify Implementation Support & Training"],
   ["/en/cases/ai-chatbot", "/en/services/poc", "AI Solutions & PoC Development Services"],
   ["/en/cases/ai-chatbot", "/en/services/rag", "RAG Development & Internal Knowledge Search"],
   ["/en/cases/corporate-training", "/en/services/training", "Corporate AI & IT Training Services"],
@@ -664,7 +662,7 @@ for (const [path, prefix] of [["/cases", ""], ["/en/cases", "/en"]]) {
 
 assert.match(htmlByPath.get("/services/training"), /href="\/services\/dify"/);
 assert.match(htmlByPath.get("/services/training"), /href="\/services\/gas"/);
-assert.match(htmlByPath.get("/services/training"), /<span class="result-index">03<\/span>[\s\S]*?href="\/services\/claude-code-training"/);
+assert.match(htmlByPath.get("/services/training"), /<span class="result-index">01<\/span>[\s\S]*?href="\/services\/claude-code-training"/);
 assertLinkText(htmlByPath.get("/services/training"), "/services/claude-code-training", "Claude Code / AIコーディング", "training topic link");
 assertLinkText(htmlByPath.get("/en/services/training"), "/en/services/claude-code-training", "Claude Code / AI Coding", "English training topic link");
 assert.match(htmlByPath.get("/services/poc"), /href="\/services\/n8n"/);
