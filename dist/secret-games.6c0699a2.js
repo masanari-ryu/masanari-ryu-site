@@ -121,7 +121,26 @@
     const MAP=['###########','#...#.....#','###.#.###.#','#...#.#...#','#.###.#.###','#.....#...#','#.#####.#.#','#.#...#.#.#','#.#.#.###.#','#...#...#G#','###########'];
     const CAT=[7,9],DIRS=[[0,-1,'北'],[1,0,'東'],[0,1,'南'],[-1,0,'西']];
     const SCALE=[1,.6,.35,.2,.11];
-    let px=1,py=1,dir=1,steps=0,done=false;
+    const CAT_FACE=['w.....w.','ww...ww.','wwwwwww.','wkwwwkw.','wwwpwww.','.wwwww.w','.wwwwwww','.w.w.w..'],CAT_COLORS={w:'#fff4e0',k:'#222222',p:'#ff8fb0'};
+    const CAT_RUN=[
+      '.kk.....................k...k...',
+      'kwwk...................kwk.kwk..',
+      'kwwk...................kwwkwwk..',
+      '.kwwk.................kwwwwwwwk.',
+      '..kwwk................kwwwkwwkwk',
+      '...kwwkkkkkkkkkkkkkkkkwwwwkwwkwk',
+      '....kwwwwwwwwwwwwwwwwwwwwwwwwppk',
+      '....kwwwwwwwwwwwwwwwwwwwwpwwwwk.',
+      '....kwwwwwwwwwwwwwwwwwwwkkkkkk..',
+      '...kwwwwwwwwwwwwwwwwwwwwwk......',
+      '..kwwwwwwwsssssssswwwwwwwwk.....',
+      '.kwwwkwwwkkkkkkkkkkkwwwkwwwk....',
+      'kwwwk.kwwwk........kwwwkkwwwk...',
+      'kwwk...kwwk.........kwwwk.kwwwk.',
+      '.kk.....kk...........kwwk..kwwk.',
+      '......................kk....kk..'
+    ];
+    let px=1,py=1,dir=1,steps=0,rescued=false,done=false,endedAt=0;
     const cell=(cx,cy)=>MAP[cy][cx];
     const wall=(cx,cy)=>cell(cx,cy)==='#';
     const X=(value)=>Math.round(W/2+value*W/2)+.5;
@@ -147,7 +166,39 @@
       }
     }
 
+    // 結末の一枚絵。2ドット角でそろえた草原と、駆けだすねこ
+    function ending(){
+      const dot=(color,x,y,w,h)=>{ctx.fillStyle=color;ctx.fillRect(x*2,y*2,w*2,h*2)};
+      let seed=7;
+      const random=(max)=>{seed=(seed*1103515245+12345)%2147483648;return Math.floor(seed/2147483648*max)};
+      ['#5cb8f0','#74c6f4','#90d4f6','#b4e4f8'].forEach((color,i)=>dot(color,0,i*13,120,13));
+      [[101,22,10,1],[99,23,14,2],[98,25,16,6],[99,31,14,2],[101,33,10,1]].forEach(([x,y,w,h])=>dot('#fff09a',x,y,w,h));
+      [[12,29],[60,33]].forEach(([x,y])=>{dot('#ffffff',x+4,y,10,2);dot('#ffffff',x,y+2,20,3);dot('#ffffff',x+7,y-2,6,2)});
+      for(let x=0;x<120;x+=1){
+        const far=Math.round(44+Math.sin(x/17)*4),near=Math.round(50+Math.sin(x/23+2)*3);
+        dot('#7cc79a',x,far,1,20);dot('#5fb56a',x,near,1,20);
+      }
+      ['#6cc24a','#5fb441','#52a53a','#459633'].forEach((color,i)=>dot(color,0,56+i*9,120,9));
+      for(let i=0;i<90;i+=1){
+        const x=random(118),y=58+random(30);
+        dot(i%3?'#8ad860':'#38842c',x,y,1,2);dot(i%3?'#8ad860':'#38842c',x+1,y+1,1,1);
+      }
+      for(let i=0;i<16;i+=1){
+        const x=2+random(114),y=59+random(28),color=['#ffffff','#ffe14a','#ff9ad0'][i%3];
+        dot(color,x-1,y,3,1);dot(color,x,y-1,1,3);dot('#f0a020',x,y,1,1);
+      }
+      dot('#38842c',34,80,54,2);dot('#38842c',40,82,42,1);
+      [[22,77],[17,74],[25,72]].forEach(([x,y])=>{dot('#d8f0b8',x,y,3,1);dot('#d8f0b8',x+1,y-1,1,1)});
+      drawSprite(ctx,CAT_RUN,{k:'#3a2a2a',w:'#fff4e0',s:'#ecd2b0',p:'#ff8fb0'},58,92,4);
+      ctx.textAlign='center';ctx.lineJoin='round';ctx.lineWidth=4;ctx.strokeStyle='#1d3a6b';ctx.fillStyle='#ffffff';
+      [['ねこはげんきにかけだした！',26,15],['END',50,18]].forEach(([value,y,size])=>{
+        ctx.font='bold '+size+'px "MS Gothic","Osaka-Mono",monospace';
+        ctx.strokeText(value,W/2,y);ctx.fillText(value,W/2,y);
+      });
+    }
+
     function draw(){
+      if(done){ending();return}
       ctx.fillStyle='#120a1e';ctx.fillRect(0,0,W,H);
       ctx.lineWidth=2;
       const [fx,fy]=DIRS[dir],[rx,ry]=DIRS[(dir+1)%4];
@@ -155,7 +206,7 @@
       for(let d=0;d<4;d+=1){
         const cx=px+fx*d,cy=py+fy*d,near=SCALE[d],far=SCALE[d+1],shade=['#ffb347','#e08f35','#a8662a','#6e431f'][d];
         if(d&&cell(cx,cy)==='G')thing=['goal',d];
-        if(d&&cx===CAT[0]&&cy===CAT[1])thing=['cat',d];
+        if(!rescued&&d&&cx===CAT[0]&&cy===CAT[1])thing=['cat',d];
         lines([[-far,far],[far,far]],'#4a3a63'); // 畳のへり
         [-1,1].forEach((side)=>{
           const sx=cx+rx*side,sy=cy+ry*side;
@@ -177,37 +228,57 @@
       if(thing){
         const size=thing[1]===1?6:thing[1]===2?4:2,base=Y(SCALE[thing[1]]*.82);
         if(thing[0]==='goal')stairs(SCALE[thing[1]],SCALE[thing[1]+1]);
-        else drawSprite(ctx,['w.....w.','ww...ww.','wwwwwww.','wkwwwkw.','wwwpwww.','.wwwww.w','.wwwwwww','.w.w.w..'],{w:'#fff4e0',k:'#222',p:'#ff8fb0'},W/2-size*4,base-size*8,size);
+        else drawSprite(ctx,CAT_FACE,CAT_COLORS,W/2-size*4,base-size*8,size);
       }
       ctx.font='bold 12px "MS Gothic","Osaka-Mono",monospace';ctx.textAlign='left';ctx.fillStyle='#7ee0ff';
       ctx.fillText(DIRS[dir][2]+'向き  '+steps+'歩',6,H-6);
+      if(rescued){
+        drawSprite(ctx,CAT_FACE,CAT_COLORS,W-24,H-24,2);
+        ctx.textAlign='right';ctx.fillText('いっしょ',W-30,H-6);
+      }
     }
 
     function act(kind){
-      if(done){px=1;py=1;dir=1;steps=0;done=false;message.textContent='迷宮の入口に戻りました。';draw();return}
+      if(done){
+        // 押しっぱなしや連打で、結末の絵を飛ばさないようにする
+        if(window.performance.now()-endedAt<1500)return;
+        px=1;py=1;dir=1;steps=0;rescued=false;done=false;label();
+        message.textContent='迷宮の入口です。どこかで、ねこが鳴いています。';draw();return;
+      }
       if(kind==='left')dir=(dir+3)%4;
       if(kind==='right')dir=(dir+1)%4;
       let note=DIRS[dir][2]+'を向きました。';
       if(kind==='forward'){
         const nx=px+DIRS[dir][0],ny=py+DIRS[dir][1];
         if(wall(nx,ny))note='ゴツン！ 壁です。';
+        else if(cell(nx,ny)==='G'&&!rescued)note='階段だ！ でも、ねこを置いては帰れない。先にねこを助けよう。';
         else{
           px=nx;py=ny;steps+=1;note='一歩すすみました。';
-          if(px===CAT[0]&&py===CAT[1])note='ねこ「にゃあ。出口なら、入口から見て南東のすみだにゃ」';
+          if(!rescued&&px===CAT[0]&&py===CAT[1]){
+            rescued=true;note='ねこを助けた！ ねこ「にゃあ。出口は、入口から見て南東のすみだにゃ」';
+          }
           if(cell(px,py)==='G'){
-            done=true;note='階段をのぼって外に出た！ '+steps+'歩で脱出！ どれかのボタンで最初から遊べます。';
+            done=true;endedAt=window.performance.now();label();
+            note='ねこはげんきにかけだした！ END（'+steps+'歩）';
           }
         }
       }
       message.textContent=note;
       draw();
-      if(done){ctx.fillStyle='#120a1e';ctx.fillRect(0,0,W,H);stairs(1,.35)}
+    }
+
+    // 結末では、まん中のボタンだけを「もう一度遊ぶ」にして残す
+    function label(){
+      buttons.forEach((button)=>{
+        if(button.dataset.maze==='forward')button.textContent=done?'もう一度遊ぶ':'↑ 進む';
+        else button.hidden=done;
+      });
     }
 
     buttons.forEach((button)=>button.addEventListener('click',()=>act(button.dataset.maze)));
     canvas.addEventListener('keydown',(event)=>{
       const kind={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'forward'}[event.key];
-      if(kind){event.preventDefault();act(kind)}
+      if(kind){event.preventDefault();if(!(done&&event.repeat))act(kind)}
     });
     draw();
   }
