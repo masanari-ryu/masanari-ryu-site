@@ -297,10 +297,14 @@ p, h2, h3 { margin: 0; }
     border-radius: 0;
     box-shadow: none;
   }
-  .chat-header { padding: calc(10px + env(safe-area-inset-top, 0px)) 12px 10px; gap: 7px; }
-  .header-action { min-height: 42px; }
-  .conversation { padding: 15px 12px; }
-  .composer { padding: 9px 11px calc(9px + env(safe-area-inset-bottom, 0px)); }
+  .chat-header { min-height: 0; padding: calc(4px + env(safe-area-inset-top, 0px)) 12px 4px; gap: 7px; }
+  .header-action { min-height: 40px; }
+  .conversation { padding: 9px 12px 7px; }
+  .composer { padding: 6px 11px max(6px, env(safe-area-inset-bottom, 0px)); }
+  .input-shell { padding-block: 1px; }
+  .draft { min-height: 40px; padding: 8px 0; }
+  .send { width: 40px; height: 40px; }
+  .review-text { font-size: 1rem; }
   .row { gap: 8px; }
   .chips { padding-left: 0; }
   .chip { min-height: 42px; }
@@ -342,3 +346,17 @@ p, h2, h3 { margin: 0; }
 }
 [tabindex="-1"]:focus { outline: none; }
 .privacy a { margin-left: 6px; color: var(--teal); white-space: nowrap; }
+
+/* スマホ：会話欄を広く取り、質問のカテゴリまでを1画面に収める */
+.compact { display: none; }
+@media (max-width: 600px) {
+  .wide, .started .guide { display: none; }
+  .compact { display: inline; }
+  .guide { padding: 6px 12px; line-height: 1.5; }
+  .privacy { margin-top: 4px; line-height: 1.4; }
+  .menu { gap: 8px; }
+  .categories { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px 8px; }
+  .categories .chip { min-height: 40px; padding: 2px 8px; line-height: 1.25; }
+  .menu-nav .text-link, .text-link { min-height: 40px; }
+  a.text-link { display: inline-flex; align-items: center; }
+}

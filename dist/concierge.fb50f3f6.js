@@ -83,14 +83,14 @@
     '<button class="header-action restart" type="button">' + t('最初から', 'Start over') + '</button>',
     '<button class="header-action close" type="button" aria-label="' + t('閉じる', 'Close') + '">' + t('閉じる', 'Close') + '</button>',
     '</header>',
-    '<p class="guide">' + t('選択肢を選ぶか、自由にメッセージを入力してください。ご相談内容に合わせて、解決策をご提案します。<br>ご相談内容をAIが整理し、劉政成へ直接お問い合わせいただけます。', 'Choose an option or type a message, and I will suggest a solution for your situation.<br>I can also organize what you tell me so you can send it directly to Masanari Ryu.') + '</p>',
+    '<p class="guide"><span class="wide">' + t('選択肢を選ぶか、自由にメッセージを入力してください。ご相談内容に合わせて、解決策をご提案します。<br>ご相談内容をAIが整理し、劉政成へ直接お問い合わせいただけます。', 'Choose an option or type a message, and I will suggest a solution for your situation.<br>I can also organize what you tell me so you can send it directly to Masanari Ryu.') + '</span><span class="compact">' + t('選択肢を選ぶか、自由に入力してください。ご相談内容をAIが整理し、劉政成へ直接お問い合わせいただけます。', 'Choose an option or type a message. I can also organize it so you can send it directly to Masanari Ryu.') + '</span></p>',
     '<div class="conversation" role="log" aria-label="' + t('チャット履歴', 'Chat history') + '" aria-live="polite" aria-relevant="additions">',
     '<div class="history"></div><div class="activity"></div><div class="transfer"></div>',
     '</div>',
     '<form class="composer">',
     '<div class="input-shell"><textarea class="draft" id="concierge-message" rows="1" aria-label="' + t('メッセージを入力', 'Message') + '" placeholder="' + t('メッセージを入力してください', 'Type your message') + '" maxlength="1200"></textarea>',
     '<button class="send" type="submit" aria-label="' + t('送信', 'Send') + '" disabled><span aria-hidden="true">↑</span></button></div>',
-    '<p class="privacy">' + t('入力内容はAIサービスに送信されます。個人情報・機密情報の入力はお控えください。<a href="/privacy">プライバシーポリシー</a>', 'What you type is sent to an AI service. Please do not enter personal or confidential information. <a href="/en/privacy">Privacy Policy</a>') + '</p>',
+    '<p class="privacy"><span class="wide">' + t('入力内容はAIサービスに送信されます。個人情報・機密情報の入力はお控えください。</span><span class="compact">入力内容はAIに送信されます。個人情報・機密情報は入力しないでください。</span><a href="/privacy">プライバシーポリシー</a>', 'What you type is sent to an AI service. Please do not enter personal or confidential information.</span><span class="compact">Sent to an AI service. Do not enter personal or confidential information.</span> <a href="/en/privacy">Privacy Policy</a>') + '</p>',
     '</form>',
     '</dialog>',
   ].join('');
@@ -115,7 +115,7 @@
 
   const stylesheet = document.createElement('link');
   stylesheet.rel = 'stylesheet';
-  stylesheet.href = '/concierge.11f439fd.css';
+  stylesheet.href = '/concierge.a998c7be.css';
   const showLauncher = () => { launcherReady = true; scheduleLauncher(); };
   stylesheet.addEventListener('load', showLauncher, { once: true });
   stylesheet.addEventListener('error', showLauncher, { once: true });
@@ -173,7 +173,20 @@
     });
   }
 
+  // スマホで選択肢を開いたときは、案内文の先頭から見せる。
+  function scrollToMenu() {
+    if (!narrow.matches) return;
+    const target = menu === 'start' ? history.firstElementChild : history.querySelector('.menu');
+    if (target) scrollToResponse(target);
+  }
+
+  // スマホの説明文は、最初の2択の画面だけに出す。
+  function syncGuide() {
+    panel.classList.toggle('started', messages.length > 0 || menu !== 'start');
+  }
+
   function persist() {
+    syncGuide();
     saveSession(storageKey, { messages, draft: draft.value, mode, menu });
   }
 
@@ -247,6 +260,7 @@
     }
     renderChoices();
     renderActivity();
+    scrollToMenu();
     focusReply(history.querySelector('.menu'));
   }
 
@@ -316,7 +330,7 @@
       if (messages.length) nav([t('戻る', 'Back'), closeMenu]);
     } else if (menu === 'categories') {
       say(t('ご質問の内容をお選びください。', 'What would you like to ask about?'));
-      const chips = group(t('質問のカテゴリ', 'Question categories'));
+      const chips = group(t('質問のカテゴリ', 'Question categories'), 'chips categories');
       for (const category of categories) button(chips, category.label, () => openMenu('faq:' + category.key), 'chip');
       button(chips, t('その他の質問', 'Other questions'), () => openMenu('other'), 'chip');
       nav([t('戻る', 'Back'), messages.length ? closeMenu : () => openMenu('start')], toConsult);
@@ -669,7 +683,8 @@
     if (unopenedResponse?.isConnected) {
       scrollToResponse(unopenedResponse);
       unopenedResponse = null;
-    } else if (messages.length) scrollLatest();
+    } else if (narrow.matches && menu) scrollToMenu();
+    else if (messages.length) scrollLatest();
   }
 
   function syncMobileViewport() {
@@ -779,6 +794,7 @@
   window.visualViewport?.addEventListener('scroll', syncMobileViewport, { passive: true });
   addEventListener('hashchange', readTransfer);
 
+  syncGuide();
   renderHistory();
   renderActivity();
   readTransfer();
