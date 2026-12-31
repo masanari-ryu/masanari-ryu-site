@@ -356,7 +356,7 @@ p, h2, h3 { margin: 0; }
   .privacy { margin-top: 4px; line-height: 1.4; }
   .menu { gap: 8px; }
   .categories { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px 8px; }
-  .categories .chip { min-height: 40px; padding: 2px 8px; line-height: 1.25; }
+  .categories .chip { min-height: 40px; padding: 2px 4px; line-height: 1.25; text-wrap: balance; }
   .menu-nav .text-link, .text-link { min-height: 40px; }
   a.text-link { display: inline-flex; align-items: center; }
 }

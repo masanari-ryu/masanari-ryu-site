@@ -115,7 +115,7 @@
 
   const stylesheet = document.createElement('link');
   stylesheet.rel = 'stylesheet';
-  stylesheet.href = '/concierge.a998c7be.css';
+  stylesheet.href = '/concierge.6245809d.css';
   const showLauncher = () => { launcherReady = true; scheduleLauncher(); };
   stylesheet.addEventListener('load', showLauncher, { once: true });
   stylesheet.addEventListener('error', showLauncher, { once: true });
