@@ -44,6 +44,8 @@ const htmlFiles = [
   "en/cases/internal-enablement/index.html",
   "en/cases/corporate-training/index.html",
   "secret.html",
+  "404.html",
+  "en/404.html",
 ];
 const fingerprintedFiles = [
   "concierge.css",

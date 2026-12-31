@@ -10,7 +10,7 @@ for(const path of await readdir('dist',{recursive:true})){
   assert.equal(html.match(/src="\/concierge\.[a-f0-9]{8}\.js"/g)?.length||0,Number(active),path);
   activePages+=Number(active);
 }
-assert.equal(activePages,36);
+assert.equal(activePages,38); // 公開36ページと404（日英）
 const origin='https://masanari-ryu.com';
 const url=origin+'/api/concierge';
 const photo=await worker.fetch(new Request(origin+'/operator-photo.webp'),{},{});

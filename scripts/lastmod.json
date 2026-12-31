@@ -1,7 +1,7 @@
 {
   "/": {
-    "hash": "f654851ea5395271",
-    "date": "2026-12-29"
+    "hash": "7afe10b01dabd860",
+    "date": "2026-12-31"
   },
   "/lab": {
     "hash": "86e9f5c934e2bba4",
@@ -12,8 +12,8 @@
     "date": "2026-12-28"
   },
   "/services/claude-code-training": {
-    "hash": "0f81da7eeb71cc39",
-    "date": "2026-12-29"
+    "hash": "937b846055825b15",
+    "date": "2026-12-31"
   },
   "/pricing": {
     "hash": "1931c7a71729723d",
@@ -24,8 +24,8 @@
     "date": "2026-12-28"
   },
   "/services/bpr": {
-    "hash": "a14ba72528a4369e",
-    "date": "2026-12-28"
+    "hash": "134b232457010827",
+    "date": "2026-12-31"
   },
   "/services/poc": {
     "hash": "9af953203bfcfcc1",
@@ -36,24 +36,24 @@
     "date": "2026-12-29"
   },
   "/services/dify": {
-    "hash": "74b8b078256067ad",
-    "date": "2026-12-29"
+    "hash": "cde05f466cc9c072",
+    "date": "2026-12-31"
   },
   "/services/n8n": {
-    "hash": "ea1fcd4f7c4c078e",
-    "date": "2026-12-28"
+    "hash": "894b90d177082322",
+    "date": "2026-12-31"
   },
   "/services/gas": {
-    "hash": "8e1a19e5fcce62eb",
-    "date": "2026-12-29"
+    "hash": "2bc8b81e9c3e8733",
+    "date": "2026-12-31"
   },
   "/services/rag": {
-    "hash": "cab6ef3f8db55028",
-    "date": "2026-12-28"
+    "hash": "0e39fd5ca1d627f1",
+    "date": "2026-12-31"
   },
   "/cases/manual-redesign": {
-    "hash": "16b2c5d2e4cc61b0",
-    "date": "2026-12-28"
+    "hash": "f5abcd116a7227b0",
+    "date": "2026-12-31"
   },
   "/cases/ai-chatbot": {
     "hash": "2c2dd81fbcc9071b",
@@ -76,71 +76,71 @@
     "date": "2026-12-29"
   },
   "/en": {
-    "hash": "dbcf8f815618404f",
-    "date": "2026-12-29"
+    "hash": "b2180420ee296b3f",
+    "date": "2026-12-31"
   },
   "/en/cases": {
-    "hash": "a21231a817a1c831",
-    "date": "2026-12-29"
+    "hash": "be7003bb8476f110",
+    "date": "2026-12-31"
   },
   "/en/privacy": {
     "hash": "66e3d88af1dcd98b",
     "date": "2026-12-29"
   },
   "/en/services/claude-code-training": {
-    "hash": "3184955675f6ab92",
-    "date": "2026-12-29"
+    "hash": "2c32b67b02fa21ec",
+    "date": "2026-12-31"
   },
   "/en/pricing": {
     "hash": "ceab807cd4ef1edb",
     "date": "2026-12-29"
   },
   "/en/services/consulting": {
-    "hash": "71d66071829f9337",
-    "date": "2026-12-29"
+    "hash": "b288bf76d5276a56",
+    "date": "2026-12-31"
   },
   "/en/services/bpr": {
-    "hash": "2f32dc16ffd58052",
-    "date": "2026-12-29"
+    "hash": "e1c2168c284e1813",
+    "date": "2026-12-31"
   },
   "/en/services/poc": {
-    "hash": "f7222a346e741c75",
-    "date": "2026-12-29"
+    "hash": "a5864f17c33cbe76",
+    "date": "2026-12-31"
   },
   "/en/services/training": {
-    "hash": "419237f2e8fa8145",
-    "date": "2026-12-29"
+    "hash": "58cb7baa49e8e160",
+    "date": "2026-12-31"
   },
   "/en/services/dify": {
-    "hash": "8807dd2bb2e2e77f",
-    "date": "2026-12-29"
+    "hash": "cbc7442b66dfa8e2",
+    "date": "2026-12-31"
   },
   "/en/services/n8n": {
-    "hash": "d95207d4614ee433",
-    "date": "2026-12-29"
+    "hash": "213f26ce2560cb44",
+    "date": "2026-12-31"
   },
   "/en/services/gas": {
-    "hash": "3ec83a1d92566339",
-    "date": "2026-12-29"
+    "hash": "ded7553d3c9d8e7a",
+    "date": "2026-12-31"
   },
   "/en/services/rag": {
-    "hash": "1f52379e0acc3126",
-    "date": "2026-12-29"
+    "hash": "4a5c5eb6fca3bf0b",
+    "date": "2026-12-31"
   },
   "/en/cases/manual-redesign": {
-    "hash": "d1e7b33f4654c8d3",
-    "date": "2026-12-29"
+    "hash": "156fcf78adae98c2",
+    "date": "2026-12-31"
   },
   "/en/cases/ai-chatbot": {
-    "hash": "b61f48bb3ba759e3",
-    "date": "2026-12-29"
+    "hash": "a37160bcd4c09561",
+    "date": "2026-12-31"
   },
   "/en/cases/internal-enablement": {
-    "hash": "dba722554ac27132",
-    "date": "2026-12-29"
+    "hash": "e8fb0c871016e552",
+    "date": "2026-12-31"
   },
   "/en/cases/corporate-training": {
-    "hash": "54a683e60284c2c2",
-    "date": "2026-12-29"
+    "hash": "4a7e7cea743418d1",
+    "date": "2026-12-31"
   }
 }

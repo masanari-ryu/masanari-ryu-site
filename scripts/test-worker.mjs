@@ -206,7 +206,7 @@ const routeSpecs = [
     pair: "/services/bpr",
     title: "BPR, Documentation Redesign & Process Standardization | Masanari Ryu",
     h1: "BPR, Process Improvement & Automation",
-    description: "We begin by visualizing workflows and identifying duplication or knowledge bottlenecks in routine and back-office work. Processes are then redesigned, standardized and automated where appropriate, with implementation support when needed.",
+    description: "I begin by visualizing workflows and identifying duplication or knowledge bottlenecks in routine and back-office work. Processes are then redesigned, standardized and automated where appropriate, with implementation support when needed.",
   },
   {
     path: "/en/services/poc",
@@ -214,7 +214,7 @@ const routeSpecs = [
     pair: "/services/poc",
     title: "Generative AI PoC Development - AI Chatbots & RAG | Masanari Ryu",
     h1: "AI Solutions & PoC Development",
-    description: "We prototype RAG-based internal knowledge search and FAQ responses, then test AI-agent automation and no-code or low-code operation where appropriate. Teams can use the prototype to validate business fit before full-scale development.",
+    description: "I prototype RAG-based internal knowledge search and FAQ responses, then test AI-agent automation and no-code or low-code operation where appropriate. Teams can use the prototype to validate business fit before full-scale development.",
   },
   {
     path: "/en/services/training",
@@ -222,7 +222,7 @@ const routeSpecs = [
     pair: "/services/training",
     title: "Corporate Generative AI Training & Hands-on Workshops | Masanari Ryu",
     h1: "Corporate AI & IT Training",
-    description: "Programs are available as corporate training, internal training or seminars, with practical curricula designed to develop people who can apply DX at work. In an IT infrastructure program for approximately 250 participants, supported around 30 learners, with 90–98% satisfaction in groups supported; Google Apps Script, Google Workspace and Claude Code are available training topics.",
+    description: "Programs are available as corporate training, internal training or seminars, with practical curricula designed to develop people who can apply digital transformation (DX) at work. In an IT infrastructure program for approximately 250 participants, supported around 30 learners, with 90–98% satisfaction in groups supported; Google Apps Script, Google Workspace and Claude Code are available training topics.",
   },
   {
     path: "/en/services/dify",
@@ -268,7 +268,7 @@ const routeSpecs = [
     path: "/cases/manual-redesign",
     lang: "ja",
     pair: "/en/cases/manual-redesign",
-    title: "事例｜大手企業の全社業務マニュアル再設計 | 劉 政成",
+    title: "事例｜資本金5億円規模の企業の全社業務マニュアル再設計 | 劉 政成",
     h1: "業務構造・マニュアル再設計",
     description: "資本金5億円規模の企業で、複数部門の業務・承認フロー・関連資料を整理し、利用者視点で情報階層と導線を再設計した事例。",
   },
@@ -302,13 +302,13 @@ const routeSpecs = [
     pair: "/cases",
     title: "Case Studies | Masanari Ryu",
     h1: "Case Studies",
-    description: "Case studies in generative AI and DX adoption, business process redesign (BPR), AI chatbot development and corporate training.",
+    description: "Case studies in generative AI and digital transformation (DX) adoption, business process redesign (BPR), AI chatbot development and corporate training.",
   },
   {
     path: "/en/cases/manual-redesign",
     lang: "en",
     pair: "/cases/manual-redesign",
-    title: "Case Study | Enterprise-wide Business Manual Redesign | Masanari Ryu",
+    title: "Case Study | Company-wide Business Manual Redesign | Masanari Ryu",
     h1: "Business Process & Documentation Redesign",
     description: "A case study on reorganizing workflows, approval processes and related materials across multiple departments at a company with approximately ¥500 million in capital, then redesigning the information hierarchy and navigation from the user's perspective.",
   },
@@ -615,7 +615,7 @@ const serviceCaseLinks = [
   ["/services/rag", "/cases/ai-chatbot", "1日30件超の問い合わせに対応した事例"],
   ["/services/training", "/cases/corporate-training", "約250名規模のITインフラ研修の事例"],
   ["/services/dify", "/cases/internal-enablement", "Difyを組み込んだAI原稿制作フローの事例"],
-  ["/en/services/bpr", "/en/cases/manual-redesign", "How an enterprise-wide business manual was redesigned"],
+  ["/en/services/bpr", "/en/cases/manual-redesign", "How a company-wide business manual was redesigned"],
   ["/en/services/bpr", "/en/cases/internal-enablement", "How in-house enablement cut annual outsourcing costs by about ¥600,000"],
   ["/en/services/gas", "/en/cases/internal-enablement", "How GAS automated data transfer"],
   ["/en/services/poc", "/en/cases/ai-chatbot", "How a monthly SaaS chatbot was rebuilt for in-house operation"],
@@ -701,11 +701,61 @@ assert.match(englishPrivacy, /<h1>Privacy Policy<\/h1>/);
 assert.match(englishPrivacy, /hreflang="ja" href="https:\/\/masanari-ryu\.com\/privacy"/);
 assert.match(englishRoot, /href="\/en\/privacy"/);
 
+// メニュー：PCとスマホの両方にLAB。裏ページへの入口は3本線メニューだけ
+for (const { path, lang } of routeSpecs) {
+  const html = htmlByPath.get(path);
+  const labPath = lang === "ja" ? "/lab" : "/en/lab";
+  for (const name of ["desktop-nav", "mobile-nav"]) {
+    const nav = html.match(new RegExp(`<nav class="${name}"[\\s\\S]*?<\\/nav>`))?.[0] ?? "";
+    assert.equal(nav.split(`<a href="${labPath}">LAB</a>`).length, 2, `${path} ${name} LAB link`);
+    assert.equal(nav.includes("/secret"), name === "mobile-nav", `${path} ${name} secret link`);
+  }
+  assert.equal(html.split('href="/secret"').length, 2, `${path} must link to the secret page once`);
+}
+
+// 専門サービスには番号を付けず、主要4サービスの番号は残す
+for (const [slug, number] of [["consulting", "01"], ["training", "02"], ["bpr", "03"], ["poc", "04"], ["dify"], ["n8n"], ["gas"], ["rag"], ["claude-code-training"]]) {
+  assert.ok(htmlByPath.get(`/services/${slug}`).includes(`<p class="eyebrow">${number ? `SERVICE ${number}` : "専門サービス"}</p><h1>`), `/services/${slug} eyebrow`);
+  assert.ok(htmlByPath.get(`/en/services/${slug}`).includes(`<p class="eyebrow">${number ? `SERVICE ${number}` : "SPECIALIST SERVICE"}</p><h1>`), `/en/services/${slug} eyebrow`);
+}
+
+// 404：サイト共通のデザインで、言語に合わせて案内する
+for (const [path, lang, home, h1] of [
+  ["/no-such-page", "ja", "/", "ページが見つかりません"],
+  ["/services/no-such-page", "ja", "/", "ページが見つかりません"],
+  ["/no-such-file.png", "ja", "/", "ページが見つかりません"],
+  ["/404.html", "ja", "/", "ページが見つかりません"],
+  ["/en/no-such-page", "en", "/en/", "Page not found"],
+  ["/en/services/no-such-page/", "en", "/en/", "Page not found"],
+  ["/en/404.html", "en", "/en/", "Page not found"],
+]) {
+  const response = await worker.fetch(new Request(`${origin}${path}`), env, ctx);
+  assert.equal(response.status, 404, path);
+  assert.equal(response.headers.get("content-type"), "text/html; charset=utf-8", path);
+  assert.equal(response.headers.get("cache-control"), "no-cache", path);
+  const html = await response.text();
+  assert.match(html, new RegExp(`<html lang="${lang}">`), path);
+  assert.equal(readMeta(html, "name", "robots"), "noindex", path);
+  assert.doesNotMatch(html, /rel="canonical"|hreflang=|og:url|undefined/, path);
+  assert.equal(html.match(/<h1>([\s\S]*?)<\/h1>/)?.[1].replace(/<[^>]+>/g, ""), h1, path);
+  const main = html.match(/<main[\s\S]*<\/main>/)[0];
+  for (const href of [home, `${home}#services`, `${home}#contact`]) assert.ok(main.includes(`href="${href}"`), `${path} ${href}`);
+  for (const assetPath of publicAssetPaths) assert.ok(html.includes(assetPath), `${path} must reference ${assetPath}`);
+  if (lang === "en") assert.doesNotMatch(html, /[ぁ-んァ-ヶ一-龥]/, path);
+  const headResponse = await worker.fetch(new Request(`${origin}${path}`, { method: "HEAD" }), env, ctx);
+  assert.equal(headResponse.status, 404, `${path} HEAD`);
+  assert.equal(await headResponse.text(), "", `${path} HEAD body`);
+}
+const apiNotFound = await worker.fetch(new Request(`${origin}/api/no-such-endpoint`), env, ctx);
+assert.equal(apiNotFound.status, 404);
+assert.deepEqual(await apiNotFound.json(), { error: "Not found" });
+
 const sitemapResponse = await worker.fetch(new Request(`${origin}/sitemap.xml`), env, ctx);
 assert.equal(sitemapResponse.status, 200);
 const sitemap = await sitemapResponse.text();
 assert.equal((sitemap.match(/<loc>/g) ?? []).length, 36);
 assert.doesNotMatch(sitemap, /<loc>[^<]*\/secret<\/loc>/);
+assert.doesNotMatch(sitemap, /404/);
 assert.equal((sitemap.match(/hreflang="x-default"/g) ?? []).length, 36);
 
 const oldHost = await worker.fetch(new Request("https://ryu.masanari75.workers.dev/secret?from=old"), env, ctx);

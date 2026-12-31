@@ -41,11 +41,11 @@ const pages = {
       faqs: [
         {
           question: "Where should we start with generative AI?",
-          answer: "We first define the target workflow and the problems people face, then prioritize opportunities by impact and feasibility. Rather than starting with a company-wide rollout, we test a limited use case and expand only what fits day-to-day operations.",
+          answer: "I first define the target workflow and the problems people face, then prioritize opportunities by impact and feasibility. Rather than starting with a company-wide rollout, I test a limited use case and expand only what fits day-to-day operations.",
         },
         {
           question: "We introduced AI, but employees are not using it. What should we do?",
-          answer: "We review actual usage and identify friction in access, input effort, output quality and the surrounding workflow. Settings and procedures are then adjusted, with focused training and operating rules added so the tool becomes part of routine work.",
+          answer: "I review actual usage and identify friction in access, input effort, output quality and the surrounding workflow. Settings and procedures are then adjusted, with focused training and operating rules added so the tool becomes part of routine work.",
         },
         {
           question: "Do you work with small and midsize companies?",
@@ -82,21 +82,21 @@ const pages = {
       path: "/en/services/bpr",
       title: "BPR, Documentation Redesign & Process Standardization | Masanari Ryu",
       h1: "BPR, Process Improvement & Automation",
-      description: "We begin by visualizing workflows and identifying duplication or knowledge bottlenecks in routine and back-office work. Processes are then redesigned, standardized and automated where appropriate, with implementation support when needed.",
+      description: "I begin by visualizing workflows and identifying duplication or knowledge bottlenecks in routine and back-office work. Processes are then redesigned, standardized and automated where appropriate, with implementation support when needed.",
       tags: ["BPR", "Python", "GAS", "n8n / Make"],
       related: ["manual", "enablement"],
       faqs: [
         {
           question: "Our work depends too much on individual employees. Where should we start?",
-          answer: "We begin with interviews and observation of the actual work, then map inputs, decisions, outputs and exception handling. Related documents and tools are connected to the flow so that handover requirements and improvement opportunities can be addressed separately.",
+          answer: "I begin with interviews and observation of the actual work, then map inputs, decisions, outputs and exception handling. Related documents and tools are connected to the flow so that handover requirements and improvement opportunities can be addressed separately.",
         },
         {
           question: "We created a manual, but no one uses it. What should we do?",
-          answer: "We check whether the manual follows the real sequence of work and whether people can quickly reach the information they need. Ownership and update procedures are also defined so the manual can be corrected as people use it.",
+          answer: "I check whether the manual follows the real sequence of work and whether people can quickly reach the information they need. Ownership and update procedures are also defined so the manual can be corrected as people use it.",
         },
         {
           question: "Where should we start with business process improvement?",
-          answer: "We review frequency, time required, errors and rework, then prioritize the workflows creating the greatest burden. Each workflow is considered in the order of removal, consolidation, standardization and automation, beginning with a scope where results can be observed.",
+          answer: "I review frequency, time required, errors and rework, then prioritize the workflows creating the greatest burden. Each workflow is considered in the order of removal, consolidation, standardization and automation, beginning with a scope where results can be observed.",
         },
       ],
     },
@@ -129,13 +129,13 @@ const pages = {
       path: "/en/services/poc",
       title: "Generative AI PoC Development - AI Chatbots & RAG | Masanari Ryu",
       h1: "AI Solutions & PoC Development",
-      description: "We prototype RAG-based internal knowledge search and FAQ responses, then test AI-agent automation and no-code or low-code operation where appropriate. Teams can use the prototype to validate business fit before full-scale development.",
+      description: "I prototype RAG-based internal knowledge search and FAQ responses, then test AI-agent automation and no-code or low-code operation where appropriate. Teams can use the prototype to validate business fit before full-scale development.",
       tags: ["PoC", "RAG", "LLM API", "AI Workflow"],
       related: ["chatbot", "transcription", "chocotto"],
       faqs: [
         {
           question: "Can we use AI to search our internal knowledge?",
-          answer: "Yes. We organize the source documents, confirm access controls and update procedures, then build a small RAG implementation. Representative questions are used to evaluate answer quality and source citations before the scope is expanded.",
+          answer: "Yes. I organize the source documents, confirm access controls and update procedures, then build a small RAG implementation. Representative questions are used to evaluate answer quality and source citations before the scope is expanded.",
         },
         {
           question: "How long does it take to build a PoC?",
@@ -143,7 +143,7 @@ const pages = {
         },
         {
           question: "Can we migrate from an existing SaaS chatbot?",
-          answer: "We review data export options, APIs, conversation logs and the current routing rules to define what can be migrated. Required behavior is reproduced in the new architecture and compared in parallel with the existing system before cutover.",
+          answer: "I review data export options, APIs, conversation logs and the current routing rules to define what can be migrated. Required behavior is reproduced in the new architecture and compared in parallel with the existing system before cutover.",
         },
       ],
     },
@@ -184,7 +184,7 @@ const pages = {
       path: "/en/services/training",
       title: "Corporate Generative AI Training & Hands-on Workshops | Masanari Ryu",
       h1: "Corporate AI & IT Training",
-      description: "Programs are available as corporate training, internal training or seminars, with practical curricula designed to develop people who can apply DX at work. In an IT infrastructure program for approximately 250 participants, supported around 30 learners, with 90–98% satisfaction in groups supported; Google Apps Script, Google Workspace and Claude Code are available training topics.",
+      description: "Programs are available as corporate training, internal training or seminars, with practical curricula designed to develop people who can apply digital transformation (DX) at work. In an IT infrastructure program for approximately 250 participants, supported around 30 learners, with 90–98% satisfaction in groups supported; Google Apps Script, Google Workspace and Claude Code are available training topics.",
       tags: ["Training Design", "Hands-on", "Enablement"],
       related: ["claudeTraining", "infraTraining", "hqTraining", "smeTraining", "difyTraining"],
       topics: [
@@ -197,7 +197,7 @@ const pages = {
       faqs: [
         {
           question: "Can employees with little AI experience attend?",
-          answer: "Yes. We confirm the working environment and participants' experience in advance, then proceed from terminology and demonstrations to guided exercises. Additional instructions are prepared for steps where participants are likely to need more support.",
+          answer: "Yes. I confirm the working environment and participants' experience in advance, then proceed from terminology and demonstrations to guided exercises. Additional instructions are prepared for steps where participants are likely to need more support.",
         },
         {
           question: "Can the training be delivered online?",
@@ -212,7 +212,6 @@ const pages = {
     children: ["claude-code-training", "gas", "dify"],
   },
   dify: {
-    number: "05",
     parentSlug: "training",
     ja: {
       path: "/services/dify",
@@ -278,7 +277,7 @@ const pages = {
       topics: [
         {
           title: "Business interviews and use-case selection",
-          description: "We separate the work Dify should handle from the decisions people should keep. Work that does not suit AI is not forced onto it.",
+          description: "I separate the work Dify should handle from the decisions people should keep. Work that does not suit AI is not forced onto it.",
         },
         {
           title: "Chatbot and AI workflow development",
@@ -310,7 +309,6 @@ const pages = {
     },
   },
   n8n: {
-    number: "06",
     parentSlug: "poc",
     ja: {
       path: "/services/n8n",
@@ -371,7 +369,7 @@ const pages = {
       intro: [
         "I use agent tools to connect multiple services and business processes and automate the work between them.",
         "Whether automation pays off depends less on the tool than on <strong>deciding what not to automate</strong>. If a process is automated before its steps are settled, it breaks every time an exception appears.",
-        "We first map the process, separate routine work from everything else, and then decide how far automation should go.",
+        "I first map the process, separate routine work from everything else, and then decide how far automation should go.",
       ],
       tags: ["Agent Tools", "Workflow Automation", "Generative AI"],
       related: ["operations", "aiDx"],
@@ -380,7 +378,7 @@ const pages = {
       topics: [
         {
           title: "Process mapping and automation scope",
-          description: "We write down how the work runs today and separate the repetitive parts from the parts that need judgment.",
+          description: "I write down how the work runs today and separate the repetitive parts from the parts that need judgment.",
         },
         {
           title: "Workflow development with agent tools",
@@ -392,7 +390,7 @@ const pages = {
         },
         {
           title: "Automation of back-office and routine work",
-          description: "We begin with tasks that occur every day and follow the same steps, such as data transfer, aggregation, notifications and document filing.",
+          description: "I begin with tasks that occur every day and follow the same steps, such as data transfer, aggregation, notifications and document filing.",
         },
         {
           title: "Review after launch",
@@ -402,11 +400,11 @@ const pages = {
       faqs: [
         {
           question: "We don't know which work to automate first. Can you help?",
-          answer: "That is where we start. The first candidates are tasks that happen every day, follow fixed steps and leave little room for judgment. We identify them through interviews.",
+          answer: "That is where I start. The first candidates are tasks that happen every day, follow fixed steps and leave little room for judgment. I identify them through interviews.",
         },
         {
           question: "We already run this in Excel or spreadsheets. Do we have to rebuild everything?",
-          answer: "No. We can keep your current operation and automate only the manual parts, such as data transfer and aggregation.",
+          answer: "No. I can keep your current operation and automate only the manual parts, such as data transfer and aggregation.",
         },
         {
           question: "Can we maintain it ourselves afterward?",
@@ -416,7 +414,6 @@ const pages = {
     },
   },
   gas: {
-    number: "07",
     parentSlug: "training",
     ja: {
       path: "/services/gas",
@@ -498,7 +495,7 @@ const pages = {
       faqs: [
         {
           question: "Can employees who cannot program maintain the scripts?",
-          answer: "Handing over everything is not realistic, but we can make it clear what to change and what it affects. The scripts are built so that small changes, such as editing settings, can be made in-house.",
+          answer: "Handing over everything is not realistic, but I can make it clear what to change and what it affects. The scripts are built so that small changes, such as editing settings, can be made in-house.",
         },
         {
           question: "How small a project can we start with?",
@@ -512,7 +509,6 @@ const pages = {
     },
   },
   rag: {
-    number: "08",
     parentSlug: "poc",
     ja: {
       path: "/services/rag",
@@ -586,7 +582,7 @@ const pages = {
         },
         {
           title: "Automating internal FAQs and inquiries",
-          description: "We start with the help desks that receive the same questions again and again.",
+          description: "I start with the help desks that receive the same questions again and again.",
         },
         {
           title: "Integration into AI chatbots",
@@ -604,7 +600,7 @@ const pages = {
       faqs: [
         {
           question: "Can we start even if our internal documents are not organized?",
-          answer: "Yes, but accuracy depends on the state of the documents. We first build a prototype with a narrow scope and find out what needs to be put in order for practical use. Organizing the documents can also be part of the project.",
+          answer: "Yes, but accuracy depends on the state of the documents. I first build a prototype with a narrow scope and find out what needs to be put in order for practical use. Organizing the documents can also be part of the project.",
         },
         {
           question: "How soon can we try it?",
@@ -621,7 +617,6 @@ const pages = {
 
 const standaloneServices = {
   "claude-code-training": {
-    number: "09",
     parentSlug: "training",
     ja: {
       path: "/services/claude-code-training",
@@ -736,8 +731,8 @@ const standaloneServices = {
       related: ["claudeTraining", "infraTraining"],
       topicEyebrow: "TRAINING MENU",
       topicHeading: "Example Topics & Curriculum",
-      topics: [{"title": "Who it is for", "items": ["Companies with in-house engineers who want to improve development efficiency", "Departments where non-engineers want to automate routine work", "IT departments considering a company-wide rollout of AI coding"]}, {"title": "What participants will be able to do", "items": ["Investigate and modify existing code using natural language", "Turn repetitive work into scripts", "Review AI output and decide whether to adopt it", "Use the tool safely within company rules"]}, {"title": "Example topics", "description": "Topics are adjusted to the department, participants' experience, available environment and the work they want to do afterward.", "items": ["Basic operation of Claude Code and how to give instructions", "Investigating the structure and behavior of an existing codebase", "Making small modifications and running tests", "Creating scripts that automate repetitive work", "Reviewing generated code and deciding whether to adopt it"]}, {"title": "Example curriculum", "description": "The curriculum is designed around the participants' work and prior knowledge.", "items": ["Lecture: what Claude Code can and cannot do, and points to watch", "Demonstration: investigating, modifying and testing existing code", "Hands-on: basic operations, step by step", "Exercise: practice with material close to real work", "Q&A: questions about operation and internal use"]}, {"title": "Hands-on format", "description": "Lectures, instructor demonstrations, participants' own hands-on work, exercises and Q&A are combined, so that participants deepen their understanding by operating the tool rather than only listening."}, {"title": "Adjusting for engineers and non-engineers", "description": "For engineers, the focus is on investigating, modifying and testing existing code. For non-engineers, it is on automating routine work. Material and pace are set separately, and supplementary setup instructions are prepared for non-engineers. The program design draws on an AI app workshop in which alternative procedures and account guidance helped every participant complete the exercise."}, {"title": "Internal environment and security", "description": "Before designing the training, we confirm the available tools, network restrictions, how far code may leave the company, account preparation and internal usage rules. Exercise code and the way the session is run are adjusted accordingly."}, {"title": "Online or on-site", "description": "Both are available. Online sessions combine screen sharing with hands-on work, and questions are handled while checking participants' progress. Tool access and account preparation are also confirmed in advance."}, {"title": "About the instructor", "description": "As a generative AI / DX consultant and corporate trainer, I design training from both the advisory and the implementation side.", "items": ["Works with Claude Code, GitHub Copilot and Cursor as AI development tools", "Development experience with Python, JavaScript, Java, FastAPI and more", "Able to implement solutions directly, not only propose them", "Supported around 30 learners in an IT infrastructure program for approximately 250 participants, with 90–98% satisfaction in the groups supported"]}],
-      faqs: [{"question": "Can people with no programming experience attend?", "answer": "Yes. For non-engineers, supplementary setup instructions are prepared, and the session moves from terminology to demonstrations to step-by-step exercises. The material and pace are also adjusted to their experience."}, {"question": "Can we use our own code in the exercises?", "answer": "We first confirm how far your code may leave the company and what your internal rules allow. If using it is difficult, fictional exercise code is used instead."}, {"question": "Can the training be delivered online?", "answer": "Yes. Screen sharing is combined with hands-on work, and questions are handled while checking participants' progress. Tool access and account preparation are also confirmed in advance."}, {"question": "Can we also discuss internal rollout after the training?", "answer": "Yes. We confirm the departments, environment, internal rules and the work people should be able to do after the training, then organize the curriculum and rollout approach."}],
+      topics: [{"title": "Who it is for", "items": ["Companies with in-house engineers who want to improve development efficiency", "Departments where non-engineers want to automate routine work", "IT departments considering a company-wide rollout of AI coding"]}, {"title": "What participants will be able to do", "items": ["Investigate and modify existing code using natural language", "Turn repetitive work into scripts", "Review AI output and decide whether to adopt it", "Use the tool safely within company rules"]}, {"title": "Example topics", "description": "Topics are adjusted to the department, participants' experience, available environment and the work they want to do afterward.", "items": ["Basic operation of Claude Code and how to give instructions", "Investigating the structure and behavior of an existing codebase", "Making small modifications and running tests", "Creating scripts that automate repetitive work", "Reviewing generated code and deciding whether to adopt it"]}, {"title": "Example curriculum", "description": "The curriculum is designed around the participants' work and prior knowledge.", "items": ["Lecture: what Claude Code can and cannot do, and points to watch", "Demonstration: investigating, modifying and testing existing code", "Hands-on: basic operations, step by step", "Exercise: practice with material close to real work", "Q&A: questions about operation and internal use"]}, {"title": "Hands-on format", "description": "Lectures, instructor demonstrations, participants' own hands-on work, exercises and Q&A are combined, so that participants deepen their understanding by operating the tool rather than only listening."}, {"title": "Adjusting for engineers and non-engineers", "description": "For engineers, the focus is on investigating, modifying and testing existing code. For non-engineers, it is on automating routine work. Material and pace are set separately, and supplementary setup instructions are prepared for non-engineers. The program design draws on an AI app workshop in which alternative procedures and account guidance helped every participant complete the exercise."}, {"title": "Internal environment and security", "description": "Before designing the training, I confirm the available tools, network restrictions, how far code may leave the company, account preparation and internal usage rules. Exercise code and the way the session is run are adjusted accordingly."}, {"title": "Online or on-site", "description": "Both are available. Online sessions combine screen sharing with hands-on work, and questions are handled while checking participants' progress. Tool access and account preparation are also confirmed in advance."}, {"title": "About the instructor", "description": "As a generative AI and digital transformation (DX) consultant and corporate trainer, I design training from both the advisory and the implementation side.", "items": ["Works with Claude Code, GitHub Copilot and Cursor as AI development tools", "Development experience with Python, JavaScript, Java, FastAPI and more", "Able to implement solutions directly, not only propose them", "Supported around 30 learners in an IT infrastructure program for approximately 250 participants, with 90–98% satisfaction in the groups supported"]}],
+      faqs: [{"question": "Can people with no programming experience attend?", "answer": "Yes. For non-engineers, supplementary setup instructions are prepared, and the session moves from terminology to demonstrations to step-by-step exercises. The material and pace are also adjusted to their experience."}, {"question": "Can we use our own code in the exercises?", "answer": "I first confirm how far your code may leave the company and what your internal rules allow. If using it is difficult, fictional exercise code is used instead."}, {"question": "Can the training be delivered online?", "answer": "Yes. Screen sharing is combined with hands-on work, and questions are handled while checking participants' progress. Tool access and account preparation are also confirmed in advance."}, {"question": "Can we also discuss internal rollout after the training?", "answer": "Yes. I confirm the departments, environment, internal rules and the work people should be able to do after the training, then organize the curriculum and rollout approach."}],
       topParentLink: true,
     },
   },
@@ -749,11 +744,11 @@ function serviceRecord(slug) {
 
 const projects = {
   manual: {
-    type: { ja: "大手企業", en: "Enterprise" },
+    type: { ja: "資本金5億円規模の企業", en: "Company with approx. ¥500M in capital" },
     title: { ja: "業務構造・マニュアル再設計支援", en: "Business Process & Documentation Redesign" },
     body: {
       ja: "資本金5億円規模の企業における全社業務マニュアル再設計。複数部門の業務・承認フロー・関連資料を整理し、利用者視点で情報階層と導線を再設計。要求差分の整理、関係者との合意形成、モック・構造案への落とし込みまで担当。",
-      en: "Analyzed workflows, approval processes and documentation for a large organization with approximately ¥500 million in capital, then redesigned information architecture and navigation from the user's perspective. Responsible for analysis, BPR, stakeholder coordination and project execution.",
+      en: "Analyzed workflows, approval processes and documentation for a company with approximately ¥500 million in capital, then redesigned information architecture and navigation from the user's perspective. Responsible for analysis, BPR, stakeholder coordination and project execution.",
     },
     tags: ["Business Analysis", "BPR", "Information Architecture", "Stakeholder Coordination"],
   },
@@ -882,7 +877,7 @@ const caseIndex = {
     path: "/en/cases",
     title: "Case Studies | Masanari Ryu",
     h1: "Case Studies",
-    description: "Case studies in generative AI and DX adoption, business process redesign (BPR), AI chatbot development and corporate training.",
+    description: "Case studies in generative AI and digital transformation (DX) adoption, business process redesign (BPR), AI chatbot development and corporate training.",
   },
 };
 
@@ -891,7 +886,7 @@ const caseStudies = {
     serviceSlug: "bpr",
     ja: {
       path: "/cases/manual-redesign",
-      title: "事例｜大手企業の全社業務マニュアル再設計 | 劉 政成",
+      title: "事例｜資本金5億円規模の企業の全社業務マニュアル再設計 | 劉 政成",
       h1: "業務構造・マニュアル再設計",
       description: "資本金5億円規模の企業で、複数部門の業務・承認フロー・関連資料を整理し、利用者視点で情報階層と導線を再設計した事例。",
       overview: "資本金5億円規模の企業における全社業務マニュアル再設計。複数部門の業務・承認フロー・関連資料を整理しました。",
@@ -902,14 +897,14 @@ const caseStudies = {
     },
     en: {
       path: "/en/cases/manual-redesign",
-      title: "Case Study | Enterprise-wide Business Manual Redesign | Masanari Ryu",
+      title: "Case Study | Company-wide Business Manual Redesign | Masanari Ryu",
       h1: "Business Process & Documentation Redesign",
       description: "A case study on reorganizing workflows, approval processes and related materials across multiple departments at a company with approximately ¥500 million in capital, then redesigning the information hierarchy and navigation from the user's perspective.",
-      overview: "An enterprise-wide business manual redesign for a company with approximately ¥500 million in capital. Workflows, approval processes and related materials across multiple departments were organized and reviewed.",
+      overview: "A company-wide business manual redesign for a company with approximately ¥500 million in capital. Workflows, approval processes and related materials across multiple departments were organized and reviewed.",
       challenge: "The organization needed to structure cross-department workflows, approval processes and related materials so users could reach the information they needed more easily.",
       scope: "Responsible for organizing requirement differences, aligning stakeholders, and translating the agreed direction into mockups and structural proposals.",
       technologies: ["Business Analysis", "BPR", "Information Architecture", "Stakeholder Coordination"],
-      result: "Redesigned the information hierarchy and navigation from the user's perspective and consolidated the work into a structure for the enterprise-wide business manual.",
+      result: "Redesigned the information hierarchy and navigation from the user's perspective and consolidated the work into a structure for the company-wide business manual.",
     },
   },
   "ai-chatbot": {
@@ -1149,7 +1144,7 @@ function caseStructuredData(slug, lang) {
   };
 }
 
-function head({ lang, path, pairPath, title, description, structuredData, omitHreflang = false }) {
+function head({ lang, path, pairPath, title, description, structuredData, omitHreflang = false, notFound = false }) {
   const ja = lang === "ja";
   const jaPath = ja ? path : pairPath;
   const enPath = ja ? pairPath : path;
@@ -1168,16 +1163,16 @@ function head({ lang, path, pairPath, title, description, structuredData, omitHr
   <title>${escapeHtml(title)}</title>
   <meta name="description" content="${escapeHtml(description)}">
   <meta name="author" content="${ja ? "劉 政成 / Masanari Ryu" : "Masanari Ryu"}">
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-  <link rel="canonical" href="${canonical}">${hreflangLinks}
+  <meta name="robots" content="${notFound ? "noindex" : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"}">${notFound ? "" : `
+  <link rel="canonical" href="${canonical}">${hreflangLinks}`}
   <meta property="og:type" content="website">
   <meta property="og:locale" content="${ja ? "ja_JP" : "en_US"}">
   <meta property="og:locale:alternate" content="${ja ? "en_US" : "ja_JP"}">
   <meta property="og:site_name" content="Masanari Ryu | AI / DX Consultant">
   <meta property="og:title" content="${escapeHtml(title)}">
   <meta property="og:description" content="${escapeHtml(description)}">
-  <meta property="og:url" content="${canonical}">
-  <meta property="og:image" content="${origin}/og-main.png">
+${notFound ? "" : `  <meta property="og:url" content="${canonical}">
+`}  <meta property="og:image" content="${origin}/og-main.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="${ja ? "劉 政成 | 生成AI・DXコンサルタント" : "Masanari Ryu | Generative AI &amp; DX Consultant"}">
@@ -1188,10 +1183,10 @@ function head({ lang, path, pairPath, title, description, structuredData, omitHr
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a2443'/%3E%3Cpath d='M15 18h10l7 12 7-12h10L36 39v9h-8v-9z' fill='%234fa8f5'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/image-styles.css">
-  <script type="application/ld+json">
+${notFound ? "" : `  <script type="application/ld+json">
 ${jsonLd(structuredData)}
   </script>
-</head>`;
+`}</head>`;
 }
 
 function header(lang, path, pairPath) {
@@ -1205,10 +1200,10 @@ function header(lang, path, pairPath) {
   <header class="site-header" id="top">
     <div class="header-inner">
       <a href="${home}" class="brand" aria-label="Masanari Ryu home"><span class="brand-copy"><strong>${ja ? "劉 政成" : "Masanari Ryu"}</strong><small>AI / DX CONSULTANT</small></span></a>
-      <nav class="desktop-nav" aria-label="${ja ? "メインナビゲーション" : "Primary navigation"}"><a href="${home}#services">SERVICES</a><a href="${casesPath}">${ja ? "実績" : "CASE STUDIES"}</a><a href="${home}#training">TRAINING</a><a href="${home}#about">ABOUT</a><a href="${home}#skills">SKILLS</a><a href="${ja ? "/pricing" : "/en/pricing"}">${ja ? "料金" : "PRICING"}</a><a href="${home}#contact">CONTACT</a></nav>
+      <nav class="desktop-nav" aria-label="${ja ? "メインナビゲーション" : "Primary navigation"}"><a href="${home}#services">SERVICES</a><a href="${casesPath}">${ja ? "実績" : "CASE STUDIES"}</a><a href="${ja ? "/lab" : "/en/lab"}">LAB</a><a href="${home}#training">TRAINING</a><a href="${home}#about">ABOUT</a><a href="${home}#skills">SKILLS</a><a href="${ja ? "/pricing" : "/en/pricing"}">${ja ? "料金" : "PRICING"}</a><a href="${home}#contact">CONTACT</a></nav>
       <div class="header-actions"><nav class="language-switch" aria-label="Language"><a href="${jaHref}"${ja ? ' class="active" aria-current="page"' : ""}>JP</a><span>/</span><a href="${enHref}"${ja ? "" : ' class="active" aria-current="page"'}>EN</a></nav><button class="menu-button" type="button" aria-controls="mobile-nav" aria-expanded="false"><span class="sr-only">Menu</span><i></i><i></i><i></i></button></div>
     </div>
-    <nav class="mobile-nav" id="mobile-nav" aria-label="${ja ? "モバイルナビゲーション" : "Mobile navigation"}"><a href="${home}#services">SERVICES</a><a href="${casesPath}">${ja ? "実績" : "CASE STUDIES"}</a><a href="${home}#training">TRAINING</a><a href="${home}#about">ABOUT</a><a href="${home}#skills">SKILLS</a><a href="${ja ? "/pricing" : "/en/pricing"}">${ja ? "料金" : "PRICING"}</a><a href="${home}#contact">CONTACT</a><a href="/secret">SECRET PAGE</a></nav>
+    <nav class="mobile-nav" id="mobile-nav" aria-label="${ja ? "モバイルナビゲーション" : "Mobile navigation"}"><a href="${home}#services">SERVICES</a><a href="${casesPath}">${ja ? "実績" : "CASE STUDIES"}</a><a href="${ja ? "/lab" : "/en/lab"}">LAB</a><a href="${home}#training">TRAINING</a><a href="${home}#about">ABOUT</a><a href="${home}#skills">SKILLS</a><a href="${ja ? "/pricing" : "/en/pricing"}">${ja ? "料金" : "PRICING"}</a><a href="${home}#contact">CONTACT</a><a href="/secret">SECRET PAGE</a></nav>
   </header>`;
 }
 
@@ -1270,7 +1265,7 @@ const diagramsEn = {
   "n8n": { caption: "Dividing work between rules, AI and people (concept diagram)", alt: "Among requests arriving by email or form, work with fixed steps is handled by rules. Of the rest, what AI can handle is classified, summarized or drafted by AI and checked by a person, while exceptions are decided by people. Everything ends by being recorded" },
   "gas": { caption: "Data flow in Google Workspace (concept diagram)", alt: "Requests received in Google Forms are recorded in Google Sheets, and Google Apps Script handles data transfer, aggregation and document creation, leading to updated summary sheets, documents saved in Drive and Gmail notifications to the person in charge" },
   "rag": { caption: "Basic structure of RAG (concept diagram)", alt: "Preparation: relevant internal documents are selected, split by heading and turned into a search index. In use: passages related to an employee's question are retrieved; if there is evidence, generative AI answers and shows its source, and if not, the question goes to a person and the documents are updated" },
-  "manual-redesign": { caption: "Redesign work in this case (concept diagram)", alt: "Covering workflows, approval processes and related materials across departments, the work included organizing requirement differences, aligning stakeholders and creating mockups and structural proposals, then redesigning the information hierarchy and navigation from the user's perspective into a structure for the enterprise-wide manual" },
+  "manual-redesign": { caption: "Redesign work in this case (concept diagram)", alt: "Covering workflows, approval processes and related materials across departments, the work included organizing requirement differences, aligning stakeholders and creating mockups and structural proposals, then redesigning the information hierarchy and navigation from the user's perspective into a structure for the company-wide manual" },
   "ai-chatbot": { caption: "How this chatbot processes inquiries (concept diagram)", alt: "User inquiries are classified, and conditional routing selects between rule-based responses and AI responses before guiding users to the appropriate path" },
   "internal-enablement": { caption: "Automation and in-house production in this case (concept diagram)", alt: "Data transfer was automated with Google Apps Script to reduce manual effort and human error, and AI-assisted drafting with Dify and ChatGPT and newsletter production with Canva were brought in-house" },
 };
@@ -1415,10 +1410,10 @@ function aboutSection(lang) {
         "生成AI以前にも、現場マネジメント、法人営業、店舗運営などの実務経験があり、現場で実際に仕事をする人の視点を重視しています。",
       ]
     : [
-        "Masanari Ryu is an AI / DX consultant and corporate trainer working across generative AI, business process transformation, automation and workforce enablement.",
-        "His work spans business interviews and process analysis through solution design, prototyping, stakeholder coordination and operational adoption.",
-        "Rather than stopping at recommendations, he can implement AI and automation solutions directly and help organizations build the skills required to use them in practice.",
-        "His background includes operational management, sales and business operations, providing a practical perspective beyond technology alone.",
+        "I am an AI / DX consultant and corporate trainer working across generative AI, business process transformation, automation and workforce enablement.",
+        "My work spans business interviews and process analysis through solution design, prototyping, stakeholder coordination and operational adoption.",
+        "Rather than stopping at recommendations, I can implement AI and automation solutions directly and help organizations build the skills required to use them in practice.",
+        "My background includes operational management, sales and business operations, providing a practical perspective beyond technology alone.",
       ];
   const timeline = [
     ["2000–2013", ja ? "大手アパレル企業" : "Major Apparel Company", ja ? "販売、店長、複数店舗のエリアマネジメント。年商約5億円規模を管理。" : "Sales, store management and multi-store area management, overseeing operations of approximately ¥500 million in annual revenue."],
@@ -1447,8 +1442,8 @@ function skillsSection(lang) {
   const skills = [
     ["Generative AI / LLM", "ChatGPT · Claude · Gemini · Microsoft 365 Copilot · Claude API · LLM API · RAG · AI Agent"],
     ["AI Workflow / Automation", `${ja ? "エージェントツール" : "Agent Tools"} · Google Apps Script · AI + Rule-based Workflow`],
-    ["Development", "Python · JavaScript · Java · HTML · CSS · API Integration · FastAPI · WebSocket · Asynchronous Processing"],
-    ["Cloud / Infrastructure", "AWS · EC2 · S3 · Lambda · API Gateway · Amazon Bedrock · Google Cloud · Cloud Run · Cloud Functions · Vercel"],
+    ["Development", "Python · JavaScript · TypeScript · React · Java · HTML · CSS · API Integration · FastAPI · WebSocket · Asynchronous Processing"],
+    ["Cloud / Infrastructure", "AWS · EC2 · S3 · Lambda · API Gateway · Amazon Bedrock · Google Cloud · Cloud Run · Cloud Functions · Vercel · Cloudflare"],
     ["AI Development", "Claude Code · GitHub Copilot · Cursor"],
     ["Training / Content", "Training Design · Corporate Training · Hands-on Workshops · Demonstrations · Q&A · PowerPoint · Canva · e-Learning · Script Writing · Video Editing"],
   ];
@@ -1461,7 +1456,7 @@ function contactSection(lang) {
   const ja = lang === "ja";
   return `<section class="contact-section" id="contact"><div class="container contact-grid">
       <div class="contact-copy reveal"><p class="eyebrow">06 — CONTACT</p><h2>${ja ? phrases("研修・｜AI活用・｜業務改善に｜ついて｜ご相談｜ください。") : "Let's discuss your AI, DX or training project."}</h2><p>${ja ? "企業向けAI研修、生成AI・DX支援、業務改善、業務自動化、PoC開発、研修教材設計などのご相談を受け付けています。まだ具体的な要件が決まっていない段階でも構いません。" : "Available for corporate AI training, AI / DX consulting, business process transformation, automation, prototyping and training program development. Early-stage inquiries are welcome."}</p><div class="contact-note"><span aria-hidden="true">●</span><p><strong>${ja ? "対応領域" : "Available for"}</strong><br>Consulting / Implementation / Training</p></div></div>
-      <form class="contact-form reveal" id="contact-form" novalidate><div class="field"><label for="name">${ja ? "氏名<span class=\"field-mark is-required\">必須</span>" : "Name<span class=\"field-mark is-required\">Required</span>"}</label><input id="name" name="name" type="text" autocomplete="name" required></div><div class="field"><label for="company">${ja ? "会社名<span class=\"field-mark\">任意</span>" : "Company<span class=\"field-mark\">Optional</span>"}</label><input id="company" name="company" type="text" autocomplete="organization"></div><div class="field"><label for="email">${ja ? "メールアドレス<span class=\"field-mark is-required\">必須</span>" : "Email<span class=\"field-mark is-required\">Required</span>"}</label><input id="email" name="email" type="email" autocomplete="email" required></div><div class="field"><label for="message">${ja ? "相談内容<span class=\"field-mark is-required\">必須</span>" : "Message<span class=\"field-mark is-required\">Required</span>"}</label><textarea id="message" name="message" rows="6" maxlength="8000" required></textarea></div><button class="button button-primary submit-button" type="submit">${ja ? "送信する" : "Send Message"}<b aria-hidden="true">↗</b></button>${ja ? '<p class="form-note">通常、数営業日以内を目安にご返信いたします。</p><p class="form-note">ご入力内容の取り扱いは、<a href="/privacy">プライバシーポリシー</a>をご確認ください。</p>' : '<p class="form-note">I usually reply within a few business days.</p><p class="form-note">See the <a href="/en/privacy">Privacy Policy</a> for how your information is handled.</p>'}<p class="form-status" aria-live="polite"></p><p class="contact-direct">${ja ? "メールでも受け付けています：" : "Email us directly: "}<a href="mailto:contact@masanari-ryu.com">contact@masanari-ryu.com</a></p></form>
+      <form class="contact-form reveal" id="contact-form" novalidate><div class="field"><label for="name">${ja ? "氏名<span class=\"field-mark is-required\">必須</span>" : "Name<span class=\"field-mark is-required\">Required</span>"}</label><input id="name" name="name" type="text" autocomplete="name" required></div><div class="field"><label for="company">${ja ? "会社名<span class=\"field-mark\">任意</span>" : "Company<span class=\"field-mark\">Optional</span>"}</label><input id="company" name="company" type="text" autocomplete="organization"></div><div class="field"><label for="email">${ja ? "メールアドレス<span class=\"field-mark is-required\">必須</span>" : "Email<span class=\"field-mark is-required\">Required</span>"}</label><input id="email" name="email" type="email" autocomplete="email" required></div><div class="field"><label for="message">${ja ? "相談内容<span class=\"field-mark is-required\">必須</span>" : "Message<span class=\"field-mark is-required\">Required</span>"}</label><textarea id="message" name="message" rows="6" maxlength="8000" required></textarea></div><button class="button button-primary submit-button" type="submit">${ja ? "送信する" : "Send Message"}<b aria-hidden="true">↗</b></button>${ja ? '<p class="form-note">通常、数営業日以内を目安にご返信いたします。</p><p class="form-note">ご入力内容の取り扱いは、<a href="/privacy">プライバシーポリシー</a>をご確認ください。</p>' : '<p class="form-note">I usually reply within a few business days.</p><p class="form-note">See the <a href="/en/privacy">Privacy Policy</a> for how your information is handled.</p>'}<p class="form-status" aria-live="polite"></p><p class="contact-direct">${ja ? "メールでも受け付けています：" : "Email me directly: "}<a href="mailto:contact@masanari-ryu.com">contact@masanari-ryu.com</a></p></form>
     </div></section>`;
 }
 
@@ -1484,7 +1479,7 @@ ${header(lang, path, pairPath)}
         <div class="hero-copy reveal">
           <p class="eyebrow">BUSINESS × TECHNOLOGY × TRAINING</p>
           <h1>${ja ? `複雑な業務を、構造化する。<br><em>${phrases("AIを、｜実装可能な｜解決策に。")}</em>` : "Structure complex work.<br><em>Turn AI into practical solutions.</em>"}</h1>
-          <p class="hero-lead">${ja ? "業務の課題整理から、AI・システムの実装、研修による現場への定着まで。一つひとつの課題に合わせて伴走します。フリーランスの生成AI・DXコンサルタントとして、千葉・東京を中心に、全国オンラインで対応しています。" : "Generative AI and DX consulting, business process redesign, workflow automation, AI chatbot and RAG development, and hands-on corporate AI training. As a freelance consultant based near Chiba and Tokyo, I support organizations across Japan online."}</p>
+          <p class="hero-lead">${ja ? "業務の課題整理から、AI・システムの実装、研修による現場への定着まで。一つひとつの課題に合わせて伴走します。フリーランスの生成AI・DXコンサルタントとして、千葉・東京を中心に、全国オンラインで対応しています。" : "Generative AI and digital transformation (DX) consulting, business process redesign, workflow automation, AI chatbot and RAG development, and hands-on corporate AI training. As a freelance consultant based near Chiba and Tokyo, I support organizations across Japan online."}</p>
           <div class="hero-actions"><a href="#services" class="button button-primary">${ja ? "サービスを見る" : "View Services"}<b aria-hidden="true">↘</b></a><a href="#contact" class="button button-secondary">${ja ? "お問い合わせ" : "Contact"}</a></div>
         </div>
         <figure class="hero-art"><img src="/portfolio-business.webp" width="1920" height="1080" alt="" aria-hidden="true"></figure>
@@ -1552,7 +1547,7 @@ const serviceCaseLinkLabels = {
   },
   en: {
     bpr: {
-      manual: "How an enterprise-wide business manual was redesigned",
+      manual: "How a company-wide business manual was redesigned",
       enablement: "How in-house enablement cut annual outsourcing costs by about ¥600,000",
     },
     gas: { enablement: "How GAS automated data transfer" },
@@ -1603,7 +1598,7 @@ function parentServiceSection(slug, lang) {
   if (!parentSlug) return "";
   const ja = lang === "ja";
   const parent = pages[parentSlug][lang];
-  return `<section class="case-related-service service-parent-section"><div class="container"><div class="case-related-card reveal"><div><p class="eyebrow">${ja ? "RELATED SERVICE" : "PARENT SERVICE"}</p><h2>${ja ? "関連サービス" : "Parent Service"}</h2><h3>${parent.h1}</h3><p>${parent.description}</p></div><a class="button button-primary" href="${parent.path}">${ja ? `${parent.h1}を見る` : "View parent service"}<b aria-hidden="true">→</b></a></div></div></section>`;
+  return `<section class="case-related-service service-parent-section"><div class="container"><div class="case-related-card reveal"><div><p class="eyebrow">RELATED SERVICE</p><h2>${ja ? "関連サービス" : "Related Service"}</h2><h3>${parent.h1}</h3><p>${parent.description}</p></div><a class="button button-primary" href="${parent.path}">${ja ? `${parent.h1}を見る` : "View related service"}<b aria-hidden="true">→</b></a></div></div></section>`;
 }
 
 function renderTopic(topic) {
@@ -1641,7 +1636,7 @@ function servicePage(slug, lang) {
     : "";
   const visualKind = slug === "poc" || record.parentSlug === "poc" ? "poc" : slug === "training" || record.parentSlug === "training" ? "training" : "workflow";
   const home = localizedPath(lang);
-  const topParentLink = page.topParentLink ? `<a class="result-link service-parent-link" href="${pages[record.parentSlug][lang].path}">${ja ? `${pages[record.parentSlug].ja.h1}を見る` : "View parent service"} →</a>` : "";
+  const topParentLink = page.topParentLink ? `<a class="result-link service-parent-link" href="${pages[record.parentSlug][lang].path}">${ja ? `${pages[record.parentSlug].ja.h1}を見る` : "View related service"} →</a>` : "";
   return `${head({ lang, path: page.path, pairPath, title: page.title, description: page.description, structuredData: serviceStructuredData(slug, lang), omitHreflang: !pairPage })}
 ${header(lang, page.path, pairPath)}
   <main id="main" class="service-page-main">
@@ -1649,7 +1644,7 @@ ${header(lang, page.path, pairPath)}
       <div class="service-detail-bg" aria-hidden="true"></div>
       <div class="container">
         ${breadcrumb(lang, page)}
-        <div class="service-detail-copy reveal"><p class="eyebrow">SERVICE ${record.number}</p><h1>${page.h1}</h1>${intro}<div class="card-tags">${page.tags.map((tag) => `<span>${tag}</span>`).join("")}</div>${topParentLink}</div>
+        <div class="service-detail-copy reveal"><p class="eyebrow">${record.number ? `SERVICE ${record.number}` : ja ? "専門サービス" : "SPECIALIST SERVICE"}</p><h1>${page.h1}</h1>${intro}<div class="card-tags">${page.tags.map((tag) => `<span>${tag}</span>`).join("")}</div>${topParentLink}</div>
       </div>
     </section>
     <div class="service-image-band"><div class="container">${diagrams[slug] ? diagramFigure(slug, lang) : visualFigure(visualKind, lang, "service-page-visual")}</div></div>
@@ -1989,6 +1984,34 @@ ${header(lang, path, pairPath)}
 ${footer(lang)}`;
 }
 
+// 存在しないURLで表示する。worker/runtime.js がHTTP 404で返す。言語の切り替えは各言語のトップへ向ける。
+function notFoundPage(lang) {
+  const ja = lang === "ja";
+  const home = localizedPath(lang);
+  const pairPath = localizedPath(ja ? "en" : "ja");
+  const h1 = ja ? "ページが見つかりません" : "Page not found";
+  const lead = ja ? "お探しのページは、移動または削除されたか、URLが間違っている可能性があります。" : "The page may have been moved or deleted, or the URL may be incorrect.";
+  const title = ja ? `${h1} | 劉 政成` : `${h1} | Masanari Ryu`;
+  return `${head({ lang, path: home, pairPath, title, description: lead, notFound: true })}
+${header(lang, home, pairPath)}
+  <main id="main" class="service-page-main">
+    <section class="service-detail-hero">
+      <div class="service-detail-bg" aria-hidden="true"></div>
+      <div class="container">
+        <div class="service-detail-copy"><p class="eyebrow">404 NOT FOUND</p><h1>${ja ? phrases("ページが｜見つかりません") : h1}</h1><p>${lead}</p><div class="hero-actions"><a class="button button-primary" href="${home}">${ja ? "トップ" : "Home"}</a><a class="button button-secondary" href="${home}#services">${ja ? "サービス" : "Services"}</a><a class="button button-secondary" href="${home}#contact">${ja ? "お問い合わせ" : "Contact"}</a></div></div>
+      </div>
+    </section>
+  </main>
+${footer(lang)}`;
+}
+
+// 英語ページの本文では、最初のDXだけを digital transformation (DX) と書き、2回目以降はDXに戻す。
+function spellOutDxOnce(html) {
+  const phrase = "digital transformation (DX)";
+  const start = html.indexOf(phrase, html.indexOf("<main")) + phrase.length;
+  return start < phrase.length ? html : html.slice(0, start) + html.slice(start).replaceAll(phrase, "DX");
+}
+
 // ページの更新日は、タイトル・説明文・本文が変わった日にする。記録は scripts/lastmod.json。
 const lastmodFile = resolve(import.meta.dirname, "lastmod.json");
 const lastmod = JSON.parse(await readFile(lastmodFile, "utf8"));
@@ -2075,7 +2098,13 @@ for (const slug of Object.keys(caseStudies)) {
   outputs.set(`en/cases/${slug}/index.html`, caseDetailPage(slug, "en"));
 }
 
+for (const [filename, html] of outputs) {
+  if (filename.startsWith("en/")) outputs.set(filename, spellOutDxOnce(html));
+}
+
 await updateLastmod(outputs);
+outputs.set("404.html", notFoundPage("ja"));
+outputs.set("en/404.html", notFoundPage("en"));
 outputs.set("sitemap.xml", sitemap());
 
 for (const [filename, contents] of outputs) {

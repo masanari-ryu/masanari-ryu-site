@@ -63,3 +63,7 @@ html[lang] .hero-grid{min-height:0;gap:26px;padding-block:44px 48px}
 .hero-stats dd{order:-1;font-size:1.8rem}
 .hero-stats dt{font-size:12px}
 }
+
+/* 項目が8つあるPCメニューを、狭いPC幅でも1行に収める */
+.desktop-nav a{white-space:nowrap}
+@media(min-width:981px) and (max-width:1100px){.desktop-nav{gap:18px;margin-right:28px}}
