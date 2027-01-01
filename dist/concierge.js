@@ -325,8 +325,8 @@
     const toConsult = [t('具体的な相談をする', 'Discuss a specific need'), () => openMenu('consult')];
     if (menu === 'start') {
       const chips = group(t('ご希望の内容', 'What you would like to do'));
-      button(chips, t('サービスについて質問したい', 'Ask about services'), () => openMenu('categories'), 'chip');
-      button(chips, t('具体的な相談をしたい', 'Discuss a specific need'), () => openMenu('consult'), 'chip');
+      button(chips, t('質問したい', 'Ask about services'), () => openMenu('categories'), 'chip');
+      button(chips, t('相談したい', 'Discuss a specific need'), () => openMenu('consult'), 'chip');
       if (messages.length) nav([t('戻る', 'Back'), closeMenu]);
     } else if (menu === 'categories') {
       say(t('ご質問の内容をお選びください。', 'What would you like to ask about?'));
