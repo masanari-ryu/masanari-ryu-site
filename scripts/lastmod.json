@@ -1,6 +1,6 @@
 {
   "/": {
-    "hash": "9101daed1a3e91b8",
+    "hash": "2b3ce614c6c0457f",
     "date": "2027-01-01"
   },
   "/lab": {
@@ -12,7 +12,7 @@
     "date": "2027-01-01"
   },
   "/services/claude-code-training": {
-    "hash": "e68a9231df5a9d88",
+    "hash": "0b2adcb862975cc1",
     "date": "2027-01-01"
   },
   "/pricing": {
@@ -32,11 +32,11 @@
     "date": "2027-01-01"
   },
   "/services/training": {
-    "hash": "4803fdc84d8f2bfc",
+    "hash": "40bdda018021afa3",
     "date": "2027-01-01"
   },
   "/services/dify": {
-    "hash": "e387660fc713a573",
+    "hash": "8eb88b860e3fbe81",
     "date": "2027-01-01"
   },
   "/services/n8n": {
@@ -76,7 +76,7 @@
     "date": "2027-01-01"
   },
   "/en": {
-    "hash": "37bb854326c4eaf7",
+    "hash": "fb69b9cc513bce2d",
     "date": "2027-01-01"
   },
   "/en/cases": {
@@ -88,8 +88,8 @@
     "date": "2026-12-29"
   },
   "/en/services/claude-code-training": {
-    "hash": "2c32b67b02fa21ec",
-    "date": "2026-12-31"
+    "hash": "9ba8d2d897421934",
+    "date": "2027-01-01"
   },
   "/en/pricing": {
     "hash": "ceab807cd4ef1edb",
@@ -108,12 +108,12 @@
     "date": "2027-01-01"
   },
   "/en/services/training": {
-    "hash": "58cb7baa49e8e160",
-    "date": "2026-12-31"
+    "hash": "c661d7308e9644d6",
+    "date": "2027-01-01"
   },
   "/en/services/dify": {
-    "hash": "cbc7442b66dfa8e2",
-    "date": "2026-12-31"
+    "hash": "bbdb290fcd6c0508",
+    "date": "2027-01-01"
   },
   "/en/services/n8n": {
     "hash": "213f26ce2560cb44",

@@ -1237,36 +1237,11 @@ function footer(lang) {
 `;
 }
 
-function visualFigure(kind, lang, extraClass = "") {
-  const visuals = {
-    workflow: {
-      src: "/portfolio-business.webp",
-      alt: {
-        ja: "資料とパソコンを使った業務分析のイメージ",
-        en: "Business analysis workspace with laptop and charts",
-      },
-    },
-    poc: {
-      src: "/portfolio-business.webp",
-      alt: {
-        ja: "資料とパソコンを使った業務分析のイメージ",
-        en: "Business analysis workspace with laptop and charts",
-      },
-    },
-    training: {
-      src: "/portfolio-business.webp",
-      alt: {
-        ja: "資料とパソコンを使った業務分析のイメージ",
-        en: "Business analysis workspace with laptop and charts",
-      },
-    },
-  };
-  const visual = visuals[kind];
-  return `<figure class="section-visual ${extraClass} reveal"><img src="${visual.src}" width="1672" height="941" loading="lazy" decoding="async" alt="${visual.alt[lang]}"></figure>`;
-}
-
 // 日本語版の図。diagrams/*.mmd から scripts/render-diagrams.py で生成した SVG を表示する。
 const diagrams = {
+  training: { caption: "研修の進め方（概念図）", alt: "対象部署、受講者の経験、使用できるツールを事前に確認し、業務に近い題材と時間配分を調整したうえで、講義、講師によるデモ、手順に沿った演習、Q&amp;Aの順に進める流れ" },
+  dify: { caption: "導入支援の進め方（概念図）", alt: "現場の業務をヒアリングし、AIに任せる業務と人が判断する業務を切り分け、チャットボットやワークフロー、RAGを構築し、操作研修と引き継ぎを行う流れ" },
+  "claude-code-training": { caption: "Claude Code研修の進め方（概念図）", alt: "使えるツールやネットワーク制約、コードを外部に出せる範囲などの環境と社内ルールを確認したうえで、講義、既存コードを使ったデモ、手順に沿ったハンズオン、業務に近い題材での演習、Q&amp;Aの順に進める流れ" },
   consulting: { caption: "支援の進め方（概念図）", alt: "現場ヒアリング、業務の整理、優先順位付けで現状をつかみ、範囲を絞って検証する。運用に合えば導入・運用設計へ進み、合わなければ改善案を見直して再検証する。その後、研修とルール整備、利用状況の確認を経て社内での内製化を目指す流れ" },
   bpr: { caption: "業務改善の前後（概念図）", alt: "改善前はメール、電話、FAXの注文が担当者別のExcelや紙に分かれ、転記、手入力、差し戻し、聞き直しが行き交う状態。改善後は受付を共通フォームにまとめ、受注台帳への入力は一度、金額・品番・重複を自動でチェックし、例外だけを担当者が判断して基幹システムへ登録する流れ" },
   poc: { caption: "PoCの進め方と判断（概念図）", alt: "検証項目と合格条件を決め、範囲を絞って最小構成を試作し、実際の質問で回答の精度と根拠を確認する。合格条件を満たせば導入へ進み、満たさない場合は、直して再検証するか見送るかを判断する流れ" },
@@ -1278,6 +1253,9 @@ const diagrams = {
   "internal-enablement": { caption: "この事例の自動化と内製化（概念図）", alt: "データ転記を Google Apps Script で自動化して作業工数とヒューマンエラーを減らし、Dify・ChatGPT によるAI原稿制作と Canva によるニュースレター制作を内製化したことを示す概念図" },
 };
 const diagramsEn = {
+  "training": { caption: "How a training program proceeds (concept diagram)", alt: "Departments, participants' experience and available tools are confirmed in advance, and the material and time allocation are adjusted. The session then moves through a lecture, a demonstration by the instructor, guided exercises and Q&amp;A" },
+  "dify": { caption: "How an implementation project proceeds (concept diagram)", alt: "Business interviews come first, then the work for AI is separated from the decisions people keep. Chatbots, workflows and RAG are built, followed by operation training and handover" },
+  "claude-code-training": { caption: "How Claude Code training proceeds (concept diagram)", alt: "The environment and internal rules are confirmed first, including available tools, network restrictions and how far code may leave the company. The session then moves through a lecture, a demonstration with existing code, step-by-step hands-on work, exercises close to real work and Q&amp;A" },
   "consulting": { caption: "How an engagement proceeds (concept diagram)", alt: "Interviews, workflow review and prioritization establish the current state, followed by a test with a limited scope. If it fits real operations, the project moves to rollout and operational design; if not, the plan is revised and tested again. Training, rules and usage reviews then lead to in-house operation" },
   "bpr": { caption: "Before and after improvement (concept diagram)", alt: "Before: orders by email, phone and fax are scattered across personal spreadsheets and paper, with copying, manual entry, returns and repeated questions. After: orders arrive through one shared form, are entered once in an order ledger and checked automatically for amount, part number and duplicates; staff decide only on exceptions before registration in the core system" },
   "poc": { caption: "How a PoC proceeds and is judged (concept diagram)", alt: "Define test items and pass criteria, narrow the scope, build a minimal prototype and check accuracy and sources with real questions. If the criteria are met, move to rollout; if not, decide whether to fix and retest or to stop" },
@@ -1380,8 +1358,26 @@ function projectsSection(lang) {
         ${mainProjects.map((project, index) => projectRow(project, lang, index + 1, true)).join("\n        ")}
       </div>
       <div class="projects-index-cta reveal"><a class="button button-on-dark" href="${caseIndex[lang].path}">${ja ? "実績一覧を見る" : "View Case Studies"}<b aria-hidden="true">→</b></a></div>
-      
-      <p class="personal-lab"><a href="${ja ? "/lab" : "/en/lab"}">${ja ? "個人開発を見る" : "View personal projects"} →</a></p>
+    </div></section>`;
+}
+
+// トップのLAB欄。説明は /lab の機能説明を短くしたもの。作った理由は /lab だけに載せる。
+function labSection(lang) {
+  const ja = lang === "ja";
+  const items = [
+    [projects.transcription, ja ? "文字起こし、話者分離、AI要約、決定事項・タスク抽出を統合したWebアプリ。" : "A web app combining transcription, speaker diarization, AI summaries, and decision and task extraction.",
+      `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>`],
+    [projects.chocotto, ja ? "招待URLやQRコードで入室できる、アカウント不要のWebチャット。" : "Account-free web chat with invitation links and QR-code entry.",
+      `<img class="lab-shot" src="/lab-chocotto-chat.png" width="460" height="900" loading="lazy" decoding="async" alt="${ja ? "ちょこっとチャットのトーク画面" : "Chocotto Chat conversation screen"}">`],
+    [projects.toybox, ja ? "カラフルなおもちゃの世界を冒険するオリジナルWeb 3D FPS。" : "An original Web 3D FPS set in a colorful toy world.",
+      `<img src="/lab-toybox-logo.webp" width="560" height="261" loading="lazy" decoding="async" alt="${ja ? "トイボックスアドベンチャーのロゴ" : "Toybox Adventure logo"}">`],
+  ];
+  return `<section class="section lab-section" id="lab"><div class="container">
+      <div class="section-heading reveal"><p class="eyebrow">03 — LAB</p><h2>${ja ? phrases("個人で制作した｜アプリとゲーム。") : "Independent apps<br>and games."}</h2></div>
+      <div class="lab-grid">
+        ${items.map(([project, text, media]) => `<article class="lab-card reveal"><div class="lab-media">${media}</div><h3>${project.title[lang]}</h3><p>${text}</p></article>`).join("\n        ")}
+      </div>
+      <div class="projects-index-cta reveal"><a class="button button-secondary" href="${ja ? "/lab" : "/en/lab"}">${ja ? "個人開発を見る" : "View personal projects"}<b aria-hidden="true">→</b></a></div>
     </div></section>`;
 }
 
@@ -1408,7 +1404,7 @@ ${header(lang,path,pairPath)}<main id="main" class="service-page-main"><section 
 function trainingSection(lang) {
   const ja = lang === "ja";
   return `<section class="section training-section" id="training"><div class="container">
-      <div class="training-intro reveal"><p class="eyebrow">03 — TRAINING</p><h2>${ja ? phrases("聞くだけで｜終わらない、｜実務型の｜AI研修。") : "Practical AI Training,<br>Not Just Lectures."}</h2><p>${ja ? "生成AIは、説明を聞くだけでは実際の仕事で使えるようにはなりません。業務ケースを想定したデータ、演習、デモ、ハンズオンを組み合わせ、受講者自身がAIを操作しながら学ぶ研修を重視しています。" : "Generative AI is best learned by using it. Programs combine business scenarios, demonstrations, exercises, hands-on practice and Q&A so participants can apply what they learn to real work."}</p></div>
+      <div class="training-intro reveal"><p class="eyebrow">04 — TRAINING</p><h2>${ja ? phrases("聞くだけで｜終わらない、｜実務型の｜AI研修。") : "Practical AI Training,<br>Not Just Lectures."}</h2><p>${ja ? "生成AIは、説明を聞くだけでは実際の仕事で使えるようにはなりません。業務ケースを想定したデータ、演習、デモ、ハンズオンを組み合わせ、受講者自身がAIを操作しながら学ぶ研修を重視しています。" : "Generative AI is best learned by using it. Programs combine business scenarios, demonstrations, exercises, hands-on practice and Q&A so participants can apply what they learn to real work."}</p></div>
       
       <div class="training-layout"><div class="training-metrics reveal"><div class="metric"><strong>${ja ? "約80<sup>名</sup>" : "~80"}</strong><span>${ja ? "大手シンクタンクのエンジニア向け<br>Claude Code研修（3日間・講師として参画）" : "Engineers in a 3-day Claude Code program<br>(participated as an instructor)"}</span></div><div class="metric"><strong>90–98<sup>%</sup></strong><span>${ja ? "ITインフラ研修の担当グループ満足度" : "Satisfaction in my groups, IT infrastructure training"}</span></div><div class="metric"><strong>96<sup>%</sup></strong><span>${ja ? "AIアプリ作成ハンズオンの満足度" : "Hands-on AI app workshop satisfaction"}</span></div><p class="metric-note">${ja ? "満足度は、受講後アンケート（5つ星評価）で星4以上の割合。90〜98%は約250名規模の研修の担当グループ（約30名）、96%は約40名規模の研修。" : "Satisfaction is the share of ratings of four stars or more in post-training surveys (five-star rating). 90–98% is for the groups I supported (around 30 people) in a program for approximately 250; 96% is for a program for approximately 40."}</p></div>
         <div class="training-cases"><article class="training-case reveal"><span>01</span><h3>${ja ? "エンジニア向けAI駆動開発研修" : "AI-assisted development training"}</h3><p>${ja ? "大手シンクタンクのエンジニア約80名を対象とした3日間のClaude Code研修に講師として参画。AI駆動開発の基本操作、実装・テスト演習、技術的な質問対応を担当。" : "Participated as an instructor in a Claude Code program for approximately 80 engineers, supporting hands-on implementation, testing and technical questions."}</p></article>
@@ -1442,7 +1438,7 @@ function aboutSection(lang) {
     [ja ? "2025–現在" : "2025–Present", "AI / DX Consultant", ja ? "生成AI・DXコンサルティング、法人研修、BPR、業務改善、AI・業務自動化。" : "AI & DX consulting, corporate training, BPR, process improvement and intelligent automation."],
   ];
   return `<section class="section about-section" id="about"><div class="container">
-      <div class="about-grid"><div class="about-sticky reveal"><p class="eyebrow">04 — ABOUT</p><h2>${ja ? phrases("業務と技術の｜間をつなぐ。") : "Bridging Business and Technology."}</h2><img class="about-photo" src="/profile-ryu.webp" width="640" height="630" loading="lazy" alt="${ja ? "劉 政成の顔写真" : "Portrait of Masanari Ryu"}"><div class="signature"><strong>${ja ? "劉 政成" : "Masanari Ryu"}</strong><span>AI / DX Consultant<br>&amp; Corporate Trainer</span></div></div>
+      <div class="about-grid"><div class="about-sticky reveal"><p class="eyebrow">05 — ABOUT</p><h2>${ja ? phrases("業務と技術の｜間をつなぐ。") : "Bridging Business and Technology."}</h2><img class="about-photo" src="/profile-ryu.webp" width="640" height="630" loading="lazy" alt="${ja ? "劉 政成の顔写真" : "Portrait of Masanari Ryu"}"><div class="signature"><strong>${ja ? "劉 政成" : "Masanari Ryu"}</strong><span>AI / DX Consultant<br>&amp; Corporate Trainer</span></div></div>
         <div class="about-body reveal">${paragraphs.map((paragraph) => `<p>${paragraph}</p>`).join("")}</div>
       </div>
       <details class="career-details"><summary>${ja ? "これまでの経歴を見る" : "View career history"}</summary><div class="timeline reveal">
@@ -1490,7 +1486,7 @@ function skillsSection(lang) {
     ["AI Development", "Claude Code · GitHub Copilot · Cursor"],
     ["Training / Content", "Training Design · Corporate Training · Hands-on Workshops · Demonstrations · Q&A · PowerPoint · Canva · e-Learning · Script Writing · Video Editing"],
   ];
-  return `<section class="section skills-section" id="skills"><div class="container"><div class="section-heading reveal"><p class="eyebrow">05 — SKILLS</p><h2>${ja ? phrases("課題整理から｜実装、｜教育までを｜横断する。") : "A cross-functional toolkit<br>from analysis to adoption."}</h2></div><div class="skill-grid">
+  return `<section class="section skills-section" id="skills"><div class="container"><div class="section-heading reveal"><p class="eyebrow">06 — SKILLS</p><h2>${ja ? phrases("課題整理から｜実装、｜教育までを｜横断する。") : "A cross-functional toolkit<br>from analysis to adoption."}</h2></div><div class="skill-grid">
       ${skills.map(([title, body], index) => `<article class="skill-card reveal"><span>0${index + 1}</span><h3>${title}</h3><p>${body}</p></article>`).join("\n      ")}
     </div></div></section>`;
 }
@@ -1498,7 +1494,7 @@ function skillsSection(lang) {
 function contactSection(lang) {
   const ja = lang === "ja";
   return `<section class="contact-section" id="contact"><div class="container contact-grid">
-      <div class="contact-copy reveal"><p class="eyebrow">06 — CONTACT</p><h2>${ja ? phrases("研修・｜AI活用・｜業務改善に｜ついて｜ご相談｜ください。") : "Let's discuss your AI, DX or training project."}</h2><p>${ja ? "企業向けAI研修、生成AI・DX支援、業務改善、業務自動化、PoC開発、研修教材設計などのご相談を受け付けています。まだ具体的な要件が決まっていない段階でも構いません。" : "Available for corporate AI training, AI / DX consulting, business process transformation, automation, prototyping and training program development. Early-stage inquiries are welcome."}</p><div class="contact-note"><span aria-hidden="true">●</span><p><strong>${ja ? "対応領域" : "Available for"}</strong><br>Consulting / Implementation / Training</p></div></div>
+      <div class="contact-copy reveal"><p class="eyebrow">07 — CONTACT</p><h2>${ja ? phrases("研修・｜AI活用・｜業務改善に｜ついて｜ご相談｜ください。") : "Let's discuss your AI, DX or training project."}</h2><p>${ja ? "企業向けAI研修、生成AI・DX支援、業務改善、業務自動化、PoC開発、研修教材設計などのご相談を受け付けています。まだ具体的な要件が決まっていない段階でも構いません。" : "Available for corporate AI training, AI / DX consulting, business process transformation, automation, prototyping and training program development. Early-stage inquiries are welcome."}</p><div class="contact-note"><span aria-hidden="true">●</span><p><strong>${ja ? "対応領域" : "Available for"}</strong><br>Consulting / Implementation / Training</p></div></div>
       <form class="contact-form reveal" id="contact-form" novalidate><div class="field"><label for="name">${ja ? "氏名<span class=\"field-mark is-required\">必須</span>" : "Name<span class=\"field-mark is-required\">Required</span>"}</label><input id="name" name="name" type="text" autocomplete="name" required></div><div class="field"><label for="company">${ja ? "会社名<span class=\"field-mark\">任意</span>" : "Company<span class=\"field-mark\">Optional</span>"}</label><input id="company" name="company" type="text" autocomplete="organization"></div><div class="field"><label for="email">${ja ? "メールアドレス<span class=\"field-mark is-required\">必須</span>" : "Email<span class=\"field-mark is-required\">Required</span>"}</label><input id="email" name="email" type="email" autocomplete="email" required></div><div class="field"><label for="message">${ja ? "相談内容<span class=\"field-mark is-required\">必須</span>" : "Message<span class=\"field-mark is-required\">Required</span>"}</label><textarea id="message" name="message" rows="6" maxlength="8000" required></textarea></div><button class="button button-primary submit-button" type="submit">${ja ? "送信する" : "Send Message"}<b aria-hidden="true">↗</b></button>${ja ? '<p class="form-note">通常、数営業日以内を目安にご返信いたします。</p><p class="form-note">ご入力内容の取り扱いは、<a href="/privacy">プライバシーポリシー</a>をご確認ください。</p>' : '<p class="form-note">I usually reply within a few business days.</p><p class="form-note">See the <a href="/en/privacy">Privacy Policy</a> for how your information is handled.</p>'}<p class="form-status" aria-live="polite"></p><p class="contact-direct">${ja ? "メールでも受け付けています：" : "Email me directly: "}<a href="mailto:contact@masanari-ryu.com">contact@masanari-ryu.com</a></p></form>
     </div></section>`;
 }
@@ -1525,7 +1521,7 @@ ${header(lang, path, pairPath)}
           <p class="hero-lead">${ja ? "業務の課題整理から、AI・システムの実装、研修による現場への定着まで。一つひとつの課題に合わせて伴走します。フリーランスの生成AI・DXコンサルタントとして、千葉・東京を中心に、全国オンラインで対応しています。" : "Generative AI and digital transformation (DX) consulting, business process redesign, workflow automation, AI chatbot and RAG development, and hands-on corporate AI training. As a freelance consultant based near Chiba and Tokyo, I support organizations across Japan online."}</p>
           <div class="hero-actions"><a href="#services" class="button button-primary">${ja ? "サービスを見る" : "View Services"}<b aria-hidden="true">↘</b></a><a href="#contact" class="button button-secondary">${ja ? "お問い合わせ" : "Contact"}</a></div>
         </div>
-        <figure class="hero-art"><img src="/portfolio-business.webp" width="1920" height="1080" alt="" aria-hidden="true"></figure>
+        <figure class="hero-art"><img src="/hero-concierge-${lang}.webp" width="840" height="888" decoding="async" alt="${ja ? "AIコンシェルジュの画面。「中小企業でも依頼できますか」という質問に、可能であることと、対象業務や予算に合わせて進め方を組み立てることを答えている" : "AI Concierge screen. Asked “Do you work with small and midsize companies?”, it answers yes and explains that the scope is shaped around the workflow, tools and budget"}"><figcaption>${ja ? "このサイトで動いているAIコンシェルジュ" : "The AI concierge running on this site"}</figcaption></figure>
         <dl class="hero-stats">
           ${(ja ? [
             ["エンジニア向けClaude Code研修<br>（3日間・講師として参画）", "約80<small>名</small>"],
@@ -1549,6 +1545,7 @@ ${header(lang, path, pairPath)}
     </div></section>
 
     ${projectsSection(lang)}
+    ${labSection(lang)}
     ${trainingSection(lang)}
     ${aboutSection(lang)}
     ${skillsSection(lang)}
@@ -1677,7 +1674,6 @@ function servicePage(slug, lang) {
   const topics = page.topics
     ? `<section class="section service-topics"><div class="container"><div class="detail-heading reveal"><p class="eyebrow">${page.topicEyebrow ?? "TRAINING MENU"}</p><h2>${page.topicHeading?.includes("｜") ? phrases(page.topicHeading) : page.topicHeading ?? (ja ? "対応テーマ" : "Training Topics")}</h2></div><ul class="topic-list">${page.topics.map(renderTopic).join("")}</ul></div></section>`
     : "";
-  const visualKind = slug === "poc" || record.parentSlug === "poc" ? "poc" : slug === "training" || record.parentSlug === "training" ? "training" : "workflow";
   const home = localizedPath(lang);
   const topParentLink = page.topParentLink ? `<a class="result-link service-parent-link" href="${pages[record.parentSlug][lang].path}">${ja ? `${pages[record.parentSlug].ja.h1}を見る` : "View related service"} →</a>` : "";
   return `${head({ lang, path: page.path, pairPath, title: page.title, description: page.description, structuredData: serviceStructuredData(slug, lang), omitHreflang: !pairPage })}
@@ -1690,7 +1686,7 @@ ${header(lang, page.path, pairPath)}
         <div class="service-detail-copy reveal"><p class="eyebrow">${record.number ? `SERVICE ${record.number}` : ja ? "専門サービス" : "SPECIALIST SERVICE"}</p><h1>${pageHeading(page.h1, lang)}</h1>${intro}<div class="card-tags">${page.tags.map((tag) => `<span>${tag}</span>`).join("")}</div>${topParentLink}</div>
       </div>
     </section>
-    <div class="service-image-band"><div class="container">${diagrams[slug] ? diagramFigure(slug, lang) : visualFigure(visualKind, lang, "service-page-visual")}</div></div>
+    <div class="service-image-band"><div class="container">${diagramFigure(slug, lang)}</div></div>
     ${topics}
     ${specializedServicesSection(slug, lang)}
     <section class="section related-section"><div class="container">

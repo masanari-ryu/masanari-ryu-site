@@ -14,6 +14,8 @@
 | オペレーター写真 | `dist/operator-photo.webp`（144px。元画像は `dist/operator-photo.png` で、配信しない） |
 | 裏ページ（`/secret`） | `dist/secret.html`、`dist/secret.css`、`dist/secret.js`（カウンター、掲示板、ハエたたき）、`dist/secret-games.js`（迷宮、レース）、`dist/secret-dialup.js`（開いたときの接続演出と音）、`dist/secret-*.webp` |
 | 劉政成の顔写真（日英トップのABOUT） | `dist/profile-ryu.webp` |
+| トップ冒頭のAIコンシェルジュの画面 | `dist/hero-concierge-ja.webp`、`dist/hero-concierge-en.webp`（端末内で返るFAQの画面を420×444の2倍で撮影したもの。チャットの見た目やそのFAQを変えたら撮り直す） |
+| トップのLAB欄の画像 | `dist/lab-chocotto-chat.png`、`dist/lab-toybox-logo.webp` |
 | 問い合わせフォームの送信と表示 | `dist/script.js` |
 | Mermaid図（コード、表示と操作） | 日本語は `diagrams/*.mmd`、英語は `diagrams/en/*.mmd`、`dist/diagram.js`、`dist/diagram.css`。キャプションと代替テキストは `scripts/generate-pages.mjs` の `diagrams` と `diagramsEn` |
 | サイトのページとフォームのHTML | `scripts/generate-pages.mjs` |
@@ -54,7 +56,7 @@ git diff --check
 
 - 英語ページは日本語ページと同じ構成にそろえてあり、日本語の内容を変えたら英語も直す。裏ページは日本語だけ。英語ページに日本語が残るとテストが失敗する。
 - Difyは数あるツールの一つとして扱い、見出し、ページタイトル、一覧の先頭など目立つ場所で推さない。専用ページと、事例の使用技術には残す。
-- 日本語トップの大見出しは `phrases()` の「｜」の位置でだけ折り返す。サービスと事例の大見出しの切れ目は `h1Breaks` にあり、`h1` を変えたら合わせて直す（ないとビルドが止まる）。最初の画面の実績の数字は、本文にある実績と同じ値にそろえる。
+- 日本語トップの大見出しは `phrases()` の「｜」の位置でだけ折り返す。サービスと事例の大見出しの切れ目は `h1Breaks` にあり、`h1` を変えたら合わせて直す（ないとビルドが止まる）。最初の画面の実績の数字は、本文にある実績と同じ値にそろえる。トップのLAB欄は機能の一文だけにし、作った理由は `/lab` だけに載せる。
 
 ## 本番設定と公開
 

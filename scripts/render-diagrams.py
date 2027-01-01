@@ -9,7 +9,7 @@ library = sys.argv[1] if len(sys.argv) > 1 else str(root / 'node_modules/mermaid
 # 値は（全体の向き, 枠の中の向き）。枠を持つ図は、横長では枠を上下に重ねて中を横に流す。
 ROWS = ('TB', 'LR')
 LAYOUTS = {
-    'wide': {'default': ('LR', 'LR'), **dict.fromkeys(('rag', 'bpr', 'consulting', 'poc', 'internal-enablement', 'manual-redesign'), ROWS)},
+    'wide': {'default': ('LR', 'LR'), **dict.fromkeys(('rag', 'bpr', 'consulting', 'poc', 'internal-enablement', 'manual-redesign', 'training', 'claude-code-training'), ROWS)},
     'tall': {'default': ('TB', 'TB')},
 }
 CONFIG = {

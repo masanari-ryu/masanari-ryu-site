@@ -1,0 +1,16 @@
+flowchart LR
+  subgraph prep["準備"]
+    direction __SUB__
+    a1["`**事前確認**
+部署・経験・ツール`"] --> a2["`**題材と配分の調整**
+業務に近い題材へ`"]:::key
+  end
+  subgraph day["研修"]
+    direction __SUB__
+    b1["`**講義**
+用語の説明`"] --> b2["`**デモ**
+講師が実演`"] --> b3["`**演習**
+手順に沿って操作`"]:::key --> b4["`**Q&A**
+質問に対応`"]
+  end
+  prep --> day

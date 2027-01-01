@@ -1,0 +1,16 @@
+flowchart LR
+  subgraph prep["Preparation"]
+    direction __SUB__
+    a1["`**Confirm in advance**
+Departments, experience, tools`"] --> a2["`**Adjust material and time**
+Close to real work`"]:::key
+  end
+  subgraph day["Session"]
+    direction __SUB__
+    b1["`**Lecture**
+Terminology`"] --> b2["`**Demonstration**
+By the instructor`"] --> b3["`**Exercise**
+Step by step`"]:::key --> b4["`**Q&A**
+Answer questions`"]
+  end
+  prep --> day

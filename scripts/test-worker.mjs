@@ -617,8 +617,26 @@ for (const [path, questions] of Object.entries(faqQuestions)) {
   for (const question of questions) assert.match(html, new RegExp(`<h3>${question}<\\/h3>`), `${path} ${question}`);
   assert.doesNotMatch(html, /FAQPage/, `${path} must not include FAQPage structured data`);
 }
-assert.match(rootHtml, /src="\/portfolio-business\.webp"/);
-for (const path of ["", "/en"].flatMap((prefix) => ["consulting", "bpr", "poc", "n8n", "gas", "rag"].map((name) => `${prefix}/services/${name}`).concat(["manual-redesign", "ai-chatbot", "internal-enablement"].map((name) => `${prefix}/cases/${name}`)))) {
+// トップ：冒頭の画像はAIコンシェルジュの実画面。欄の並びと番号、LAB欄
+for (const [path, html] of htmlByPath) assert.doesNotMatch(html, /portfolio-business/, path);
+assert.equal((await worker.fetch(new Request(`${origin}/portfolio-business.webp`), env, ctx)).status, 404);
+for (const [html, lang, labPath, caption] of [[rootHtml, "ja", "/lab", "このサイトで動いているAIコンシェルジュ"], [englishRoot, "en", "/en/lab", "The AI concierge running on this site"]]) {
+  assert.match(html, new RegExp(`<figure class="hero-art"><img src="/hero-concierge-${lang}\\.webp" width="840" height="888"[^>]* alt="[^"]{40,}"><figcaption>${caption}</figcaption>`));
+  const sections = [...html.matchAll(/<section class="[^"]*" id="([a-z]+)">/g)].map((match) => match[1]);
+  assert.deepEqual(sections, ["home", "services", "projects", "lab", "training", "about", "skills", "contact"]);
+  const numbers = [...html.matchAll(/<p class="eyebrow">(0\d — [A-Z]+)<\/p>/g)].map((match) => match[1]);
+  assert.deepEqual(numbers, ["01 — SERVICES", "02 — PROJECTS", "03 — LAB", "04 — TRAINING", "05 — ABOUT", "06 — SKILLS", "07 — CONTACT"]);
+  const lab = html.match(/<section class="section lab-section"[\s\S]*?<\/section>/)[0];
+  assert.equal(lab.split('<article class="lab-card').length, 4);
+  assert.equal(lab.split(`href="${labPath}"`).length, 2);
+  assert.doesNotMatch(html.match(/<section class="section projects-section"[\s\S]*?<\/section>/)[0], new RegExp(`href="${labPath}"`));
+}
+for (const asset of ["hero-concierge-ja.webp", "hero-concierge-en.webp", "lab-toybox-logo.webp"]) {
+  const response = await worker.fetch(new Request(`${origin}/${asset}`), env, ctx);
+  assert.equal(response.status, 200, asset);
+  assert.ok((await response.arrayBuffer()).byteLength < 78_000, `${asset} must stay lighter than the previous hero photo`);
+}
+for (const path of ["", "/en"].flatMap((prefix) => ["consulting", "bpr", "poc", "training", "dify", "n8n", "gas", "rag", "claude-code-training"].map((name) => `${prefix}/services/${name}`).concat(["manual-redesign", "ai-chatbot", "internal-enablement"].map((name) => `${prefix}/cases/${name}`)))) {
   const name = (path.startsWith("/en") ? "en-" : "") + path.split("/").pop();
   const html = htmlByPath.get(path);
   assert.match(html, /<figure class="diagram">/, path);
@@ -633,7 +651,6 @@ for (const path of ["", "/en"].flatMap((prefix) => ["consulting", "bpr", "poc", 
 for (const [path, html] of htmlByPath) assert.doesNotMatch(html, />undefined<|undefined"/, path);
 // 英語ページに日本語を残さない（言語切り替えのリンク先などのURLは対象外）
 for (const [path, html] of htmlByPath) if (path.startsWith("/en")) assert.doesNotMatch(html, /[ぁ-んァ-ヶ一-龥]/, path);
-assert.match(htmlByPath.get("/services/training"), /src="\/portfolio-business\.webp"/);
 assert.match(rootHtml, /href="\/cases"/);
 assert.match(englishRoot, /href="\/en\/cases"/);
 assert.match(rootHtml, />実績<\/a>/);
