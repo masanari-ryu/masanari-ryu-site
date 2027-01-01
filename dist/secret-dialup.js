@@ -7,6 +7,7 @@
   const status=dialog.querySelector('#dialup-status');
   const bar=dialog.querySelector('#dialup-bar');
   const sound=dialog.querySelector('#dialup-sound');
+  const withSound=dialog.querySelector('#dialup-with-sound');
   const STAGES=[
     [0,'受話器を上げています…'],
     [.7,'ダイヤルしています…'],
@@ -133,9 +134,10 @@
   function connect(){
     if(running||!audio||!dialog.open)return;
     running=true;
-    master=audio.createGain();master.gain.value=.35;master.connect(audio.destination);
+    master=audio.createGain();master.gain.value=withSound.checked?.35:0;master.connect(audio.destination);
     startedAt=audio.currentTime+.05;
     scheduleSound(audio,master,startedAt);
+    sound.textContent=withSound.checked?'音を消す':'音を出す';
     timer=window.setInterval(()=>{
       const time=Math.max(0,audio.currentTime-startedAt);
       render(time);
@@ -145,10 +147,10 @@
 
   // 音が急に鳴らないよう、「接続する」が押されてから接続の画面に切り替える
   dialog.querySelector('#dialup-connect').addEventListener('click',()=>{
+    if(dialog.querySelector('#dialup-skip').checked){enter();return}
     try{audio=new (window.AudioContext||window.webkitAudioContext)()}catch{enter();return}
     dialog.querySelector('#dialup-ask').hidden=true;
     dialog.querySelector('#dialup-run').hidden=false;
-    dialog.querySelector('#dialup-question').textContent='裏ページへ接続しています';
     dialog.querySelector('#dialup-run [data-dialup=enter]').focus();
     if(audio.state==='running')connect();
     else audio.resume().then(connect).catch(enter);
