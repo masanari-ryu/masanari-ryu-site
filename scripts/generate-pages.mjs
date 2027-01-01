@@ -775,7 +775,7 @@ const projects = {
     title: { ja: "ハイブリッド型AIチャットボット", en: "Hybrid AI Chatbot" },
     body: {
       ja: "条件分岐とAIを組み合わせたチャットボットを構築。月額SaaS型から自社運用型へ刷新。入力分類と適切な導線案内を実装し、成約率約4割（クライアント報告値）。",
-      en: "Built a hybrid chatbot combining rule-based routing and AI. Replaced a monthly SaaS setup with a self-managed system, implemented input classification and appropriate guidance. The conversion rate was approximately 40% (client-reported).",
+      en: "Built a hybrid chatbot combining rule-based routing and AI. Replaced a monthly SaaS setup with a self-managed system and implemented input classification and appropriate guidance. The conversion rate was approximately 40% (client-reported).",
     },
     topBody: {
       ja: "条件分岐とAIを組み合わせたチャットボットを構築。月額SaaS型から、サーバー費月額5ドル＋API実費を中心とする自社運用型へ刷新。入力分類と適切な導線案内を実装し、1日30件超の問い合わせに対応、成約率約4割（クライアント報告値）。",
