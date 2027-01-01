@@ -90,7 +90,7 @@
     if(!AudioClass)return false;
     if(!audio){
       audio=new AudioClass();
-      master=audio.createGain();master.gain.value=on?.5:0;master.connect(audio.destination);
+      master=audio.createGain();master.gain.value=on?.4:0;master.connect(audio.destination);
     }
     if(audio.state!=='running')audio.resume().catch(()=>{});
     return true;
@@ -147,7 +147,7 @@
     button.addEventListener('click',()=>{
       on=!on;
       try{window.localStorage.setItem(STORE,on?'on':'off')}catch{}
-      if(audio)master.gain.setTargetAtTime(on?.5:0,audio.currentTime,.01);
+      if(audio)master.gain.setTargetAtTime(on?.4:0,audio.currentTime,.01);
       label();
     });
   });
