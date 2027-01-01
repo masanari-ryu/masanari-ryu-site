@@ -122,7 +122,7 @@ const DETAILED_OPENING=60;
 
 // 挨拶だけの発言か。挨拶はヒアリングに数えず、提案にも進めないので、返答の種類を回答だけに絞る。
 // 判定の前に記号、空白、長音を取り除く（「ハロー」は「ハロ」になる）。
-const GREETING='お(?:早|はよ)うございます|おはよう?|こんにち[はわ]|こんち[はわ]|コンニチハ|こんばん[はわ]|コンバンハ|今晩は|(?:は|初)めまして|はじめまして|もしもし|やあ|ハロ|ごきげんよう|(?:いつも|大変)*お世話になって?(?:おり|い)?ます|お(?:疲れ|つかれ)(?:様|さま)(?:です|でした)|hi|hello|hey|greetings|good(?:morning|afternoon|evening|day)|nicetomeetyou|howareyou';
+const GREETING='お(?:早|はよ)うございます|おはよう?|こんにち[はわ]|こんち[はわ]|コンニチハ|こんばん[はわ]|コンバンハ|今晩は|(?:は|初)めまして|はじめまして|もしもし|やあ|ハロ|ごきげんよう|(?:いつも|大変)*お世話にな(?:り|って(?:おり|い)?)ます|お(?:疲れ|つかれ)(?:様|さま)(?:です|でした)|hi|hello|hey|greetings|good(?:morning|afternoon|evening|day)|nicetomeetyou|howareyou';
 const GREETING_ONLY=new RegExp(`^(?=.*(?:${GREETING}))(?:${GREETING}|どうも|(?:よろ|宜)しくお(?:願|ねが)い(?:いた|致)?します|よろしく(?:です)?|劉(?:政成)?(?:さん|様|さま)|there|everyone|all|masanari)+$`,'i');
 const isGreetingOnly=text=>GREETING_ONLY.test(text.normalize('NFKC').replace(/[^\p{L}]|ー/gu,''));
 
