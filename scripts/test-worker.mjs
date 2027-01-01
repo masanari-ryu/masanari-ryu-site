@@ -858,7 +858,7 @@ assert.match(secretHtml, /<dialog id="dialup"/);
 assert.doesNotMatch(secretHtml, /type="password"/);
 // 音が急に鳴らないよう、最初は「接続する」「キャンセル」だけを見せる
 assert.match(secretHtml, /<button id="dialup-connect" type="button" autofocus>接続する[^\n]*?<\/button><button type="button" data-dialup="back">キャンセル/);
-assert.match(secretHtml, /<div id="dialup-run" class="dialup-body" hidden>/);
+assert.match(secretHtml, /<div id="dialup-status" class="dialup-status" role="log"[^>]*><p>待機中です。<\/p><\/div>/);
 await assertFingerprintedAsset(secretHtml, "secret-games.js", "text/javascript; charset=utf-8");
 assert.match(secretHtml, /♪♪ ようこそRyuの裏ページへ！/);
 assert.match(secretHtml, /aria-label="Ryu 表のホームページへ"/);

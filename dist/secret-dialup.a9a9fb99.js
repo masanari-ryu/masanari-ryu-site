@@ -2,11 +2,9 @@
 (function(){
   const dialog=document.querySelector('#dialup');
   if(!dialog||typeof dialog.showModal!=='function')return;
-  const canvas=dialog.querySelector('canvas');
-  const ctx=canvas.getContext('2d');
   const status=dialog.querySelector('#dialup-status');
-  const bar=dialog.querySelector('#dialup-bar');
-  const sound=dialog.querySelector('#dialup-sound');
+  const connectButton=dialog.querySelector('#dialup-connect');
+  const skip=dialog.querySelector('#dialup-skip');
   const withSound=dialog.querySelector('#dialup-with-sound');
   const STAGES=[
     [0,'受話器を上げています…'],
@@ -88,26 +86,7 @@
     source.start(at);
   }
 
-  function draw(time){
-    const dot=(color,x,y,w,h)=>{ctx.fillStyle=color;ctx.fillRect(x,y,w,h)};
-    dot('#000018',0,0,120,44);
-    [[8,5],[40,9],[63,4],[96,7],[113,20],[52,17]].forEach(([x,y])=>dot('#7487ff',x,y,1,1));
-    // 四畳半の机とパソコン
-    dot('#8a5a34',4,36,34,3);dot('#5c3a20',7,39,2,5);dot('#5c3a20',33,39,2,5);
-    dot('#c8b8e8',10,19,20,15);dot('#101040',12,21,16,10);dot('#c8b8e8',17,34,6,2);
-    dot('#00ff66',14,23,Math.min(12,Math.floor(time*2)%13),1);dot('#00ff66',14,26,time>3?9:3,1);dot('#ffff00',14,28,time>10?11:1,1);
-    // 裏ページの星
-    [[5,0,1],[4,1,3],[0,2,11],[1,3,9],[2,4,7],[2,5,7],[1,6,3],[7,6,3]].forEach(([x,y,w])=>dot(time>=LENGTH?'#ffff00':'#a08820',98+x,18+y*2,w,2));
-    // 回線を流れる信号
-    for(let i=0;i<10;i+=1){
-      const lit=time>=LENGTH||(time>0&&i<=Math.floor(time*2)%11);
-      dot(lit?'#ff5ce1':'#38305c',36+i*6,29,3,3);
-    }
-  }
-
   function render(time){
-    draw(time);
-    bar.value=Math.min(100,Math.round(time/LENGTH*100));
     while(shown<STAGES.length&&running&&time>=STAGES[shown][0]){
       const line=document.createElement('p');
       line.textContent='> '+STAGES[shown][1];
@@ -137,7 +116,6 @@
     master=audio.createGain();master.gain.value=withSound.checked?.35:0;master.connect(audio.destination);
     startedAt=audio.currentTime+.05;
     scheduleSound(audio,master,startedAt);
-    sound.textContent=withSound.checked?'音を消す':'音を出す';
     timer=window.setInterval(()=>{
       const time=Math.max(0,audio.currentTime-startedAt);
       render(time);
@@ -145,29 +123,24 @@
     },100);
   }
 
-  // 音が急に鳴らないよう、「接続する」が押されてから接続の画面に切り替える
-  dialog.querySelector('#dialup-connect').addEventListener('click',()=>{
-    if(dialog.querySelector('#dialup-skip').checked){enter();return}
+  // 音が急に鳴らないよう、「接続する」が押されてから始める。経過は同じ窓の記録欄に出す
+  connectButton.addEventListener('click',()=>{
+    if(skip.checked){enter();return}
     try{audio=new (window.AudioContext||window.webkitAudioContext)()}catch{enter();return}
-    dialog.querySelector('#dialup-ask').hidden=true;
-    dialog.querySelector('#dialup-run').hidden=false;
-    dialog.querySelector('#dialup-run [data-dialup=enter]').focus();
+    skip.focus();
+    connectButton.disabled=true;
+    connectButton.textContent='接続中…';
     if(audio.state==='running')connect();
     else audio.resume().then(connect).catch(enter);
   });
-  sound.addEventListener('click',()=>{
-    if(!running)return;
-    const muted=master.gain.value===0;
-    master.gain.value=muted?.35:0;
-    sound.textContent=muted?'音を消す':'音を出す';
-  });
-  dialog.querySelectorAll('[data-dialup=enter]').forEach((button)=>button.addEventListener('click',enter));
+  // 接続中も、2つのチェックで音の入り切りと、途中で飛ばすことができる
+  withSound.addEventListener('change',()=>{if(running)master.gain.value=withSound.checked?.35:0});
+  skip.addEventListener('change',()=>{if(audio&&skip.checked)enter()});
   dialog.querySelectorAll('[data-dialup=back]').forEach((button)=>button.addEventListener('click',goBack));
   // Escキーや端末の「戻る」も、キャンセルと同じ扱いにする
   dialog.addEventListener('cancel',(event)=>{event.preventDefault();goBack()});
   dialog.addEventListener('close',stopSound);
   window.addEventListener('pagehide',()=>{stopSound();if(dialog.open)dialog.close()});
 
-  render(0);
   dialog.showModal();
 })();
