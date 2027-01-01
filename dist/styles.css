@@ -71,3 +71,6 @@ html[lang] .hero-grid{min-height:0;gap:26px;padding-block:44px 48px}
 /* 研修欄の満足度の注記 */
 .metric-note{grid-column:1/-1;margin:0;padding:20px 0 8px;font-size:12px;line-height:1.8;color:var(--muted)}
 .public-projects article p+p{margin-top:10px}
+
+/* スマホでは、日本語の大見出しの長い言葉（最長9文字）を途中で割らずに収める */
+@media(max-width:680px){.service-detail-copy h1:has(.phrase){font-size:clamp(2rem,10vw,4rem)}}

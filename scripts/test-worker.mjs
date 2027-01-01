@@ -347,6 +347,10 @@ for (const spec of routeSpecs) {
   htmlByPath.set(spec.path, html);
   assert.match(html, new RegExp(`<html lang="${spec.lang}">`), spec.path);
   assert.equal((html.match(/<h1(?:\s|>)/g) ?? []).length, 1, `${spec.path} must have exactly one h1`);
+  // 大見出しは言葉の切れ目で分けるだけで、文字は変えない
+  if (/^(?:\/en)?\/(?:services|cases)/.test(spec.path)) assert.equal(html.match(/<h1>([\s\S]*?)<\/h1>/)[1].replace(/<[^>]+>/g, "").replaceAll("&amp;", "&"), spec.h1, `${spec.path} h1 text`);
+  if (/^\/(?:services|cases)/.test(spec.path)) assert.match(html, /<h1><span class="phrase">/, `${spec.path} h1 phrases`);
+  assert.match(html, />© Masanari Ryu</, `${spec.path} copyright`);
   assert.match(html, new RegExp(spec.h1.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")), spec.path);
   assert.equal(readTitle(html), spec.title, `${spec.path} title`);
   assert.equal(readMeta(html, "name", "description"), spec.description, `${spec.path} description`);

@@ -632,7 +632,7 @@ const standaloneServices = {
       tags: ["Claude Code", "AI Coding", "Hands-on", "Corporate Training"],
       related: ["claudeTraining", "infraTraining"],
       topicEyebrow: "TRAINING MENU",
-      topicHeading: "研修内容例・カリキュラム例",
+      topicHeading: "研修内容例・｜カリキュラム例",
       topics: [
         {
           title: "対象者",
@@ -1229,7 +1229,7 @@ function header(lang, path, pairPath) {
 function footer(lang) {
   const ja = lang === "ja";
   const home = localizedPath(lang);
-  return `  <footer class="site-footer"><div class="container footer-inner"><a href="${home}" class="brand footer-brand"><span class="brand-copy"><strong>${ja ? "劉 政成" : "Masanari Ryu"}</strong><small>AI / DX CONSULTANT</small></span></a><p>© 2026 Masanari Ryu</p><a href="${privacyPolicy[lang].path}" class="footer-privacy">${ja ? "プライバシーポリシー" : "Privacy Policy"}</a><a href="#top" class="footer-top">${ja ? "トップへ" : "Back to top"} ↑</a></div></footer>
+  return `  <footer class="site-footer"><div class="container footer-inner"><a href="${home}" class="brand footer-brand"><span class="brand-copy"><strong>${ja ? "劉 政成" : "Masanari Ryu"}</strong><small>AI / DX CONSULTANT</small></span></a><p>© Masanari Ryu</p><a href="${privacyPolicy[lang].path}" class="footer-privacy">${ja ? "プライバシーポリシー" : "Privacy Policy"}</a><a href="#top" class="footer-top">${ja ? "トップへ" : "Back to top"} ↑</a></div></footer>
   <button class="back-to-top" type="button" aria-label="Back to top">↑</button>
   <script src="/script.js"></script>
 </body>
@@ -1456,6 +1456,30 @@ function phrases(text) {
   return text.split("｜").map((part) => `<span class="phrase">${part}</span>`).join("");
 }
 
+// サービスと事例の大見出しの切れ目。見出しの文字は各ページの h1 と同じにする（違うとビルドが止まる）。
+const h1Breaks = [
+  "AI・DX｜コンサルティング",
+  "BPR・｜業務改善・｜自動化",
+  "AIソリューション・｜PoC開発",
+  "法人向け｜AI・IT研修",
+  "Dify｜導入支援・｜Dify研修",
+  "エージェントツール｜導入支援・｜業務自動化",
+  "Google Apps Script・｜Google Workspace ｜業務効率化",
+  "RAG開発・｜社内｜ナレッジ検索",
+  "法人向け｜Claude Code｜研修",
+  "導入事例・｜実績",
+  "業務構造・｜マニュアル｜再設計",
+  "ハイブリッド型｜AIチャットボット",
+  "業務改善・｜内製化支援",
+  "大手企業向け｜ITインフラ｜研修",
+];
+const h1BreaksByText = new Map(h1Breaks.map((text) => [text.replaceAll("｜", ""), text]));
+function pageHeading(h1, lang) {
+  if (lang !== "ja") return h1;
+  if (!h1BreaksByText.has(h1)) throw new Error(`h1Breaks に「${h1}」の切れ目がありません`);
+  return phrases(h1BreaksByText.get(h1)).replaceAll(" </span>", "</span> ");
+}
+
 function skillsSection(lang) {
   const ja = lang === "ja";
   const skills = [
@@ -1651,7 +1675,7 @@ function servicePage(slug, lang) {
     ? `<div class="service-intro">${page.introHeading ? `<h2 class="service-intro-heading">${page.introHeading}</h2>` : ""}${page.intro.map((paragraph) => `<p>${paragraph}</p>`).join("")}</div>`
     : `<p>${page.description}</p>`;
   const topics = page.topics
-    ? `<section class="section service-topics"><div class="container"><div class="detail-heading reveal"><p class="eyebrow">${page.topicEyebrow ?? "TRAINING MENU"}</p><h2>${page.topicHeading ?? (ja ? "対応テーマ" : "Training Topics")}</h2></div><ul class="topic-list">${page.topics.map(renderTopic).join("")}</ul></div></section>`
+    ? `<section class="section service-topics"><div class="container"><div class="detail-heading reveal"><p class="eyebrow">${page.topicEyebrow ?? "TRAINING MENU"}</p><h2>${page.topicHeading?.includes("｜") ? phrases(page.topicHeading) : page.topicHeading ?? (ja ? "対応テーマ" : "Training Topics")}</h2></div><ul class="topic-list">${page.topics.map(renderTopic).join("")}</ul></div></section>`
     : "";
   const visualKind = slug === "poc" || record.parentSlug === "poc" ? "poc" : slug === "training" || record.parentSlug === "training" ? "training" : "workflow";
   const home = localizedPath(lang);
@@ -1663,7 +1687,7 @@ ${header(lang, page.path, pairPath)}
       <div class="service-detail-bg" aria-hidden="true"></div>
       <div class="container">
         ${breadcrumb(lang, page)}
-        <div class="service-detail-copy reveal"><p class="eyebrow">${record.number ? `SERVICE ${record.number}` : ja ? "専門サービス" : "SPECIALIST SERVICE"}</p><h1>${page.h1}</h1>${intro}<div class="card-tags">${page.tags.map((tag) => `<span>${tag}</span>`).join("")}</div>${topParentLink}</div>
+        <div class="service-detail-copy reveal"><p class="eyebrow">${record.number ? `SERVICE ${record.number}` : ja ? "専門サービス" : "SPECIALIST SERVICE"}</p><h1>${pageHeading(page.h1, lang)}</h1>${intro}<div class="card-tags">${page.tags.map((tag) => `<span>${tag}</span>`).join("")}</div>${topParentLink}</div>
       </div>
     </section>
     <div class="service-image-band"><div class="container">${diagrams[slug] ? diagramFigure(slug, lang) : visualFigure(visualKind, lang, "service-page-visual")}</div></div>
@@ -1796,7 +1820,7 @@ function caseIndexPage(lang) {
   const pairPath = caseIndex[otherLang].path;
   const cards = Object.entries(caseStudies).map(([slug, study]) => {
     const item = study[lang];
-    return `<article class="case-card reveal"><p class="eyebrow">CASE STUDY</p><h2><a href="${item.path}">${item.h1}</a></h2><p>${item.overview}</p><div class="card-tags">${item.technologies.map((technology) => `<span>${technology}</span>`).join("")}</div><a class="case-card-link" href="${item.path}">${ja ? "詳しく見る" : "View case study"} →</a></article>`;
+    return `<article class="case-card reveal"><p class="eyebrow">CASE STUDY</p><h2><a href="${item.path}">${pageHeading(item.h1, lang)}</a></h2><p>${item.overview}</p><div class="card-tags">${item.technologies.map((technology) => `<span>${technology}</span>`).join("")}</div><a class="case-card-link" href="${item.path}">${ja ? "詳しく見る" : "View case study"} →</a></article>`;
   }).join("\n        ");
   return `${head({ lang, path: page.path, pairPath, title: page.title, description: page.description, structuredData: caseStructuredData(null, lang) })}
 ${header(lang, page.path, pairPath)}
@@ -1805,7 +1829,7 @@ ${header(lang, page.path, pairPath)}
       <div class="service-detail-bg" aria-hidden="true"></div>
       <div class="container">
         ${caseBreadcrumb(lang)}
-        <div class="service-detail-copy reveal"><p class="eyebrow">CASE STUDIES</p><h1>${page.h1}</h1><p>${page.description}</p></div>
+        <div class="service-detail-copy reveal"><p class="eyebrow">CASE STUDIES</p><h1>${pageHeading(page.h1, lang)}</h1><p>${page.description}</p></div>
       </div>
     </section>
     ${renderMonthlyHighlights(lang)}
@@ -1839,7 +1863,7 @@ ${header(lang, page.path, pairPath)}
       <div class="service-detail-bg" aria-hidden="true"></div>
       <div class="container">
         ${caseBreadcrumb(lang, slug)}
-        <div class="service-detail-copy reveal"><p class="eyebrow">CASE STUDY</p><h1>${page.h1}</h1><p>${page.description}</p></div>
+        <div class="service-detail-copy reveal"><p class="eyebrow">CASE STUDY</p><h1>${pageHeading(page.h1, lang)}</h1><p>${page.description}</p></div>
       </div>
     </section>
     <section class="section case-detail-section"><div class="container case-detail-grid">
