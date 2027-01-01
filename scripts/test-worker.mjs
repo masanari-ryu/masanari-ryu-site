@@ -854,6 +854,9 @@ assert.match(secretHtml, /id="questions"[\s\S]*Q7\. 初めて作ったゲーム�
 assert.doesNotMatch(secretHtml, /index\.html/);
 await assertFingerprintedAsset(secretHtml, "secret-dialup.js", "text/javascript; charset=utf-8");
 assert.match(secretHtml, /<dialog id="dialup"/);
+// 音が急に鳴らないよう、最初は「接続する」「キャンセル」だけを見せる
+assert.match(secretHtml, /<button id="dialup-connect" type="button" autofocus>接続する<\/button><button type="button" data-dialup="back">キャンセル<\/button>/);
+assert.match(secretHtml, /<div id="dialup-run" hidden>/);
 await assertFingerprintedAsset(secretHtml, "secret-games.js", "text/javascript; charset=utf-8");
 assert.match(secretHtml, /♪♪ ようこそRyuの裏ページへ！/);
 assert.match(secretHtml, /aria-label="Ryu 表のホームページへ"/);

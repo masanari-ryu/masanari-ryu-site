@@ -131,12 +131,11 @@
   }
 
   function connect(){
-    if(running||!audio)return;
+    if(running||!audio||!dialog.open)return;
     running=true;
     master=audio.createGain();master.gain.value=.35;master.connect(audio.destination);
     startedAt=audio.currentTime+.05;
     scheduleSound(audio,master,startedAt);
-    sound.textContent='音を消す';
     timer=window.setInterval(()=>{
       const time=Math.max(0,audio.currentTime-startedAt);
       render(time);
@@ -144,14 +143,21 @@
     },100);
   }
 
+  // 音が急に鳴らないよう、「接続する」が押されてから接続の画面に切り替える
+  dialog.querySelector('#dialup-connect').addEventListener('click',()=>{
+    try{audio=new (window.AudioContext||window.webkitAudioContext)()}catch{enter();return}
+    dialog.querySelector('#dialup-ask').hidden=true;
+    dialog.querySelector('#dialup-run').hidden=false;
+    dialog.querySelector('#dialup-question').textContent='裏ページへ接続しています';
+    dialog.querySelector('#dialup-run [data-dialup=enter]').focus();
+    if(audio.state==='running')connect();
+    else audio.resume().then(connect).catch(enter);
+  });
   sound.addEventListener('click',()=>{
-    if(running){
-      const muted=master.gain.value===0;
-      master.gain.value=muted?.35:0;
-      sound.textContent=muted?'音を消す':'音を出す';
-      return;
-    }
-    if(audio)audio.resume().then(connect).catch(()=>{});
+    if(!running)return;
+    const muted=master.gain.value===0;
+    master.gain.value=muted?.35:0;
+    sound.textContent=muted?'音を消す':'音を出す';
   });
   dialog.querySelectorAll('[data-dialup=enter]').forEach((button)=>button.addEventListener('click',enter));
   dialog.querySelectorAll('[data-dialup=back]').forEach((button)=>button.addEventListener('click',goBack));
@@ -161,18 +167,5 @@
   window.addEventListener('pagehide',()=>{stopSound();if(dialog.open)dialog.close()});
 
   render(0);
-  status.textContent='> 待機中です。接続すると音が流れます。';
   dialog.showModal();
-  try{
-    audio=new (window.AudioContext||window.webkitAudioContext)();
-    // 音の自動再生が許されていれば、そのまま接続を始める
-    if(audio.state==='running')connect();
-    else{
-      audio.addEventListener('statechange',()=>{if(audio&&audio.state==='running'&&dialog.open)connect()});
-      audio.resume().catch(()=>{});
-    }
-  }catch{
-    sound.hidden=true;
-    status.textContent='「次へ」を押すと入れます。';
-  }
 })();
