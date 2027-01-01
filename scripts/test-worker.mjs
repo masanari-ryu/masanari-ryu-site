@@ -631,7 +631,14 @@ for (const [html, lang, labPath, caption] of [[rootHtml, "ja", "/lab", "この�
   assert.equal(lab.split(`href="${labPath}"`).length, 2);
   assert.doesNotMatch(html.match(/<section class="section projects-section"[\s\S]*?<\/section>/)[0], new RegExp(`href="${labPath}"`));
 }
-for (const asset of ["hero-concierge-ja.webp", "hero-concierge-en.webp", "lab-toybox-logo.webp"]) {
+// 英語ページには、日本語が写ったロゴや画面を使わない
+for (const path of ["/en/", "/en/lab"]) {
+  const html = await (await worker.fetch(new Request(`${origin}${path}`), env, ctx)).text();
+  assert.doesNotMatch(html, /toybox-(?:adventure-)?logo|lab-chocotto-\w+\.png/, path);
+  assert.match(html, /src="\/lab-toybox-play\.webp"/, path);
+  assert.match(html, /src="\/lab-chocotto-chat-en\.webp"/, path);
+}
+for (const asset of ["hero-concierge-ja.webp", "hero-concierge-en.webp", "lab-toybox-logo.webp", "lab-toybox-play.webp", "lab-chocotto-chat-en.webp", "lab-chocotto-settings-en.webp"]) {
   const response = await worker.fetch(new Request(`${origin}/${asset}`), env, ctx);
   assert.equal(response.status, 200, asset);
   assert.ok((await response.arrayBuffer()).byteLength < 78_000, `${asset} must stay lighter than the previous hero photo`);

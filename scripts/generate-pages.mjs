@@ -1361,16 +1361,18 @@ function projectsSection(lang) {
     </div></section>`;
 }
 
-// トップのLAB欄。説明は /lab の機能説明を短くしたもの。作った理由は /lab だけに載せる。
+// トップのLAB欄。英語版には、日本語が写っていない画像を使う。説明は /lab の機能説明を短くしたもの。作った理由は /lab だけに載せる。
 function labSection(lang) {
   const ja = lang === "ja";
   const items = [
     [projects.transcription, ja ? "文字起こし、話者分離、AI要約、決定事項・タスク抽出を統合したWebアプリ。" : "A web app combining transcription, speaker diarization, AI summaries, and decision and task extraction.",
       `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>`],
     [projects.chocotto, ja ? "招待URLやQRコードで入室できる、アカウント不要のWebチャット。" : "Account-free web chat with invitation links and QR-code entry.",
-      `<img class="lab-shot" src="/lab-chocotto-chat.png" width="460" height="900" loading="lazy" decoding="async" alt="${ja ? "ちょこっとチャットのトーク画面" : "Chocotto Chat conversation screen"}">`],
+      ja ? `<img class="lab-shot" src="/lab-chocotto-chat.png" width="460" height="900" loading="lazy" decoding="async" alt="ちょこっとチャットのトーク画面">`
+        : `<img class="lab-shot" src="/lab-chocotto-chat-en.webp" width="460" height="900" loading="lazy" decoding="async" alt="Chocotto Chat conversation screen">`],
     [projects.toybox, ja ? "カラフルなおもちゃの世界を冒険するオリジナルWeb 3D FPS。" : "An original Web 3D FPS set in a colorful toy world.",
-      `<img src="/lab-toybox-logo.webp" width="560" height="261" loading="lazy" decoding="async" alt="${ja ? "トイボックスアドベンチャーのロゴ" : "Toybox Adventure logo"}">`],
+      ja ? `<img src="/lab-toybox-logo.webp" width="560" height="261" loading="lazy" decoding="async" alt="トイボックスアドベンチャーのロゴ">`
+        : `<img class="lab-play" src="/lab-toybox-play.webp" width="800" height="500" loading="lazy" decoding="async" alt="Toybox Adventure gameplay: aiming a blaster at a toy enemy in a walled courtyard">`],
   ];
   return `<section class="section lab-section" id="lab"><div class="container">
       <div class="section-heading reveal"><p class="eyebrow">03 — LAB</p><h2>${ja ? phrases("個人で制作した｜アプリとゲーム。") : "Independent apps<br>and games."}</h2></div>
@@ -1390,14 +1392,14 @@ function labPage(lang) {
   const h = "h3";
   const headingStyle = ` style="font-size:19px;margin:27px 0 10px"`;
   const repo = (name) => `<a href="https://github.com/masanari-ryu/${name}" target="_blank" rel="noopener noreferrer" style="margin-right:16px">GitHub ↗</a>`;
-  const shots = `<div style="display:flex;gap:10px;margin-top:20px">${[["chat", ja ? "ちょこっとチャットのトーク画面" : "Chocotto Chat conversation screen"], ["settings", ja ? "ちょこっとチャットのプロフィール設定画面" : "Chocotto Chat profile settings screen"]].map(([name, alt]) => `<img src="/lab-chocotto-${name}.png" alt="${alt}" width="460" height="900" loading="lazy" style="width:calc(50% - 5px);max-width:150px;height:auto;border-radius:8px">`).join("")}</div>`;
+  const shots = `<div style="display:flex;gap:10px;margin-top:20px">${[["chat", ja ? "ちょこっとチャットのトーク画面" : "Chocotto Chat conversation screen"], ["settings", ja ? "ちょこっとチャットのプロフィール設定画面" : "Chocotto Chat profile settings screen"]].map(([name, alt]) => `<img src="/lab-chocotto-${name}${ja ? ".png" : "-en.webp"}" alt="${alt}" width="460" height="900" loading="lazy" style="width:calc(50% - 5px);max-width:150px;height:auto;border-radius:8px">`).join("")}</div>`;
   const structured = { "@context": "https://schema.org", "@type": "CollectionPage", name: title, description, url: `${origin}${path}`, inLanguage: lang };
   return `${head({lang,path,pairPath,title,description,structuredData:structured})}
 ${header(lang,path,pairPath)}<main id="main" class="service-page-main"><section class="section projects-section"><div class="container"><div class="section-heading light"><p class="eyebrow">LAB / PERSONAL PROJECTS</p><h1>${ja ? "個人開発" : "Independent Projects"}</h1></div>
       <div class="public-projects reveal"><div class="public-intro"><p class="eyebrow">PUBLIC PROJECTS</p><h2 style="font-size:26px;margin:0">${ja ? "公開可能な個人開発" : "Apps and games you can see today"}</h2></div>
         <article><span class="mini-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><${h}${headingStyle}>${projects.transcription.title[lang]}</${h}><p>${projects.transcription.reason[lang]}</p><p>${projects.transcription.body[lang]}</p>${repo("transcription-app")}</article>
         <article><span class="mini-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h6"/></svg></span><${h}${headingStyle}>${projects.chocotto.title[lang]}</${h}><p>${projects.chocotto.reason[lang]}</p><p>${projects.chocotto.body[lang]}</p><a href="https://chocotto.chat/" target="_blank" rel="noopener noreferrer">${ja ? "ちょこっとチャット" : "Chocotto Chat"} ↗</a>${shots}</article>
-        <article><img src="https://masanari-ryu.github.io/toybox-adventure/assets/toybox-adventure-logo.png" alt="${projects.toybox.title[lang]}" width="1836" height="856" loading="lazy" style="display:block;width:220px;max-width:100%;height:auto;margin-bottom:16px"><${h}${headingStyle}>${projects.toybox.title[lang]}</${h}><p>${projects.toybox.reason[lang]}</p><p>${projects.toybox.body[lang]}</p><a href="${projects.toybox.url}" target="_blank" rel="noopener noreferrer">${ja ? "特設ページ" : "Project website"} ↗</a><a href="${projects.toybox.playUrl}" target="_blank" rel="noopener noreferrer" style="margin-left:16px">${ja ? "ゲームで遊ぶ" : "Play game"} ↗</a><a href="https://github.com/masanari-ryu/toybox-adventure" target="_blank" rel="noopener noreferrer" style="margin-left:16px">GitHub ↗</a></article>
+        <article>${ja ? `<img src="https://masanari-ryu.github.io/toybox-adventure/assets/toybox-adventure-logo.png" alt="${projects.toybox.title.ja}" width="1836" height="856" loading="lazy" style="display:block;width:220px;max-width:100%;height:auto;margin-bottom:16px">` : `<img src="/lab-toybox-play.webp" alt="Toybox Adventure gameplay screen" width="800" height="500" loading="lazy" style="display:block;width:220px;max-width:100%;height:auto;margin-bottom:16px">`}<${h}${headingStyle}>${projects.toybox.title[lang]}</${h}><p>${projects.toybox.reason[lang]}</p><p>${projects.toybox.body[lang]}</p><a href="${projects.toybox.url}" target="_blank" rel="noopener noreferrer">${ja ? "特設ページ" : "Project website"} ↗</a><a href="${projects.toybox.playUrl}" target="_blank" rel="noopener noreferrer" style="margin-left:16px">${ja ? "ゲームで遊ぶ" : "Play game"} ↗</a><a href="https://github.com/masanari-ryu/toybox-adventure" target="_blank" rel="noopener noreferrer" style="margin-left:16px">GitHub ↗</a></article>
       </div></div></section></main>${footer(lang)}`;
 }
 

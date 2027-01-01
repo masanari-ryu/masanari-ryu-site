@@ -85,8 +85,13 @@ html[lang] .hero-grid{min-height:0;gap:26px;padding-block:44px 48px}
 .lab-media{display:flex;align-items:center;justify-content:center;aspect-ratio:16/10;overflow:hidden;background:#172639;color:#76bdf5}
 .lab-media svg{width:76px;height:76px}
 .lab-media img{width:78%;height:auto}
+.lab-media .lab-play{width:100%;height:100%;object-fit:cover}
 .lab-media .lab-shot{width:52%;height:100%;object-fit:cover;object-position:50% 88%}
 .lab-card h3{margin:20px 0 8px;font-size:20px;color:var(--navy)}
 .lab-card p{margin:0;color:#4f6378;font-size:15px;line-height:1.9}
 @media(max-width:980px){.lab-grid{gap:20px}.lab-card h3{font-size:17px}}
 @media(max-width:680px){.lab-grid{grid-template-columns:1fr;gap:36px}.lab-card h3{font-size:20px}}
+
+/* 最初の画面で、右下のコンシェルジュのボタンが3つ目の数字の説明に重ならないよう、右端を空ける */
+@media(min-width:981px) and (max-width:1439px){.hero-stats{padding-right:210px}}
+@media(min-width:981px) and (max-width:1023px){.hero-stats{padding-right:250px}.hero-stats div{padding:0 14px}}
