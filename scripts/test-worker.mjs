@@ -617,11 +617,11 @@ for (const [path, questions] of Object.entries(faqQuestions)) {
   for (const question of questions) assert.match(html, new RegExp(`<h3>${question}<\\/h3>`), `${path} ${question}`);
   assert.doesNotMatch(html, /FAQPage/, `${path} must not include FAQPage structured data`);
 }
-// トップ：冒頭の画像はAIコンシェルジュの実画面。欄の並びと番号、LAB欄
+// トップ：冒頭に画像は置かない（チャットと間違えて押されるため）。欄の並びと番号、LAB欄
 for (const [path, html] of htmlByPath) assert.doesNotMatch(html, /portfolio-business/, path);
 assert.equal((await worker.fetch(new Request(`${origin}/portfolio-business.webp`), env, ctx)).status, 404);
-for (const [html, lang, labPath, caption] of [[rootHtml, "ja", "/lab", "このサイトで動いているAIコンシェルジュ"], [englishRoot, "en", "/en/lab", "The AI concierge running on this site"]]) {
-  assert.match(html, new RegExp(`<figure class="hero-art"><img src="/hero-concierge-${lang}\\.webp" width="840" height="888"[^>]* alt="[^"]{40,}"><figcaption>${caption}</figcaption>`));
+for (const [html, labPath] of [[rootHtml, "/lab"], [englishRoot, "/en/lab"]]) {
+  assert.doesNotMatch(html.match(/<section class="hero"[\s\S]*?<\/section>/)[0], /<img|<figure/);
   const sections = [...html.matchAll(/<section class="[^"]*" id="([a-z]+)">/g)].map((match) => match[1]);
   assert.deepEqual(sections, ["home", "services", "projects", "lab", "training", "about", "skills", "contact"]);
   const numbers = [...html.matchAll(/<p class="eyebrow">(0\d — [A-Z]+)<\/p>/g)].map((match) => match[1]);
@@ -638,7 +638,7 @@ for (const path of ["/en/", "/en/lab"]) {
   assert.match(html, /src="\/lab-toybox-play\.webp"/, path);
   assert.match(html, /src="\/lab-chocotto-chat-en\.webp"/, path);
 }
-for (const asset of ["hero-concierge-ja.webp", "hero-concierge-en.webp", "lab-toybox-logo.webp", "lab-toybox-play.webp", "lab-chocotto-chat-en.webp", "lab-chocotto-settings-en.webp"]) {
+for (const asset of ["lab-toybox-logo.webp", "lab-toybox-play.webp", "lab-chocotto-chat-en.webp", "lab-chocotto-settings-en.webp"]) {
   const response = await worker.fetch(new Request(`${origin}/${asset}`), env, ctx);
   assert.equal(response.status, 200, asset);
   assert.ok((await response.arrayBuffer()).byteLength < 78_000, `${asset} must stay lighter than the previous hero photo`);

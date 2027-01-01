@@ -14,7 +14,6 @@
 | オペレーター写真 | `dist/operator-photo.webp`（144px。元画像は `dist/operator-photo.png` で、配信しない） |
 | 裏ページ（`/secret`） | `dist/secret.html`、`dist/secret.css`、`dist/secret.js`（カウンター、掲示板、ハエたたき）、`dist/secret-games.js`（迷宮、レース）、`dist/secret-dialup.js`（開いたときの接続演出と音）、`dist/secret-*.webp` |
 | 劉政成の顔写真（日英トップのABOUT） | `dist/profile-ryu.webp` |
-| トップ冒頭のAIコンシェルジュの画面 | `dist/hero-concierge-ja.webp`、`dist/hero-concierge-en.webp`（端末内で返るFAQの画面を420×444の2倍で撮影したもの。チャットの見た目やそのFAQを変えたら撮り直す） |
 | トップのLAB欄の画像 | `dist/lab-chocotto-chat.png`、`dist/lab-toybox-logo.webp`。英語ページ（`/en/` と `/en/lab`）は `dist/lab-toybox-play.webp`（ゲーム画面の切り抜き）と `dist/lab-chocotto-{chat,settings}-en.webp`（アプリの英語表示を460×900で撮影したもの） |
 | 問い合わせフォームの送信と表示 | `dist/script.js` |
 | Mermaid図（コード、表示と操作） | 日本語は `diagrams/*.mmd`、英語は `diagrams/en/*.mmd`、`dist/diagram.js`、`dist/diagram.css`。キャプションと代替テキストは `scripts/generate-pages.mjs` の `diagrams` と `diagramsEn` |

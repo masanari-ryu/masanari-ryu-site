@@ -79,8 +79,6 @@ const staticFiles = [
   "lab-toybox-play.webp",
   "lab-chocotto-chat-en.webp",
   "lab-chocotto-settings-en.webp",
-  "hero-concierge-ja.webp",
-  "hero-concierge-en.webp",
   "portfolio-canva.webp",
   "visual-workflow.webp",
   "visual-poc.webp",
