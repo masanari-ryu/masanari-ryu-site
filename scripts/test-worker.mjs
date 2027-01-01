@@ -270,7 +270,7 @@ const routeSpecs = [
     pair: "/en/cases/manual-redesign",
     title: "事例｜資本金5億円規模の企業の全社業務マニュアル再設計 | 劉 政成",
     h1: "業務構造・マニュアル再設計",
-    description: "資本金5億円規模の企業で、複数部門の業務・承認フロー・関連資料を整理し、利用者視点で情報階層と導線を再設計した事例。",
+    description: "資本金5億円規模の企業で、複数部門の業務・承認フロー・関連資料を整理し、利用者視点で情報階層と導線を再設計。Googleサイトでの実装と、マニュアルを参照するRAGチャットボットの構築まで行った事例。",
   },
   {
     path: "/cases/ai-chatbot",
@@ -310,7 +310,7 @@ const routeSpecs = [
     pair: "/cases/manual-redesign",
     title: "Case Study | Company-wide Business Manual Redesign | Masanari Ryu",
     h1: "Business Process & Documentation Redesign",
-    description: "A case study on reorganizing workflows, approval processes and related materials across multiple departments at a company with approximately ¥500 million in capital, then redesigning the information hierarchy and navigation from the user's perspective.",
+    description: "A case study on reorganizing workflows, approval processes and related materials across multiple departments at a company with approximately ¥500 million in capital and redesigning the information hierarchy and navigation from the user's perspective, through to implementation on Google Sites and a RAG chatbot that refers to the manual.",
   },
   {
     path: "/en/cases/ai-chatbot",
@@ -438,13 +438,41 @@ for (const path of casePaths) {
 for (const path of casePaths.filter((path) => !path.endsWith("/cases"))) {
   const html = htmlByPath.get(path);
   const headings = path.startsWith("/en/")
-    ? ["Overview", "Challenge", "Scope", "Technologies", "Results"]
-    : ["概要", "課題", "担当範囲", "使用技術", "結果"];
-  for (const heading of headings) assert.match(html, new RegExp(`<h2>${heading}<\\/h2>`), `${path} ${heading}`);
+    ? ["Overview", "Results", "Challenge", "What was difficult", "How I approached it", "Scope", "Technologies"]
+    : ["概要", "結果", "課題", "難しかった点", "判断したこと", "担当範囲", "使用技術"];
+  // 「難しかった点」「判断したこと」は、内容がある事例だけに出す
+  const expected = path.endsWith("/manual-redesign") ? headings : headings.filter((_, index) => index !== 3 && index !== 4);
+  const blocks = [...html.matchAll(/<article class="case-detail-block reveal"><h2>(.*?)<\/h2>([\s\S]*?)<\/article>/g)];
+  assert.deepEqual(blocks.map((block) => block[1]), expected, `${path} section order`);
+  for (const block of blocks) assert.ok(block[2].replace(/<[^>]+>/g, "").trim(), `${path} ${block[1]} must not be empty`);
 }
 
 for (const path of casePaths.filter((path) => path.startsWith("/en/"))) {
   assert.doesNotMatch(htmlByPath.get(path), /トップ|実績|概要|課題|担当範囲|使用技術|結果|関連サービス/, path);
+}
+
+// 数字の条件と、成約率がクライアントの報告値であること
+for (const [path, text] of [
+  ["/", "満足度は、受講後アンケート（5つ星評価）で星4以上の割合。90〜98%は約250名規模の研修の担当グループ（約30名）、96%は約40名規模の研修。"],
+  ["/en/", "Satisfaction is the share of ratings of four stars or more in post-training surveys (five-star rating)."],
+  ["/cases/corporate-training", "受講後アンケート（5つ星評価）で星4以上を付けた人の割合は、担当グループで90〜98%でした。"],
+  ["/en/cases/corporate-training", "the share of people who gave four stars or more was 90–98% in the groups I supported."],
+  ["/cases/ai-chatbot", "成約率は約4割です（2026年初め頃、クライアントからの報告値）。"],
+  ["/en/cases/ai-chatbot", "approximately 40% (as reported by the client around early 2026)."],
+  ["/cases", "Googleサイトでの実装、マニュアルを参照するRAGチャットボットの構築まで行いました。"],
+  ["/en/cases", "through implementation on Google Sites to building a RAG chatbot"],
+  ["/services/bpr", "構造案が採用され、Googleサイトで実装し"],
+  ["/en/services/bpr", "The proposed structure was adopted, and I implemented the manual on Google Sites"],
+]) assert.ok(htmlByPath.get(path).includes(text), `${path} must include: ${text}`);
+for (const path of ["/", "/services/poc", "/services/rag"]) assert.ok(htmlByPath.get(path).includes("成約率約4割（クライアント報告値）"), `${path} conversion rate source`);
+for (const path of ["/en/", "/en/services/poc", "/en/services/rag"]) assert.match(htmlByPath.get(path), /40%[^.]*\(client-reported\)/, `${path} conversion rate source`);
+
+// 個人開発を作った理由は、LABだけに出す
+for (const { path } of routeSpecs) {
+  for (const [lab, reasons] of [
+    ["/lab", ["録音が残り続けることにも不安がありました", "使う前のアカウント登録が面倒でした", "小学生の息子が遊べるように作りました"]],
+    ["/en/lab", ["uneasy about recordings being kept indefinitely", "Registering an account before use was a hassle", "so that my son, who is in elementary school"]],
+  ]) for (const reason of reasons) assert.equal(htmlByPath.get(path).includes(reason), path === lab, `${path}: ${reason}`);
 }
 
 assert.match(htmlByPath.get("/services/training"), /<h2>対応テーマ<\/h2>/);

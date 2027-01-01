@@ -1,15 +1,15 @@
 {
   "/": {
-    "hash": "7afe10b01dabd860",
-    "date": "2026-12-31"
+    "hash": "f948143d7fa23c2e",
+    "date": "2027-01-01"
   },
   "/lab": {
-    "hash": "86e9f5c934e2bba4",
-    "date": "2026-12-28"
+    "hash": "50abbf2e3b9c3017",
+    "date": "2027-01-01"
   },
   "/cases": {
-    "hash": "abe1c5d590100db5",
-    "date": "2026-12-28"
+    "hash": "f3c55f8d1d9f7cdb",
+    "date": "2027-01-01"
   },
   "/services/claude-code-training": {
     "hash": "937b846055825b15",
@@ -24,12 +24,12 @@
     "date": "2026-12-28"
   },
   "/services/bpr": {
-    "hash": "134b232457010827",
-    "date": "2026-12-31"
+    "hash": "7467027fd398faee",
+    "date": "2027-01-01"
   },
   "/services/poc": {
-    "hash": "9af953203bfcfcc1",
-    "date": "2026-12-28"
+    "hash": "fb69d2d5ec0e2d6f",
+    "date": "2027-01-01"
   },
   "/services/training": {
     "hash": "c54917e0793e23a1",
@@ -48,40 +48,40 @@
     "date": "2026-12-31"
   },
   "/services/rag": {
-    "hash": "0e39fd5ca1d627f1",
-    "date": "2026-12-31"
+    "hash": "12445691ac859f89",
+    "date": "2027-01-01"
   },
   "/cases/manual-redesign": {
-    "hash": "f5abcd116a7227b0",
-    "date": "2026-12-31"
+    "hash": "f7b0a79db7aa888f",
+    "date": "2027-01-01"
   },
   "/cases/ai-chatbot": {
-    "hash": "2c2dd81fbcc9071b",
-    "date": "2026-12-29"
+    "hash": "9ed5ec27ff7a2c42",
+    "date": "2027-01-01"
   },
   "/cases/internal-enablement": {
-    "hash": "1b398be20804282c",
-    "date": "2026-12-29"
+    "hash": "006711a2882dd0ef",
+    "date": "2027-01-01"
   },
   "/cases/corporate-training": {
-    "hash": "a25eabdd82f6520e",
-    "date": "2026-09-20"
+    "hash": "ec689625c317a8d9",
+    "date": "2027-01-01"
   },
   "/privacy": {
     "hash": "72ddd491761c304e",
     "date": "2026-12-28"
   },
   "/en/lab": {
-    "hash": "40ed7e36cdbd22f1",
-    "date": "2026-12-29"
+    "hash": "0298504bece8a08e",
+    "date": "2027-01-01"
   },
   "/en": {
-    "hash": "b2180420ee296b3f",
-    "date": "2026-12-31"
+    "hash": "0d9b96517003b04d",
+    "date": "2027-01-01"
   },
   "/en/cases": {
-    "hash": "be7003bb8476f110",
-    "date": "2026-12-31"
+    "hash": "5f14229d96d12a63",
+    "date": "2027-01-01"
   },
   "/en/privacy": {
     "hash": "66e3d88af1dcd98b",
@@ -100,12 +100,12 @@
     "date": "2026-12-31"
   },
   "/en/services/bpr": {
-    "hash": "e1c2168c284e1813",
-    "date": "2026-12-31"
+    "hash": "1756666c6a9a0ca4",
+    "date": "2027-01-01"
   },
   "/en/services/poc": {
-    "hash": "a5864f17c33cbe76",
-    "date": "2026-12-31"
+    "hash": "9793a21694ee6ebd",
+    "date": "2027-01-01"
   },
   "/en/services/training": {
     "hash": "58cb7baa49e8e160",
@@ -124,23 +124,23 @@
     "date": "2026-12-31"
   },
   "/en/services/rag": {
-    "hash": "4a5c5eb6fca3bf0b",
-    "date": "2026-12-31"
+    "hash": "934e653b5447616b",
+    "date": "2027-01-01"
   },
   "/en/cases/manual-redesign": {
-    "hash": "156fcf78adae98c2",
-    "date": "2026-12-31"
+    "hash": "08f1050269bb4ff9",
+    "date": "2027-01-01"
   },
   "/en/cases/ai-chatbot": {
-    "hash": "a37160bcd4c09561",
-    "date": "2026-12-31"
+    "hash": "acb5f94ea8ace7c0",
+    "date": "2027-01-01"
   },
   "/en/cases/internal-enablement": {
-    "hash": "e8fb0c871016e552",
-    "date": "2026-12-31"
+    "hash": "22b2df0f8415965f",
+    "date": "2027-01-01"
   },
   "/en/cases/corporate-training": {
-    "hash": "4a7e7cea743418d1",
-    "date": "2026-12-31"
+    "hash": "16f9760a16e48846",
+    "date": "2027-01-01"
   }
 }

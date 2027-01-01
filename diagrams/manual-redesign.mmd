@@ -18,5 +18,8 @@ flowchart LR
 %%tall:    c1["情報階層"]:::key
 %%tall:    c2["導線"]:::key
   end
-  target --> work --> after --> result["`**全社業務マニュアル**
-構造案としてまとめる`"]:::key
+  subgraph result["全社業務マニュアル"]
+    direction __SUB__
+    d1["構造案として<br>まとめる"]:::key --> d2["Googleサイトで<br>実装"]:::key --> d3["RAGチャットボットを<br>構築"]:::key
+  end
+  target --> work --> after --> result

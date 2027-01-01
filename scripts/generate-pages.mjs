@@ -747,8 +747,8 @@ const projects = {
     type: { ja: "資本金5億円規模の企業", en: "Company with approx. ¥500M in capital" },
     title: { ja: "業務構造・マニュアル再設計支援", en: "Business Process & Documentation Redesign" },
     body: {
-      ja: "資本金5億円規模の企業における全社業務マニュアル再設計。複数部門の業務・承認フロー・関連資料を整理し、利用者視点で情報階層と導線を再設計。要求差分の整理、関係者との合意形成、モック・構造案への落とし込みまで担当。",
-      en: "Analyzed workflows, approval processes and documentation for a company with approximately ¥500 million in capital, then redesigned information architecture and navigation from the user's perspective. Responsible for analysis, BPR, stakeholder coordination and project execution.",
+      ja: "資本金5億円規模の企業における全社業務マニュアル再設計。複数部門の業務・承認フロー・関連資料を整理し、利用者視点で情報階層と導線を再設計。要求差分の整理、関係者との合意形成、モック・構造案への落とし込みを担当。構造案が採用され、Googleサイトで実装し、マニュアルを参照するRAGチャットボットも構築。",
+      en: "Analyzed workflows, approval processes and documentation for a company with approximately ¥500 million in capital, then redesigned information architecture and navigation from the user's perspective. Responsible for analysis, BPR, stakeholder coordination and project execution. The proposed structure was adopted, and I implemented the manual on Google Sites and built a RAG chatbot that refers to it.",
     },
     tags: ["Business Analysis", "BPR", "Information Architecture", "Stakeholder Coordination"],
   },
@@ -774,12 +774,12 @@ const projects = {
     type: { ja: "RAG / AI CHATBOT", en: "RAG / AI CHATBOT" },
     title: { ja: "ハイブリッド型AIチャットボット", en: "Hybrid AI Chatbot" },
     body: {
-      ja: "条件分岐とAIを組み合わせたチャットボットを構築。月額SaaS型から自社運用型へ刷新。入力分類と適切な導線案内を実装し、成約率約4割を記録。",
-      en: "Built a hybrid chatbot combining rule-based routing and AI. Replaced a monthly SaaS setup with a self-managed system, implemented input classification and appropriate guidance, and recorded an approximately 40% conversion rate.",
+      ja: "条件分岐とAIを組み合わせたチャットボットを構築。月額SaaS型から自社運用型へ刷新。入力分類と適切な導線案内を実装し、成約率約4割（クライアント報告値）。",
+      en: "Built a hybrid chatbot combining rule-based routing and AI. Replaced a monthly SaaS setup with a self-managed system, implemented input classification and appropriate guidance. The conversion rate was approximately 40% (client-reported).",
     },
     topBody: {
-      ja: "条件分岐とAIを組み合わせたチャットボットを構築。月額SaaS型から、サーバー費月額5ドル＋API実費を中心とする自社運用型へ刷新。入力分類と適切な導線案内を実装し、1日30件超の問い合わせに対応、成約率約4割を記録。",
-      en: "Built a hybrid chatbot combining rule-based routing and AI. Replaced a monthly SaaS setup with a self-managed system centered on a $5/month server plus API usage. It handled over 30 inquiries per day and recorded an approximately 40% conversion rate.",
+      ja: "条件分岐とAIを組み合わせたチャットボットを構築。月額SaaS型から、サーバー費月額5ドル＋API実費を中心とする自社運用型へ刷新。入力分類と適切な導線案内を実装し、1日30件超の問い合わせに対応、成約率約4割（クライアント報告値）。",
+      en: "Built a hybrid chatbot combining rule-based routing and AI. Replaced a monthly SaaS setup with a self-managed system centered on a $5/month server plus API usage. It handled over 30 inquiries per day, with an approximately 40% conversion rate (client-reported).",
     },
     tags: ["Python", "Vercel", "Google Sheets", "LLM API"],
   },
@@ -795,6 +795,11 @@ const projects = {
   transcription: {
     type: { ja: "PUBLIC PROJECT", en: "PUBLIC PROJECT" },
     title: { ja: "音声文字起こしWebアプリ", en: "Transcription Web App" },
+    // 作った理由。/lab と /en/lab だけに出す。
+    reason: {
+      ja: "既存のSaaSは費用が高く、録音が残り続けることにも不安がありました。そこで自分で管理できるものを作りました。",
+      en: "Existing SaaS options were expensive, and I was also uneasy about recordings being kept indefinitely. So I built one that I could manage myself.",
+    },
     body: {
       ja: "文字起こし、話者分離、AI要約、決定事項・タスク抽出を統合。FastAPI、非同期処理、WebSocketを使用。",
       en: "A web app combining transcription, speaker diarization, AI summaries, decisions and task extraction using FastAPI, asynchronous processing and WebSocket.",
@@ -804,6 +809,11 @@ const projects = {
   toybox: {
     type: { ja: "PUBLIC PROJECT", en: "PUBLIC PROJECT" },
     title: { ja: "トイボックスアドベンチャー", en: "Toybox Adventure" },
+    // 作った理由。/lab と /en/lab だけに出す。
+    reason: {
+      ja: "小学生の息子が遊べるように作りました。",
+      en: "I made this so that my son, who is in elementary school, could play it.",
+    },
     body: {
       ja: "カラフルなおもちゃの世界を冒険するオリジナルWeb 3D FPS。全3ステージの探索、迫りくる敵とボス、さむらいとカタナ、高速列車シューティング、4段階の難易度、ステージ別の音楽、スマホ・タブレットのジェスチャー操作を実装。",
       en: "An original Web 3D FPS set in a colorful toy world, with three exploration stages, relentless enemies and bosses, a samurai and katana, high-speed rail shooting, four difficulty levels, stage-specific music and smartphone/tablet gesture controls.",
@@ -815,6 +825,11 @@ const projects = {
   chocotto: {
     type: { ja: "PUBLIC PROJECT", en: "PUBLIC PROJECT" },
     title: { ja: "ちょこっとチャット", en: "Chocotto Chat" },
+    // 作った理由。/lab と /en/lab だけに出す。
+    reason: {
+      ja: "使う前のアカウント登録が面倒でした。匿名のまま、すぐ話し始められることを優先しました。",
+      en: "Registering an account before use was a hassle. I prioritized being able to start talking right away while staying anonymous.",
+    },
     body: {
       ja: "アカウント不要のWebチャット。招待URL、QRコード入室、端末間ファイル送受信を実装。",
       en: "Account-free web chat with invitation links, QR-code entry and file transfer between devices.",
@@ -888,23 +903,27 @@ const caseStudies = {
       path: "/cases/manual-redesign",
       title: "事例｜資本金5億円規模の企業の全社業務マニュアル再設計 | 劉 政成",
       h1: "業務構造・マニュアル再設計",
-      description: "資本金5億円規模の企業で、複数部門の業務・承認フロー・関連資料を整理し、利用者視点で情報階層と導線を再設計した事例。",
-      overview: "資本金5億円規模の企業における全社業務マニュアル再設計。複数部門の業務・承認フロー・関連資料を整理しました。",
+      description: "資本金5億円規模の企業で、複数部門の業務・承認フロー・関連資料を整理し、利用者視点で情報階層と導線を再設計。Googleサイトでの実装と、マニュアルを参照するRAGチャットボットの構築まで行った事例。",
+      overview: "資本金5億円規模の企業における全社業務マニュアル再設計。構造案の設計から、Googleサイトでの実装、マニュアルを参照するRAGチャットボットの構築まで行いました。",
       challenge: "複数部門にまたがる業務、承認フロー、関連資料を整理し、利用者が必要な情報へたどり着きやすい構造にする必要がありました。",
-      scope: "要求差分の整理、関係者との合意形成、モック・構造案への落とし込みを担当しました。",
-      technologies: ["Business Analysis", "BPR", "Information Architecture", "Stakeholder Coordination"],
-      result: "利用者視点で情報階層と導線を再設計し、全社業務マニュアルの構造案としてまとめました。",
+      difficulty: "一番時間をかけたのは、開発ではなくヒアリングです。社内では当たり前に使われる用語や概念ほど、説明されないまま話が進みます。例外的な処理も多く、文書に残っていない判断がありました。",
+      approach: "基準を「新人が読んで分かるか」に置きました。独自の用語を一つずつ確認し、例外も含めて言葉にする協議を重ねました。先に知識を整理したことで、RAGの開発は進めやすくなりました。",
+      scope: "要求差分の整理、関係者との合意形成、モック・構造案への落とし込み、Googleサイトでの実装、RAGチャットボットの構築を担当しました。",
+      technologies: ["Business Analysis", "BPR", "Information Architecture", "Stakeholder Coordination", "Google Sites", "RAG"],
+      result: "構造案が採用され、Googleサイトで全社業務マニュアルを実装しました。その内容を参照するRAGチャットボットも構築しました。",
     },
     en: {
       path: "/en/cases/manual-redesign",
       title: "Case Study | Company-wide Business Manual Redesign | Masanari Ryu",
       h1: "Business Process & Documentation Redesign",
-      description: "A case study on reorganizing workflows, approval processes and related materials across multiple departments at a company with approximately ¥500 million in capital, then redesigning the information hierarchy and navigation from the user's perspective.",
-      overview: "A company-wide business manual redesign for a company with approximately ¥500 million in capital. Workflows, approval processes and related materials across multiple departments were organized and reviewed.",
+      description: "A case study on reorganizing workflows, approval processes and related materials across multiple departments at a company with approximately ¥500 million in capital and redesigning the information hierarchy and navigation from the user's perspective, through to implementation on Google Sites and a RAG chatbot that refers to the manual.",
+      overview: "A company-wide business manual redesign for a company with approximately ¥500 million in capital. I took it from designing the proposed structure through implementation on Google Sites to building a RAG chatbot that refers to the manual.",
       challenge: "The organization needed to structure cross-department workflows, approval processes and related materials so users could reach the information they needed more easily.",
-      scope: "Responsible for organizing requirement differences, aligning stakeholders, and translating the agreed direction into mockups and structural proposals.",
-      technologies: ["Business Analysis", "BPR", "Information Architecture", "Stakeholder Coordination"],
-      result: "Redesigned the information hierarchy and navigation from the user's perspective and consolidated the work into a structure for the company-wide business manual.",
+      difficulty: "What took the most time was not development but the interviews. The more a term or concept is taken for granted inside a company, the more the conversation moves on without it being explained. There were also many exceptional procedures, and some decisions had not been documented.",
+      approach: "I set the standard as whether a new employee could read the manual and understand it. I checked company-specific terms one by one and held repeated discussions to put them into words, including the exceptions. Organizing the knowledge first made the RAG development easier to move forward.",
+      scope: "Responsible for organizing requirement differences, aligning stakeholders, translating the agreed direction into mockups and structural proposals, implementing the manual on Google Sites, and building the RAG chatbot.",
+      technologies: ["Business Analysis", "BPR", "Information Architecture", "Stakeholder Coordination", "Google Sites", "RAG"],
+      result: "The proposed structure was adopted, and I implemented the company-wide business manual on Google Sites. I also built a RAG chatbot that refers to its content.",
     },
   },
   "ai-chatbot": {
@@ -919,7 +938,7 @@ const caseStudies = {
       challenge: "問い合わせ内容を分類し、利用者を適切な導線へ案内できる仕組みと、自社で運用できる構成が必要でした。",
       scope: "入力分類、条件分岐、AIによる応答、導線案内を設計・実装し、自社運用型の構成へ移行しました。",
       technologies: ["Python", "Vercel", "Google Sheets", "Google Apps Script（GAS）", "LLM API", "LINE連携", "Dify（初期PoC）", "RAG", "Markdown"],
-      result: "サーバー費月額5ドル＋API実費を中心とする自社運用型へ刷新。1日30件超の問い合わせに対応し、成約率約4割を記録しました。",
+      result: "サーバー費月額5ドル＋API実費を中心とする自社運用型へ刷新。1日30件超の問い合わせに対応し、そこから1日5件程度の相談につながりました。成約率は約4割です（2026年初め頃、クライアントからの報告値）。主に検索サイトからの流入でした。",
     },
     en: {
       path: "/en/cases/ai-chatbot",
@@ -930,7 +949,7 @@ const caseStudies = {
       challenge: "The project needed a way to classify inquiries, guide users to the appropriate path and support operation within the organization.",
       scope: "Designed and implemented input classification, conditional routing, AI responses and user guidance, then migrated the system to a self-managed architecture.",
       technologies: ["Python", "Vercel", "Google Sheets", "Google Apps Script (GAS)", "LLM API", "LINE integration", "Dify (early PoC)", "RAG", "Markdown"],
-      result: "Replaced the SaaS setup with a self-managed system centered on a $5 monthly server cost plus API usage. It handled over 30 inquiries per day and recorded an approximately 40% conversion rate.",
+      result: "I replaced the SaaS setup with a self-managed system centered on a $5 monthly server cost plus API usage. It handled over 30 inquiries per day, which led to around five consultations per day. The conversion rate was approximately 40% (as reported by the client around early 2026). Traffic came mainly from search sites.",
     },
   },
   "internal-enablement": {
@@ -970,7 +989,7 @@ const caseStudies = {
       challenge: "オンライン研修で受講者の進行状況を確認しながら、質問対応とグループ内の議論を支援する必要がありました。",
       scope: "担当グループをオンラインで巡回し、質問対応と議論支援を実施しました。",
       technologies: ["IT Infrastructure", "Online Training", "Facilitation", "Q&A"],
-      result: "研修アンケートによる担当グループ満足度90〜98%を記録しました。",
+      result: "受講後アンケート（5つ星評価）で星4以上を付けた人の割合は、担当グループで90〜98%でした。",
     },
     en: {
       path: "/en/cases/corporate-training",
@@ -981,7 +1000,7 @@ const caseStudies = {
       challenge: "The online program required close monitoring of participant progress together with timely Q&A and support for group discussions.",
       scope: "Moved between assigned online groups to answer questions and facilitate discussion.",
       technologies: ["IT Infrastructure", "Online Training", "Facilitation", "Q&A"],
-      result: "The assigned groups recorded 90–98% satisfaction in post-training surveys.",
+      result: "In the post-training survey (five-star rating), the share of people who gave four stars or more was 90–98% in the groups I supported.",
     },
   },
 };
@@ -1254,7 +1273,7 @@ const diagrams = {
   n8n: { caption: "ルール・AI・人の分担（概念図）", alt: "メールやフォームで届いた依頼のうち、手順が決まった作業はルールで処理する。それ以外でAIに任せられるものはAIが分類・要約・下書きをして人が確認し、任せられないものや例外は人が判断する。いずれも最後に記録して完了する流れ" },
   gas: { caption: "Google Workspaceのデータ連携（概念図）", alt: "Googleフォームで受け付けた申請をスプレッドシートに記録し、Google Apps Scriptが転記・集計・帳票作成を行う。集計シートの更新、ドライブへの帳票保存、Gmailでの担当者への通知につながる流れ" },
   rag: { caption: "RAGの基本構成（概念図）", alt: "事前準備として社内文書から対象を選び、見出しごとに分割して検索用データにする。利用時は社員の質問に関連する箇所を検索し、根拠があれば生成AIが回答と出典を示し、なければ担当者へ引き継いで文書を補う流れ" },
-  "manual-redesign": { caption: "この事例で担当した再設計（概念図）", alt: "複数部門の業務、承認フロー、関連資料を対象に、要求差分の整理、関係者との合意形成、モック・構造案への落とし込みを担当し、利用者視点で情報階層と導線を再設計して、全社業務マニュアルの構造案としてまとめたことを示す概念図" },
+  "manual-redesign": { caption: "この事例で担当した再設計と実装（概念図）", alt: "複数部門の業務、承認フロー、関連資料を対象に、要求差分の整理、関係者との合意形成、モック・構造案への落とし込みを担当し、利用者視点で情報階層と導線を再設計して、全社業務マニュアルの構造案としてまとめ、Googleサイトで実装し、RAGチャットボットを構築したことを示す概念図" },
   "ai-chatbot": { caption: "この事例の処理構成（概念図）", alt: "利用者の問い合わせを分類し、条件分岐によって条件に応じた応答とAIによる応答を使い分け、適切な導線へ案内することを示す概念図" },
   "internal-enablement": { caption: "この事例の自動化と内製化（概念図）", alt: "データ転記を Google Apps Script で自動化して作業工数とヒューマンエラーを減らし、Dify・ChatGPT によるAI原稿制作と Canva によるニュースレター制作を内製化したことを示す概念図" },
 };
@@ -1265,7 +1284,7 @@ const diagramsEn = {
   "n8n": { caption: "Dividing work between rules, AI and people (concept diagram)", alt: "Among requests arriving by email or form, work with fixed steps is handled by rules. Of the rest, what AI can handle is classified, summarized or drafted by AI and checked by a person, while exceptions are decided by people. Everything ends by being recorded" },
   "gas": { caption: "Data flow in Google Workspace (concept diagram)", alt: "Requests received in Google Forms are recorded in Google Sheets, and Google Apps Script handles data transfer, aggregation and document creation, leading to updated summary sheets, documents saved in Drive and Gmail notifications to the person in charge" },
   "rag": { caption: "Basic structure of RAG (concept diagram)", alt: "Preparation: relevant internal documents are selected, split by heading and turned into a search index. In use: passages related to an employee's question are retrieved; if there is evidence, generative AI answers and shows its source, and if not, the question goes to a person and the documents are updated" },
-  "manual-redesign": { caption: "Redesign work in this case (concept diagram)", alt: "Covering workflows, approval processes and related materials across departments, the work included organizing requirement differences, aligning stakeholders and creating mockups and structural proposals, then redesigning the information hierarchy and navigation from the user's perspective into a structure for the company-wide manual" },
+  "manual-redesign": { caption: "Redesign and implementation in this case (concept diagram)", alt: "Covering workflows, approval processes and related materials across departments, the work included organizing requirement differences, aligning stakeholders and creating mockups and structural proposals, then redesigning the information hierarchy and navigation from the user's perspective into a structure for the company-wide manual, followed by implementation on Google Sites and building a RAG chatbot" },
   "ai-chatbot": { caption: "How this chatbot processes inquiries (concept diagram)", alt: "User inquiries are classified, and conditional routing selects between rule-based responses and AI responses before guiding users to the appropriate path" },
   "internal-enablement": { caption: "Automation and in-house production in this case (concept diagram)", alt: "Data transfer was automated with Google Apps Script to reduce manual effort and human error, and AI-assisted drafting with Dify and ChatGPT and newsletter production with Canva were brought in-house" },
 };
@@ -1380,9 +1399,9 @@ function labPage(lang) {
   return `${head({lang,path,pairPath,title,description,structuredData:structured})}
 ${header(lang,path,pairPath)}<main id="main" class="service-page-main"><section class="section projects-section"><div class="container"><div class="section-heading light"><p class="eyebrow">LAB / PERSONAL PROJECTS</p><h1>${ja ? "個人開発" : "Independent Projects"}</h1></div>
       <div class="public-projects reveal"><div class="public-intro"><p class="eyebrow">PUBLIC PROJECTS</p><h2 style="font-size:26px;margin:0">${ja ? "公開可能な個人開発" : "Apps and games you can see today"}</h2></div>
-        <article><span class="mini-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><${h}${headingStyle}>${projects.transcription.title[lang]}</${h}><p>${projects.transcription.body[lang]}</p>${repo("transcription-app")}</article>
-        <article><span class="mini-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h6"/></svg></span><${h}${headingStyle}>${projects.chocotto.title[lang]}</${h}><p>${projects.chocotto.body[lang]}</p><a href="https://chocotto.chat/" target="_blank" rel="noopener noreferrer">${ja ? "ちょこっとチャット" : "Chocotto Chat"} ↗</a>${shots}</article>
-        <article><img src="https://masanari-ryu.github.io/toybox-adventure/assets/toybox-adventure-logo.png" alt="${projects.toybox.title[lang]}" width="1836" height="856" loading="lazy" style="display:block;width:220px;max-width:100%;height:auto;margin-bottom:16px"><${h}${headingStyle}>${projects.toybox.title[lang]}</${h}><p>${projects.toybox.body[lang]}</p><a href="${projects.toybox.url}" target="_blank" rel="noopener noreferrer">${ja ? "特設ページ" : "Project website"} ↗</a><a href="${projects.toybox.playUrl}" target="_blank" rel="noopener noreferrer" style="margin-left:16px">${ja ? "ゲームで遊ぶ" : "Play game"} ↗</a><a href="https://github.com/masanari-ryu/toybox-adventure" target="_blank" rel="noopener noreferrer" style="margin-left:16px">GitHub ↗</a></article>
+        <article><span class="mini-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><${h}${headingStyle}>${projects.transcription.title[lang]}</${h}><p>${projects.transcription.reason[lang]}</p><p>${projects.transcription.body[lang]}</p>${repo("transcription-app")}</article>
+        <article><span class="mini-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h6"/></svg></span><${h}${headingStyle}>${projects.chocotto.title[lang]}</${h}><p>${projects.chocotto.reason[lang]}</p><p>${projects.chocotto.body[lang]}</p><a href="https://chocotto.chat/" target="_blank" rel="noopener noreferrer">${ja ? "ちょこっとチャット" : "Chocotto Chat"} ↗</a>${shots}</article>
+        <article><img src="https://masanari-ryu.github.io/toybox-adventure/assets/toybox-adventure-logo.png" alt="${projects.toybox.title[lang]}" width="1836" height="856" loading="lazy" style="display:block;width:220px;max-width:100%;height:auto;margin-bottom:16px"><${h}${headingStyle}>${projects.toybox.title[lang]}</${h}><p>${projects.toybox.reason[lang]}</p><p>${projects.toybox.body[lang]}</p><a href="${projects.toybox.url}" target="_blank" rel="noopener noreferrer">${ja ? "特設ページ" : "Project website"} ↗</a><a href="${projects.toybox.playUrl}" target="_blank" rel="noopener noreferrer" style="margin-left:16px">${ja ? "ゲームで遊ぶ" : "Play game"} ↗</a><a href="https://github.com/masanari-ryu/toybox-adventure" target="_blank" rel="noopener noreferrer" style="margin-left:16px">GitHub ↗</a></article>
       </div></div></section></main>${footer(lang)}`;
 }
 
@@ -1391,7 +1410,7 @@ function trainingSection(lang) {
   return `<section class="section training-section" id="training"><div class="container">
       <div class="training-intro reveal"><p class="eyebrow">03 — TRAINING</p><h2>${ja ? phrases("聞くだけで｜終わらない、｜実務型の｜AI研修。") : "Practical AI Training,<br>Not Just Lectures."}</h2><p>${ja ? "生成AIは、説明を聞くだけでは実際の仕事で使えるようにはなりません。業務ケースを想定したデータ、演習、デモ、ハンズオンを組み合わせ、受講者自身がAIを操作しながら学ぶ研修を重視しています。" : "Generative AI is best learned by using it. Programs combine business scenarios, demonstrations, exercises, hands-on practice and Q&A so participants can apply what they learn to real work."}</p></div>
       
-      <div class="training-layout"><div class="training-metrics reveal"><div class="metric"><strong>${ja ? "約80<sup>名</sup>" : "~80"}</strong><span>${ja ? "大手シンクタンクのエンジニア向け<br>Claude Code研修（3日間・講師として参画）" : "Engineers in a 3-day Claude Code program<br>(participated as an instructor)"}</span></div><div class="metric"><strong>90–98<sup>%</sup></strong><span>${ja ? "ITインフラ研修の担当グループ満足度" : "Satisfaction in my groups, IT infrastructure training"}</span></div><div class="metric"><strong>96<sup>%</sup></strong><span>${ja ? "AIアプリ作成ハンズオンの満足度" : "Hands-on AI app workshop satisfaction"}</span></div></div>
+      <div class="training-layout"><div class="training-metrics reveal"><div class="metric"><strong>${ja ? "約80<sup>名</sup>" : "~80"}</strong><span>${ja ? "大手シンクタンクのエンジニア向け<br>Claude Code研修（3日間・講師として参画）" : "Engineers in a 3-day Claude Code program<br>(participated as an instructor)"}</span></div><div class="metric"><strong>90–98<sup>%</sup></strong><span>${ja ? "ITインフラ研修の担当グループ満足度" : "Satisfaction in my groups, IT infrastructure training"}</span></div><div class="metric"><strong>96<sup>%</sup></strong><span>${ja ? "AIアプリ作成ハンズオンの満足度" : "Hands-on AI app workshop satisfaction"}</span></div><p class="metric-note">${ja ? "満足度は、受講後アンケート（5つ星評価）で星4以上の割合。90〜98%は約250名規模の研修の担当グループ（約30名）、96%は約40名規模の研修。" : "Satisfaction is the share of ratings of four stars or more in post-training surveys (five-star rating). 90–98% is for the groups I supported (around 30 people) in a program for approximately 250; 96% is for a program for approximately 40."}</p></div>
         <div class="training-cases"><article class="training-case reveal"><span>01</span><h3>${ja ? "エンジニア向けAI駆動開発研修" : "AI-assisted development training"}</h3><p>${ja ? "大手シンクタンクのエンジニア約80名を対象とした3日間のClaude Code研修に講師として参画。AI駆動開発の基本操作、実装・テスト演習、技術的な質問対応を担当。" : "Participated as an instructor in a Claude Code program for approximately 80 engineers, supporting hands-on implementation, testing and technical questions."}</p></article>
           ${Object.entries(trainingCases).filter(([key]) => key !== "claudeTraining").map(([, item]) => item).map((item, index) => `<article class="training-case reveal"><span>0${index + 2}</span><h3>${item.title[lang]}</h3><p>${(item.topBody ?? item.body)[lang]}</p></article>`).join("\n          ")}
         </div>
@@ -1805,10 +1824,13 @@ function caseDetailPage(slug, lang) {
   const pairPath = caseStudies[slug][otherLang].path;
   const sections = [
     [ja ? "概要" : "Overview", page.overview],
+    [ja ? "結果" : "Results", page.result],
     [ja ? "課題" : "Challenge", page.challenge],
+    // 任意の項目。内容がある事例だけに表示する。
+    ...(page.difficulty ? [[ja ? "難しかった点" : "What was difficult", page.difficulty]] : []),
+    ...(page.approach ? [[ja ? "判断したこと" : "How I approached it", page.approach]] : []),
     [ja ? "担当範囲" : "Scope", page.scope],
     [ja ? "使用技術" : "Technologies", `<div class="case-technology-list">${page.technologies.map((technology) => `<span>${technology}</span>`).join("")}</div>`],
-    [ja ? "結果" : "Results", page.result],
   ];
   return `${head({ lang, path: page.path, pairPath, title: page.title, description: page.description, structuredData: caseStructuredData(slug, lang) })}
 ${header(lang, page.path, pairPath)}

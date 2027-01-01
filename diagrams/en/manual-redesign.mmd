@@ -18,5 +18,8 @@ flowchart LR
 %%tall:    c1["Information hierarchy"]:::key
 %%tall:    c2["Navigation"]:::key
   end
-  target --> work --> after --> result["`**Company-wide manual**
-Consolidated structure`"]:::key
+  subgraph result["Company-wide manual"]
+    direction __SUB__
+    d1["Consolidate the<br>structure"]:::key --> d2["Implement on<br>Google Sites"]:::key --> d3["Build a RAG<br>chatbot"]:::key
+  end
+  target --> work --> after --> result
