@@ -294,6 +294,7 @@
 
     function hitFly(fly){
       if(!running||!activeFlies.has(fly))return;
+      window.retroSound.play('smash');
       removeFly(fly);
       score+=fly.kind==='gold'?30:fly.kind==='silver'?20:10;
       if(fly.kind==='gold')goldHits+=1;
@@ -449,6 +450,7 @@
       startButton.disabled=true;
       startButton.hidden=true;
       running=true;
+      window.retroSound.prepare('smash','dodge');
       updateScoreboard();
       startedAt=window.performance.now();
       nextSpawnAt=startedAt;
@@ -494,6 +496,10 @@
 
     highOutput.textContent=formatCounter(highScore);
     startButton.addEventListener('click',startGame);
+    // ハエのいない所を叩いたら空振り
+    area.addEventListener('click',function(event){
+      if(running&&!event.target.closest('.game-fly'))window.retroSound.play('dodge');
+    });
     loadRanking().catch(showRankingLoadError);
   }
 

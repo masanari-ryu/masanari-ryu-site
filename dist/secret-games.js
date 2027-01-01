@@ -1,5 +1,6 @@
 // 裏ページの「100の質問」で遊べるミニゲーム。どちらもオリジナル。
 (function(){
+  const sound=window.retroSound;
   const drawSprite=(ctx,rows,colors,x,y,scale)=>{
     rows.forEach((row,r)=>{
       for(let c=0;c<row.length;c+=1){
@@ -50,6 +51,7 @@
 
     function finish(clear){
       running=false;keys.left=keys.right=false;
+      sound.engine.stop();
       dot('#000',10,42,W-20,22);
       middle(clear?'CLEAR!':'MISS!',48,clear?COLORS.Y:COLORS.M,2);
       message.textContent=clear?'15秒よけきりました！':'ぶつかりました。記録は'+Math.floor(time)+'秒です。';
@@ -59,6 +61,7 @@
     function step(){
       time+=STEP;
       const speed=62+time*3.4;
+      sound.engine.speed(time/LIMIT);
       road+=speed*STEP;
       x=Math.max(LEFT,Math.min(W-LEFT-8,x+((keys.right?1:0)-(keys.left?1:0))*2));
       if(time>=nextRow&&time<LIMIT-1){
@@ -89,6 +92,7 @@
       if(running)return;
       time=0;rest=0;x=44;cars=[];nextRow=.4;free=1;road=0;
       running=true;start.hidden=true;message.textContent='';
+      sound.engine.start();
       canvas.focus({preventScroll:true});
       last=window.performance.now();window.requestAnimationFrame(tick);
     });
@@ -140,7 +144,7 @@
       '.kk.....kk...........kwwk..kwwk.',
       '......................kk....kk..'
     ];
-    let px=1,py=1,dir=1,steps=0,rescued=false,done=false,endedAt=0;
+    let px=1,py=1,dir=1,steps=0,rescued=false,done=false,climbing=false,endedAt=0;
     const cell=(cx,cy)=>MAP[cy][cx];
     const wall=(cx,cy)=>cell(cx,cy)==='#';
     const X=(value)=>Math.round(W/2+value*W/2)+.5;
@@ -238,7 +242,21 @@
       }
     }
 
+    // 階段をのぼる音が終わってから、結末の絵に変える
+    function climb(nx,ny){
+      climbing=true;message.textContent='階段をのぼっています…';
+      sound.prepare('stairs','happy');sound.play('stairs');
+      window.setTimeout(()=>{
+        climbing=false;px=nx;py=ny;steps+=1;
+        done=true;endedAt=window.performance.now();label();
+        sound.play('happy',.1);
+        message.textContent='ねこはげんきにかけだした！ END（'+steps+'歩）';
+        draw();
+      },1000);
+    }
+
     function act(kind){
+      if(climbing)return;
       if(done){
         // 押しっぱなしや連打で、結末の絵を飛ばさないようにする
         if(window.performance.now()-endedAt<1500)return;
@@ -252,14 +270,12 @@
         const nx=px+DIRS[dir][0],ny=py+DIRS[dir][1];
         if(wall(nx,ny))note='ゴツン！ 壁です。';
         else if(cell(nx,ny)==='G'&&!rescued)note='階段だ！ でも、ねこを置いては帰れない。先にねこを助けよう。';
+        else if(cell(nx,ny)==='G'){climb(nx,ny);return}
         else{
           px=nx;py=ny;steps+=1;note='一歩すすみました。';
+          sound.play('step');
           if(!rescued&&px===CAT[0]&&py===CAT[1]){
-            rescued=true;note='ねこを助けた！ ねこ「にゃあ。出口は、入口から見て南東のすみだにゃ」';
-          }
-          if(cell(px,py)==='G'){
-            done=true;endedAt=window.performance.now();label();
-            note='ねこはげんきにかけだした！ END（'+steps+'歩）';
+            rescued=true;sound.play('meow',.3);note='ねこを助けた！ ねこ「にゃあ。出口は、入口から見て南東のすみだにゃ」';
           }
         }
       }

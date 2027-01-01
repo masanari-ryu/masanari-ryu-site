@@ -860,6 +860,10 @@ assert.doesNotMatch(secretHtml, /type="password"/);
 assert.match(secretHtml, /<button id="dialup-connect" type="button" autofocus>接続する[^\n]*?<\/button><button type="button" data-dialup="back">キャンセル/);
 assert.match(secretHtml, /<div id="dialup-status" class="dialup-status" role="log"[^>]*><p>待機中です。<\/p><\/div>/);
 await assertFingerprintedAsset(secretHtml, "secret-games.js", "text/javascript; charset=utf-8");
+await assertFingerprintedAsset(secretHtml, "secret-sound.js", "text/javascript; charset=utf-8");
+// 効果音はゲームより先に読み込み、3つのゲームすべてに音を消すボタンを置く
+assert.ok(secretHtml.indexOf("/secret-sound.") < secretHtml.indexOf("/secret-games."));
+assert.equal(secretHtml.split("data-sound-toggle").length, 4);
 assert.match(secretHtml, /♪♪ ようこそRyuの裏ページへ！/);
 assert.match(secretHtml, /aria-label="Ryu 表のホームページへ"/);
 assert.match(secretHtml, /RYU's HOMEPAGE/);

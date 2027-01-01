@@ -57,6 +57,7 @@ const fingerprintedFiles = [
   "diagram.js",
   "secret.css",
   "secret.js",
+  "secret-sound.js",
   "secret-games.js",
   "secret-dialup.js",
 ];
