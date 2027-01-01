@@ -1461,13 +1461,13 @@ const h1Breaks = [
   "Dify｜導入支援・｜Dify研修",
   "エージェントツール｜導入支援・｜業務自動化",
   "Google Apps Script・｜Google Workspace ｜業務効率化",
-  "RAG開発・｜社内｜ナレッジ検索",
-  "法人向け｜Claude Code｜研修",
+  "RAG開発・｜社内ナレッジ検索",
+  "法人向け｜Claude Code研修",
   "導入事例・｜実績",
-  "業務構造・｜マニュアル｜再設計",
+  "業務構造・｜マニュアル再設計",
   "ハイブリッド型｜AIチャットボット",
   "業務改善・｜内製化支援",
-  "大手企業向け｜ITインフラ｜研修",
+  "大手企業向け｜ITインフラ研修",
 ];
 const h1BreaksByText = new Map(h1Breaks.map((text) => [text.replaceAll("｜", ""), text]));
 function pageHeading(h1, lang) {

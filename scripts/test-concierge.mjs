@@ -235,7 +235,7 @@ for(const [mode,expected] of [['question',true],[undefined,false]]){
   const types=()=>sent.text.format.schema.properties.type.enum;
   const ask=async(messages,extra={})=>(await post({version:2,messages,...extra})).json();
   generated={type:'answer',question:'',...emptyProposal,answer:'こんばんは。どのようなご用件でしょうか？',pages:['training']};
-  for(const text of ['こんばんは','こんにちは！','おはようございます。','はじめまして、よろしくお願いします。','お世話になっております。','お世話になります','Hello!','Hi there','Good evening.'])for(const extra of [{},{mode:'question'},{lang:'en'},{lang:'en',mode:'question'}]){
+  for(const text of ['こんばんは','こんにちは！','おはようございます。','はじめまして、よろしくお願いします。','お世話になっております。','お世話になります','いつもお世話になっております。','お疲れ様です','お疲れさまでした！','こんにちは、宜しくお願いします','今晩は','お早うございます','おはよー','ハロー','やあ','こんばんは、劉さん','Hello, how are you?','Hi everyone','Good morning, Masanari','Greetings','Hello!','Hi there','Good evening.'])for(const extra of [{},{mode:'question'},{lang:'en'},{lang:'en',mode:'question'}]){
     assert.deepEqual(await ask([user(text)],extra),{type:'answer',answer:generated.answer,links:[]},text);
     assert.deepEqual(types(),['answer'],text);
     assert.doesNotMatch(sent.instructions,/まだ提案せず質問してください。|do not propose yet; ask a question/,text);
@@ -243,9 +243,9 @@ for(const [mode,expected] of [['question',true],[undefined,false]]){
   assert.match(sent.instructions,/When a message is only a greeting, set type to answer, return the same greeting/);
   await ask([user('こんばんは')]);
   assert.match(sent.instructions,/挨拶だけの発言には、typeをanswerとし、同じ挨拶を短く返して/);
-  assert.match(sent.instructions,/用件が書かれた発言への返答には、挨拶や最初の問いを入れないでください/);
+  assert.match(sent.instructions,/挨拶だけの発言を除き、返答に挨拶や最初の問いを入れないでください/);
   // 用件がある発言と、挨拶ではない短い返事は、今までどおり扱う
-  for(const text of ['こんばんは。売上の集計に時間がかかっています。','よろしくお願いします。','どうも','Hello, do you offer training?','Hi, I need help with Excel']){
+  for(const text of ['こんばんは。売上の集計に時間がかかっています。','よろしくお願いします。','どうも','ありがとうございます','お世話になっております。見積もりをお願いします。','今日は研修の相談です','Hi, pricing?','Hello, do you offer training?','Hi, I need help with Excel']){
     await ask([user(text)]);
     assert.deepEqual(types(),['question','answer','decline'],text);
   }

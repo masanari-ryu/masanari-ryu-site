@@ -8,11 +8,11 @@
     "date": "2027-01-01"
   },
   "/cases": {
-    "hash": "8efd6609c1fbac8b",
+    "hash": "ea8dd4ae29156ae6",
     "date": "2027-01-01"
   },
   "/services/claude-code-training": {
-    "hash": "0b2adcb862975cc1",
+    "hash": "981d05c1b2689690",
     "date": "2027-01-01"
   },
   "/pricing": {
@@ -48,11 +48,11 @@
     "date": "2027-01-01"
   },
   "/services/rag": {
-    "hash": "ff86e04c88c70515",
+    "hash": "95fb5af0496c82e1",
     "date": "2027-01-01"
   },
   "/cases/manual-redesign": {
-    "hash": "219d5628ea570a54",
+    "hash": "d6775270a0bb669f",
     "date": "2027-01-01"
   },
   "/cases/ai-chatbot": {
@@ -64,7 +64,7 @@
     "date": "2027-01-01"
   },
   "/cases/corporate-training": {
-    "hash": "6d072d6db9c5b897",
+    "hash": "1c6380342a2f6cbb",
     "date": "2027-01-01"
   },
   "/privacy": {
