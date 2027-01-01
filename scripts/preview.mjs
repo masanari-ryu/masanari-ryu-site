@@ -8,7 +8,10 @@ globalThis.fetch=async(url,init)=>{
   const last=input.at(-1).content;
   if(last.includes('障害'))return new Response(null,{status:429});
   await new Promise(resolve=>setTimeout(resolve,900));
-  const data=input.length===1&&!last.includes('研修')&&text.format.schema.properties.type.enum.includes('question')
+  const talk={question:'',summary:'',core:'',solution:'',firstStep:'',cautions:'',alternative:'',declineReason:'none'};
+  const data=/消えたい/.test(last)?{...talk,type:'support',answer:''}
+    :/天気|上司/.test(last)?{...talk,type:'chat',answer:'今日の天気はこちらでは調べられません。気象庁のサイトや天気アプリでご確認ください。'}
+    :input.length===1&&!last.includes('研修')&&text.format.schema.properties.type.enum.includes('question')
     ?{type:'question',declineReason:'none',question:'作業にお手間がかかっているのですね。現在はどのツールをお使いでしょうか？',summary:'',core:'',solution:'',firstStep:'',cautions:'',alternative:''}
     :{type:'proposal',declineReason:'none',question:'',summary:last,
       core:'手作業の取りまとめを続けてこられたとのこと、ご負担もおありかと存じます。',

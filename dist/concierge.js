@@ -42,6 +42,9 @@
     } catch { return false; }
   }
 
+  // 命や安全に関わる話に付ける相談窓口。worker/runtime.js とそろえる。
+  const supportUrls = ['https://www.mhlw.go.jp/mamorouyokokoro/', 'https://telljp.com/lifeline/', 'https://findahelpline.com/'];
+
   function validProposal(proposal) {
     return requiredFields.every(key => typeof proposal?.[key] === 'string' && proposal[key].trim());
   }
@@ -218,10 +221,12 @@
     const bubble = add(row(history, outgoing ? 'user' : 'assistant'), 'p', message.text, 'bubble');
     if (message.type === 'answer' && Array.isArray(message.links)) {
       for (const page of message.links) {
-        if (typeof page?.title !== 'string' || !/^\/(?!\/)/.test(page?.url)) continue;
-        const link = add(bubble, 'a', page.title + ' →', 'page-link');
+        const external = supportUrls.includes(page?.url);
+        if (typeof page?.title !== 'string' || !external && !/^\/(?!\/)/.test(page?.url)) continue;
+        const link = add(bubble, 'a', page.title + (external ? ' ↗' : ' →'), 'page-link');
         link.href = page.url;
-        link.addEventListener('click', () => panel.close());
+        if (external) { link.target = '_blank'; link.rel = 'noopener noreferrer'; }
+        else link.addEventListener('click', () => panel.close());
       }
     }
     return bubble;
@@ -347,6 +352,8 @@
       const chips = group(t('相談の例', 'Example topics'));
       for (const topic of topics) button(chips, topic, () => submit(topic, false), 'chip');
       nav([t('戻る', 'Back'), messages.length ? closeMenu : () => openMenu('start')]);
+    } else if (last.chat) {
+      box.remove();
     } else if (mode !== 'question') {
       if (['question', 'answer'].includes(last.type)) nav([t('サービスについて質問する', 'Ask about services'), () => openMenu('categories')]);
       else box.remove();
@@ -365,7 +372,7 @@
     const last = messages.at(-1);
     if (!last || ['user', 'proposal', 'decline'].includes(last.type)) return;
     const asked = messages.findLast(message => message.type === 'user')?.text;
-    if (!messages.some(message => message.type === 'proposal') && !/直接.{0,4}相談|劉.{0,8}相談|\b(?:contact|talk|speak|consult|meet)\b.{0,24}\b(?:directly|masanari|ryu|him|person)\b/i.test(asked)) return;
+    if ((last.chat || !messages.some(message => message.type === 'proposal')) && !/直接.{0,4}相談|劉.{0,8}相談|\b(?:contact|talk|speak|consult|meet)\b.{0,24}\b(?:directly|masanari|ryu|him|person)\b/i.test(asked)) return;
     const box = add(history, 'div', '', 'consult-again');
     button(box, t('劉政成に直接相談する', 'Contact Masanari directly'), reviewConsultation, 'primary consult');
   }
@@ -467,6 +474,7 @@
       } else if (data.type === 'answer' && typeof data.answer === 'string' && data.answer.trim()) {
         message = { type: 'answer', text: data.answer };
         if (Array.isArray(data.links)) message.links = data.links;
+        if (data.chat === true) message.chat = true;
       } else if (data.type === 'proposal' && validProposal(data.proposal)) {
         message = { type: 'proposal', proposal: data.proposal };
       } else if (data.type === 'decline' && typeof data.message === 'string' && data.message.trim()) {
@@ -521,9 +529,9 @@
     return t('相談の要約\n', 'Summary\n') + summary + advice;
   }
 
-  // 見ただけのFAQは相談内容ではないので、要約や転記には含めない。
-  function spoken(from = 0, to = messages.length) {
-    return messages.filter((message, index) => index >= from && index < to && message.type === 'user' && !messages[index + 1]?.faq).map(message => message.text);
+  // 見ただけのFAQと、雑談や悩みの話は相談内容ではないので、要約や転記には含めない。
+  function spoken(from = 0, to = messages.length, list = messages) {
+    return list.filter((message, index) => index >= from && index < to && message.type === 'user' && !list[index + 1]?.faq && !list[index + 1]?.chat).map(message => message.text);
   }
 
   function latestSummary() {
@@ -535,9 +543,10 @@
 
   // 件数の上限を超える会話では、古い利用者の発言をまとめて先頭に残し、初期の条件が落ちないようにする。
   function finalContext() {
-    if (messages.length < contextLimit) return messages.map(toRequestMessage);
-    const recent = messages.slice(2 - contextLimit);
-    const earlier = spoken(0, messages.length - recent.length);
+    const list = messages.filter((message, index) => !message.chat && !(message.type === 'user' && messages[index + 1]?.chat));
+    if (list.length < contextLimit) return list.map(toRequestMessage);
+    const recent = list.slice(2 - contextLimit);
+    const earlier = spoken(0, list.length - recent.length, list);
     const head = (t('以前の発言（後の発言で変わった条件は後を優先）\n', 'Earlier messages (later messages take priority where conditions changed)\n') + earlier.join('\n')).slice(0, inputLimit);
     return [{ role: 'user', type: 'message', text: head }, ...recent.map(toRequestMessage)];
   }
