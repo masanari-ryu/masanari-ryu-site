@@ -1,6 +1,6 @@
 {
   "/": {
-    "hash": "f948143d7fa23c2e",
+    "hash": "9101daed1a3e91b8",
     "date": "2027-01-01"
   },
   "/lab": {
@@ -8,7 +8,7 @@
     "date": "2027-01-01"
   },
   "/cases": {
-    "hash": "f3c55f8d1d9f7cdb",
+    "hash": "50534d21c52d29de",
     "date": "2027-01-01"
   },
   "/services/claude-code-training": {
@@ -24,7 +24,7 @@
     "date": "2026-12-28"
   },
   "/services/bpr": {
-    "hash": "7467027fd398faee",
+    "hash": "4aa89274eedf3733",
     "date": "2027-01-01"
   },
   "/services/poc": {
@@ -52,7 +52,7 @@
     "date": "2027-01-01"
   },
   "/cases/manual-redesign": {
-    "hash": "f7b0a79db7aa888f",
+    "hash": "0844a921f64e085d",
     "date": "2027-01-01"
   },
   "/cases/ai-chatbot": {
@@ -76,11 +76,11 @@
     "date": "2027-01-01"
   },
   "/en": {
-    "hash": "0d9b96517003b04d",
+    "hash": "37bb854326c4eaf7",
     "date": "2027-01-01"
   },
   "/en/cases": {
-    "hash": "5f14229d96d12a63",
+    "hash": "acd3b28c202fc5af",
     "date": "2027-01-01"
   },
   "/en/privacy": {
@@ -100,7 +100,7 @@
     "date": "2026-12-31"
   },
   "/en/services/bpr": {
-    "hash": "1756666c6a9a0ca4",
+    "hash": "84ad79ceff13b751",
     "date": "2027-01-01"
   },
   "/en/services/poc": {
@@ -128,7 +128,7 @@
     "date": "2027-01-01"
   },
   "/en/cases/manual-redesign": {
-    "hash": "08f1050269bb4ff9",
+    "hash": "ab072995b60c8d55",
     "date": "2027-01-01"
   },
   "/en/cases/ai-chatbot": {

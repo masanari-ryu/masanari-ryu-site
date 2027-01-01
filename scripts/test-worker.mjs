@@ -270,7 +270,7 @@ const routeSpecs = [
     pair: "/en/cases/manual-redesign",
     title: "事例｜資本金5億円規模の企業の全社業務マニュアル再設計 | 劉 政成",
     h1: "業務構造・マニュアル再設計",
-    description: "資本金5億円規模の企業で、複数部門の業務・承認フロー・関連資料を整理し、利用者視点で情報階層と導線を再設計。Googleサイトでの実装と、マニュアルを参照するRAGチャットボットの構築まで行った事例。",
+    description: "資本金5億円規模の企業で、複数部門の業務・承認フロー・関連資料を整理し、利用者視点で情報階層と導線を再設計。社内ウェブページとしての実装と、マニュアルを参照するRAGチャットボットの構築まで行った事例。",
   },
   {
     path: "/cases/ai-chatbot",
@@ -310,7 +310,7 @@ const routeSpecs = [
     pair: "/cases/manual-redesign",
     title: "Case Study | Company-wide Business Manual Redesign | Masanari Ryu",
     h1: "Business Process & Documentation Redesign",
-    description: "A case study on reorganizing workflows, approval processes and related materials across multiple departments at a company with approximately ¥500 million in capital and redesigning the information hierarchy and navigation from the user's perspective, through to implementation on Google Sites and a RAG chatbot that refers to the manual.",
+    description: "A case study on reorganizing workflows, approval processes and related materials across multiple departments at a company with approximately ¥500 million in capital and redesigning the information hierarchy and navigation from the user's perspective, through to implementation as an internal website and a RAG chatbot that refers to the manual.",
   },
   {
     path: "/en/cases/ai-chatbot",
@@ -459,10 +459,10 @@ for (const [path, text] of [
   ["/en/cases/corporate-training", "the share of people who gave four stars or more was 90–98% in the groups I supported."],
   ["/cases/ai-chatbot", "成約率は約4割です（2026年初め頃、クライアントからの報告値）。"],
   ["/en/cases/ai-chatbot", "approximately 40% (as reported by the client around early 2026)."],
-  ["/cases", "Googleサイトでの実装、マニュアルを参照するRAGチャットボットの構築まで行いました。"],
-  ["/en/cases", "through implementation on Google Sites to building a RAG chatbot"],
-  ["/services/bpr", "構造案が採用され、Googleサイトで実装し"],
-  ["/en/services/bpr", "The proposed structure was adopted, and I implemented the manual on Google Sites"],
+  ["/cases", "社内ウェブページとしての実装、マニュアルを参照するRAGチャットボットの構築まで行いました。"],
+  ["/en/cases", "through implementation as an internal website to building a RAG chatbot"],
+  ["/services/bpr", "構造案が採用され、社内ウェブページとして実装し"],
+  ["/en/services/bpr", "The proposed structure was adopted, and I implemented the manual as an internal website"],
 ]) assert.ok(htmlByPath.get(path).includes(text), `${path} must include: ${text}`);
 for (const path of ["/", "/services/poc", "/services/rag"]) assert.ok(htmlByPath.get(path).includes("成約率約4割（クライアント報告値）"), `${path} conversion rate source`);
 for (const path of ["/en/", "/en/services/poc", "/en/services/rag"]) assert.match(htmlByPath.get(path), /40%[^.]*\(client-reported\)/, `${path} conversion rate source`);
